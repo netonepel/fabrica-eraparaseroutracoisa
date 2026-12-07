@@ -1,0 +1,32 @@
+# Temas já feitos (NÃO repetir)
+
+| Nº | Tema | Duração | ID no Drive | Agendado/publicado (horário de Brasília) |
+|---|---|---|---|---|
+| 01 | Play-Doh (limpador de papel de parede) | 73s | — (postado manual) | 02/12 |
+| 02 | Plástico-bolha (papel de parede) | 64s (no ar 53s) | — | 02/12 |
+| 03 | Listerine (antisséptico/limpa-chão, halitose) | 62s (no ar 51s) | — | 02/12 |
+| 04 | Viagra (remédio de angina) | 65s | 1sL_SM78W5ARuYCB-nVnA4T9_dQTURoKK | 03/12 01h56 |
+| 05 | Coca-Cola (tônico de farmácia) | 65s | 1Uqk_DMkium_zYZCe5zaUR3JSc5JZQmwU | 03/12 14h41 |
+| 06 | Post-it (cola fraca) | 66s | 1QoMuQioz3fyPDMcs-kFG3EeGUMxUdUdH | 03/12 17h41 |
+| 07 | Kleenex (filtro de máscara de gás) | 63s | 15xlaEVM8odAO-N8xKksORL8YhgdCTorS | 03/12 22h55 |
+| 08 | WD-40 (míssil Atlas) | 67s | 1zYFgKBm7elgE5XtxZZORq6x34hipLqpt | 04/12 13h22 |
+| 09 | Slinky (mola de navio) | 64s | 1Jsc4DU2a0zLvaQx-6WzkTUJiFz0Jii1D | 04/12 17h19 |
+| 10 | Micro-ondas (radar/magnetron) | 64s | 1Zlk3XIyn_Js0JfGRNcR9fn-k0bBC3yDM | 04/12 20h58 |
+| 11 | Botox (veneno, estrabismo) | 68s | 1H-RNR0F11BrjeeUwr_8k9QdrZdjihxPL | 05/12 17h39 |
+| 12 | Minoxidil (remédio de pressão → calvície) | 72s | 1tAOaQ9QlDQ4O-TENAQSZOUdMyETkrVhN | 05/12 19h23 |
+| 13 | Super Bonder (mira de arma) | 65s | 16rCsSc-zxGx7mGH-XmZ9HRRzSw36ty6S | 06/12 09h43 |
+| 14 | Penicilina (bancada bagunçada) | 66s | 1oJZVxQa3x28SbpHPzb4kmgpAToOYtWl1 | 07/12 10h49 |
+| 15 | Aspirina (casca de salgueiro) | 63s | 13_0LYbT3zeNjHuhNpbdJli7Zqo74RKuY | 07/12 13h05 |
+| 16 | Corn Flakes (sanatório, massa esquecida) | 65s | 1CX_sHzXOurWQ8_v-E3rHj8hPpPyF3Gjz | 08/12 10h49 |
+| 17 | Teflon (gás que sumiu) | 64s | 1o4pPYI-M6CL_csgoaJC_TuM0szTZKccR | 08/12 07h30 |
+| 18 | Velcro (carrapicho) | 62s | 1o4Edo5RpCSeS2sgCXkntvjEIYxMmHucF | 08/12 22h01 |
+| 19 | Saquinho de chá (amostras de seda) | 64s | 1uzHXCVTb9KKUeNNxgLcqsk4T1jRlkHnn | 09/12 06h50 |
+
+Também evitar: heroína (droga). Já descartado por risco de alcance.
+
+## Ideias de próximos temas (conferir os fatos antes)
+raio-X (Röntgen, acidente), marca-passo (resistor errado), vaselina (resto de poço de petróleo), anestesia/éter ("festas de éter"), insulina, protetor solar, ketchup (vendido como remédio), Dr Pepper / Pepsi (remédio de farmácia), batata chips (cliente reclamão: conferir se é lenda), sorvete de casquinha, cotonete, fio dental, escova de dente, chiclete, Bombril, Leite de Rosas, Maizena, guaraná, Kodak (inventou a câmera digital e engavetou), Nintendo (era fábrica de baralho), Nokia (fazia papel e botas de borracha), Lamborghini (fazia tratores), Samsung (vendia peixe seco), Avon (brinde de livros).
+
+## Análise de métricas
+- Até 04/12: tempo médio assistido Viagra 11s, Post-it 7,8s, Bolha 7,6s, Listerine 1,5s, Play-Doh 1,5s, Coca 1,1s. Saúde e corpo prendem mais.
+- Última análise: 04/12. A próxima pode ser a partir de 11/12.

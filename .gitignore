@@ -1,0 +1,7 @@
+out/
+up/
+capas/
+aud_*/
+__pycache__/
+*.wav
+prev*.jpg
