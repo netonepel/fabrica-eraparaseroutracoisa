@@ -37,6 +37,16 @@ O dono (Neto) deixou o canal "nas mãos do Claude". Esta fábrica roda numa **ta
 14. **Uma vez por semana** (se a última análise em `temas_feitos.md` tiver mais de 7 dias): puxe as métricas com mcp__Buffer__list_posts (status sent, includeMetrics true), anote em `temas_feitos.md` os vídeos com mais e menos tempo médio assistido e ajuste a escolha de temas.
 15. **Final:** escreva um resumo curto em português: quantos vídeos, quais temas, horários e até quando vai a fila. Se algo falhou (Buffer, Drive, render), diga o quê.
 
+## Projeto SEGUIDORES (desde 07/12): estas regras valem mais que as outras
+Diagnóstico de 07/12: cada vídeo recebe ~100 a 180 views de teste, mas o tempo médio assistido é só 10 a 15 s (de ~65 s) e há **0 comentários** em todos. O TikTok não amplia o vídeo e quase ninguém chega no "segue o canal". Melhores: WD-40 (183 views, 17 curtidas, tema de oficina/casa), Super Bonder (15 s de média), Slinky (14 s). Piores: Minoxidil (4 s), Micro-ondas (6 s).
+1. **Gancho com laço aberto (falas 1 e 2):** a fala 1 é a frase chocante. A fala 2 promete um final ("e o jeito que descobriram isso é ainda pior / mais bizarro, fica até o fim"). Nada de ano, cidade ou contexto antes da fala 4.
+2. **Ritmo:** cada fala com no máximo 14 palavras. Cena nova no máximo a cada 4 s. Corte qualquer frase que não traga informação nova.
+3. **Comentário:** na fala 3 ou 4, uma pergunta fácil de responder com uma palavra ("Comenta aí: você sabia disso? Sim ou não?"). No fim, outra pergunta do tipo A ou B. Na legenda do post, a mesma pergunta A ou B.
+4. **Série:** todo vídeo faz parte da série "Nasceu por acidente". Na legenda do post, comece com "Nasceu por acidente #NN |".
+5. **Final que puxa o próximo:** a penúltima fala dá uma dica do tema do próximo vídeo agendado ("Amanhã: o remédio que nasceu de um veneno de cobra. Segue pra não perder."). O CTA continua sendo a cena cta.
+6. **Botão "+ SEGUIR PRA MAIS":** o render.py já mostra sozinho aos 45% do vídeo. Não precisa fazer nada.
+7. **Temas:** priorize objetos de casa/oficina/carro (o WD-40 foi o melhor e o público da Garagem Curiosa é parecido), corpo e saúde, e comida. Em toda análise semanal, compare visualizações, curtidas e tempo médio dos vídeos novos com estes números e anote se as regras acima melhoraram.
+
 ## Regras de qualidade
 - Duração sempre ≥ 60 s (exigência do Programa de Recompensas do TikTok).
 - Gancho no 1º segundo; sem introdução morna.

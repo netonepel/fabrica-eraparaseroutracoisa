@@ -11,6 +11,7 @@ CTA1, CTA2 = getattr(_R, 'CTA', ('QUAL OUTRO PRODUTO', 'NASCEU PRA OUTRA COISA?'
 
 W, H, FPS = 1080, 1920, 30
 GAP = 0.05
+SEG0 = 1e9
 BG = (17, 20, 38); AMA = (255, 205, 40); VERM = (235, 52, 52); BRANCO = (255, 255, 255)
 CORES = [(255, 90, 95), (255, 190, 40), (70, 200, 120), (60, 150, 255), (190, 110, 255)]
 POP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fontes", "Poppins-Bold.ttf")
@@ -344,6 +345,17 @@ def logo(sz):
         a = Image.composite(L.getchannel("A"), m, m); L.putalpha(a); _LOGO[sz] = L
     return _LOGO[sz]
 
+def botao_seguir(im, tl):
+    """Pílula '+ SEGUIR pra mais' que entra, pulsa e sai (tl de 0 a 1 dentro da janela)."""
+    d = ImageDraw.Draw(im)
+    entra = min(1, tl * 5); sai = min(1, (1 - tl) * 5); a = min(entra, sai)
+    if a <= 0: return
+    pul = 1 + .05 * math.sin(tl * 40)
+    w, h = int(560 * pul), int(118 * pul); x = W // 2 - w // 2; y = int(140 - (1 - a) * 200)
+    d.rounded_rectangle((x, y, x + w, y + h), h // 2, fill=(254, 44, 85))
+    L = logo(84); im.paste(L, (x + 18, y + (h - 84) // 2), L)
+    d.text((x + 120, y + 22), "+ SEGUIR PRA MAIS", font=fonte(POP, int(52 * pul)), fill=(255, 255, 255), stroke_width=3, stroke_fill=(150, 0, 30))
+
 def selo(im):
     d = ImageDraw.Draw(im); f = fonte(POP, 34)
     x = W - d.textlength(HANDLE, font=f) - 40
@@ -452,6 +464,8 @@ def main(out):
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                           "-i", f"{AUD}/mix.wav", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
                           "-c:a", "aac", "-b:a", "160k", "-shortest", out], stdin=subprocess.PIPE)
+    global SEG0
+    SEG0 = (sum(durs) + GAP * len(durs)) * 0.45
     t0 = 0
     for i, (leg, _, cena) in enumerate(FALAS):
         dur = durs[i] + GAP; nfr = int(round(dur * FPS))
@@ -478,6 +492,7 @@ def main(out):
             pop = 1 + .18 * max(0, 1 - (ts - w0) / .12)
             if not (i == 0 and ts < 0.4): legenda(im, pal[ini:ini + 3], wi - ini, pop)
             selo(im)
+            if SEG0 <= t0 + ts < SEG0 + 2.6: botao_seguir(im, (t0 + ts - SEG0) / 2.6)
             p.stdin.write(im.tobytes())
         t0 += dur
     p.stdin.close(); p.wait()
