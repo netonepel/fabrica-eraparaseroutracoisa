@@ -29,7 +29,7 @@
 Também evitar: heroína (droga). Já descartado por risco de alcance.
 
 ## Ideias de próximos temas (conferir os fatos antes)
-Lote 08/12 (20 a 23): primeiro lote no formato curto (35-45 s) com as regras do Projeto SEGUIDORES (série #NN, laço aberto, pergunta sim/não na fala 3, teaser do próximo). O 23 (ketchup) não tem teaser específico: o próximo lote pode começar com raio-X ou marca-passo... (sugestão: raio-X).
+Lote 08/12 (20 a 23): primeiro lote no formato curto (35-45 s) com as regras do Projeto SEGUIDORES (série #NN, laço aberto, pergunta sim/não na fala 3, teaser do próximo). O 23 (ketchup) não tem teaser específico: sugestão pro próximo lote: raio-X.
 raio-X (Röntgen, acidente), marca-passo (resistor errado), vaselina (resto de poço de petróleo), anestesia/éter ("festas de éter"), insulina, protetor solar, ketchup (vendido como remédio), Dr Pepper / Pepsi (remédio de farmácia), batata chips (cliente reclamão: conferir se é lenda), sorvete de casquinha, cotonete, fio dental, escova de dente, chiclete, Bombril, Leite de Rosas, Maizena, guaraná, Kodak (inventou a câmera digital e engavetou), Nintendo (era fábrica de baralho), Nokia (fazia papel e botas de borracha), Lamborghini (fazia tratores), Samsung (vendia peixe seco), Avon (brinde de livros).
 
 ## Análise de métricas
