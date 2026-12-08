@@ -21,10 +21,15 @@
 | 17 | Teflon (gás que sumiu) | 64s | 1o4pPYI-M6CL_csgoaJC_TuM0szTZKccR | 08/12 07h30 |
 | 18 | Velcro (carrapicho) | 62s | 1o4Edo5RpCSeS2sgCXkntvjEIYxMmHucF | 08/12 22h01 |
 | 19 | Saquinho de chá (amostras de seda) | 64s | 1uzHXCVTb9KKUeNNxgLcqsk4T1jRlkHnn | 09/12 06h50 |
+| 20 | Marca-passo (resistor errado, Greatbatch) | 42s | 1TSqd2orgExwU1Os1KeTGieUHJmxBIwAB | 09/12 14h27 — fontes: Lemelson-MIT, Univ. at Buffalo |
+| 21 | Fita crepe (pintores de carro, nome Scotch) | 45s | 141ZmglBYaw9Ajkc5v-Q_qHvQgWlpNIdy | 09/12 22h26 — fontes: Lemelson-MIT, Smithsonian Magazine, MNopedia |
+| 22 | Vaselina (rod wax de poço de petróleo) | 45s | 1sn4Hk7flp16ESbv5Tv4dx-3DCZn3NuLc | 10/12 14h41 — fontes: Wikipedia, British Journal of Dermatology (2021), AOGHS |
+| 23 | Ketchup / pílulas de tomate (1834-1839) | 44s | 1rK2q8vXH_P0niua_zIN5Ge3XxtwntAHC | 10/12 17h41 — fontes: JSTOR Daily, Atlas Obscura, Popular Science |
 
 Também evitar: heroína (droga). Já descartado por risco de alcance.
 
 ## Ideias de próximos temas (conferir os fatos antes)
+Lote 08/12 (20 a 23): primeiro lote no formato curto (35-45 s) com as regras do Projeto SEGUIDORES (série #NN, laço aberto, pergunta sim/não na fala 3, teaser do próximo). O 23 (ketchup) não tem teaser específico: o próximo lote pode começar com raio-X ou marca-passo... (sugestão: raio-X).
 raio-X (Röntgen, acidente), marca-passo (resistor errado), vaselina (resto de poço de petróleo), anestesia/éter ("festas de éter"), insulina, protetor solar, ketchup (vendido como remédio), Dr Pepper / Pepsi (remédio de farmácia), batata chips (cliente reclamão: conferir se é lenda), sorvete de casquinha, cotonete, fio dental, escova de dente, chiclete, Bombril, Leite de Rosas, Maizena, guaraná, Kodak (inventou a câmera digital e engavetou), Nintendo (era fábrica de baralho), Nokia (fazia papel e botas de borracha), Lamborghini (fazia tratores), Samsung (vendia peixe seco), Avon (brinde de livros).
 
 ## Análise de métricas

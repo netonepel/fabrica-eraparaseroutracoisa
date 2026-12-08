@@ -496,6 +496,49 @@ def registrar(g):
             for k in range(3):
                 x = cx - S(150) + k * S(120)
                 d.line([(x + S(20) * math.sin(t * 10 + q + k), cy - S(140) - q * S(40)) for q in range(5)], fill=(230, 230, 230), width=int(S(10)))
+        elif nome == "fita_crepe":
+            # tira desenrolando + rolo
+            L = S(220) + S(300) * min(1, t * 1.5)
+            d.polygon([(cx + S(60), cy + S(160)), (cx + S(60) + L, cy + S(160) + L * .25), (cx + S(60) + L, cy + S(260) + L * .25), (cx + S(60), cy + S(260))], fill=(235, 215, 160))
+            d.ellipse((cx - S(300), cy - S(260), cx + S(220), cy + S(260)), fill=(235, 215, 160), outline=(200, 175, 120), width=int(S(10)))
+            d.ellipse((cx - S(160), cy - S(120), cx + S(80), cy + S(120)), fill=(150, 110, 70))
+            d.ellipse((cx - S(130), cy - S(90), cx + S(50), cy + S(90)), fill=(40, 40, 50))
+        elif nome == "carro" or nome == "carro_duas":
+            y0 = cy - S(60) + S(8) * math.sin(t * 12)
+            c1 = (230, 60, 60); c2 = (250, 250, 250) if nome == "carro_duas" else c1
+            d.rounded_rectangle((cx - S(460), y0, cx + S(460), y0 + S(220)), int(S(60)), fill=c1)
+            d.polygon([(cx - S(260), y0 + S(5)), (cx - S(160), y0 - S(170)), (cx + S(200), y0 - S(170)), (cx + S(300), y0 + S(5))], fill=c2)
+            d.polygon([(cx - S(200), y0 - S(10)), (cx - S(130), y0 - S(135)), (cx + S(10), y0 - S(135)), (cx + S(10), y0 - S(10))], fill=(150, 200, 230))
+            d.polygon([(cx + S(50), y0 - S(10)), (cx + S(50), y0 - S(135)), (cx + S(180), y0 - S(135)), (cx + S(240), y0 - S(10))], fill=(150, 200, 230))
+            if nome == "carro_duas":
+                d.line((cx - S(460), y0 + S(5), cx + S(460), y0 + S(5)), fill=(235, 215, 160), width=int(S(26)))
+            for x in (cx - S(270), cx + S(270)):
+                d.ellipse((x - S(100), y0 + S(130), x + S(100), y0 + S(330)), fill=(30, 30, 35)); d.ellipse((x - S(45), y0 + S(185), x + S(45), y0 + S(275)), fill=(170, 170, 180))
+        elif nome == "poco_petroleo":
+            a = math.sin(t * 8) * .25
+            d.polygon([(cx - S(80), cy + S(350)), (cx, cy - S(150)), (cx + S(80), cy + S(350))], fill=(60, 60, 70))
+            bx = math.cos(a) * S(300); by = math.sin(a) * S(300)
+            d.line((cx - bx, cy - S(150) - by, cx + bx, cy - S(150) + by), fill=(40, 40, 45), width=int(S(50)))
+            hx, hy = cx + bx, cy - S(150) + by
+            d.pieslice((hx - S(40), hy - S(110), hx + S(120), hy + S(110)), 270, 90, fill=(240, 200, 40))
+            d.line((hx + S(60), hy + S(100), hx + S(60), cy + S(350)), fill=(120, 120, 130), width=int(S(10)))
+            d.rectangle((cx - S(420), cy + S(350), cx + S(420), cy + S(400)), fill=(90, 70, 50))
+            for k in range(4):
+                gx = hx + S(60) + S(30) * math.sin(t * 6 + k); gy = cy + S(380) - k * S(10)
+                d.ellipse((gx - S(30), gy - S(20), gx + S(30), gy + S(20)), fill=(20, 20, 20))
+        elif nome == "pote":
+            d.rounded_rectangle((cx - S(260), cy - S(170), cx + S(260), cy + S(330)), int(S(70)), fill=(225, 235, 240), outline=(190, 200, 210), width=int(S(8)))
+            d.rounded_rectangle((cx - S(280), cy - S(260), cx + S(280), cy - S(150)), int(S(30)), fill=(60, 110, 200))
+            d.rounded_rectangle((cx - S(230), cy - S(120), cx + S(230), cy + S(290)), int(S(50)), fill=(250, 240, 190))
+            d.ellipse((cx - S(150), cy - S(60) + S(10) * math.sin(t * 9), cx - S(40), cy), fill=(255, 255, 240))
+        elif nome == "tomate":
+            r = S(260) * (1 + .04 * math.sin(t * 14))
+            d.ellipse((cx - r * 1.1, cy - r, cx + r * 1.1, cy + r), fill=(225, 45, 40))
+            d.ellipse((cx - r * .6, cy - r * .7, cx - r * .25, cy - r * .35), fill=(255, 120, 110))
+            for k in range(5):
+                ang = k * 2 * math.pi / 5 - math.pi / 2
+                d.polygon([(cx, cy - r), (cx + math.cos(ang - .3) * S(60), cy - r + math.sin(ang - .3) * S(40)), (cx + math.cos(ang) * S(150), cy - r + math.sin(ang) * S(70)), (cx + math.cos(ang + .3) * S(60), cy - r + math.sin(ang + .3) * S(40))], fill=(60, 150, 60))
+            d.line((cx, cy - r, cx + S(20), cy - r - S(90)), fill=(60, 150, 60), width=int(S(22)))
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))
