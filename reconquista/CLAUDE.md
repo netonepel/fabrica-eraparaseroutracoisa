@@ -11,6 +11,14 @@ Esta pasta fica dentro do repositório da fábrica do "Era para ser outra coisa"
 - Todo fato com **estudo ou fonte confiável** (PubMed, universidade, revista científica, Gottman Institute, APA). Citar a universidade ou o pesquisador na fala 4. Dado duvidoso fica de fora.
 - Sem ódio a homem ou mulher; linguagem neutra ("o ex", "a pessoa").
 
+## Monetização (o foco do Neto: o canal existe pra gerar dinheiro)
+Escada, do mais rápido pro mais lento. Confira em `temas_feitos.md` (seção "Monetização") em que degrau o canal está e siga as regras dele.
+1. **Produto próprio (desde o início):** guia digital "Reconquista com ciência" (Hotmart/Kiwify). Enquanto não existir link de venda anotado em `temas_feitos.md`, não cite produto nos vídeos. Quando existir: 1 em cada 3 vídeos troca a penúltima fala por "Montei um guia com os estudos e um plano de 30 dias. Link na bio." e a legenda ganha "📖 Guia completo no link da bio".
+2. **TikTok Shop afiliado (a partir de ~1.000 seguidores, o Neto ativa):** livros de relacionamento com base científica (ex.: John Gottman, Sue Johnson, Amir Levine sobre apego). Quando houver produto anotado em `temas_feitos.md`, cite o livro de onde vem o estudo do vídeo ("o estudo está no livro tal, deixei no carrinho").
+3. **Programa de Recompensas (10 mil seguidores e 100 mil views em 30 dias):** quando `temas_feitos.md` disser que chegou a 10 mil, passar todos os vídeos pra **61 a 75 s** (14 a 16 falas) e atualizar este manual.
+4. **Temas que vendem:** priorize o que a pessoa em reconquista mais procura (mensagem pro ex, contato depois do término, o que fazer nas primeiras semanas, como pedir desculpa, como saber se ainda há chance, se reconstruir). Esses temas puxam seguidor e preparam a venda do guia.
+5. Nunca prometer resultado ("ele volta em X dias") nem vender "técnica". O guia é sobre se reconstruir, comunicar melhor e decidir se vale voltar.
+
 ## Rotina de cada execução
 1. **Preparar:** `cd` para esta pasta e rodar `bash setup.sh`.
 2. **Achar o canal no Buffer:** mcp__Buffer__list_channels com organizationId `6b10f36c4e7d59d54caa6ed7`. Procure um canal TikTok cujo nome contenha `reconquista`.

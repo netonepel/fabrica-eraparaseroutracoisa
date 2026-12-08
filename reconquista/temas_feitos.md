@@ -40,3 +40,9 @@ Você voltaria com seu ex? Sim ou não? 👇
 
 Fonte: Dailey et al., Univ. do Texas (2011); Halpern-Meekin et al. (2013)
 #reconquista #relacionamento #termino #psicologia #voltarcomoex #fyp
+
+## Monetização (atualizar quando mudar)
+- Degrau atual: 0 (conta ainda não criada).
+- Link de venda do guia: (nenhum ainda)
+- Produto no TikTok Shop: (nenhum ainda)
+- Seguidores: 0 (atualizar na análise semanal)
