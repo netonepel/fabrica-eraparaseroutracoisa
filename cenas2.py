@@ -539,6 +539,81 @@ def registrar(g):
                 ang = k * 2 * math.pi / 5 - math.pi / 2
                 d.polygon([(cx, cy - r), (cx + math.cos(ang - .3) * S(60), cy - r + math.sin(ang - .3) * S(40)), (cx + math.cos(ang) * S(150), cy - r + math.sin(ang) * S(70)), (cx + math.cos(ang + .3) * S(60), cy - r + math.sin(ang + .3) * S(40))], fill=(60, 150, 60))
             d.line((cx, cy - r, cx + S(20), cy - r - S(90)), fill=(60, 150, 60), width=int(S(22)))
+        elif nome == "mao_raiox":
+            # chapa escura com ossos da mão e um anel
+            d.rounded_rectangle((cx - S(330), cy - S(400), cx + S(330), cy + S(400)), int(S(30)), fill=(15, 25, 45), outline=(90, 140, 200), width=int(S(8)))
+            gl = int(200 + 55 * math.sin(t * 9))
+            osso = (gl, min(255, gl + 20), 255)
+            d.rounded_rectangle((cx - S(120), cy + S(60), cx + S(120), cy + S(380)), int(S(40)), outline=osso, width=int(S(14)))
+            for k, (dx, ln, ang) in enumerate([(-150, 230, -.35), (-70, 300, -.1), (10, 320, 0), (90, 290, .1), (165, 220, .35)]):
+                x0 = cx + S(dx * .55); y0 = cy + S(80)
+                for q in range(3):
+                    l = S(ln) / 3.2
+                    x1 = x0 + math.sin(ang) * l; y1 = y0 - math.cos(ang) * l
+                    d.line((x0, y0, x1, y1), fill=osso, width=int(S(26 - q * 4)))
+                    d.ellipse((x1 - S(16), y1 - S(16), x1 + S(16), y1 + S(16)), fill=osso)
+                    x0, y0 = x1 + math.sin(ang) * S(10), y1 - math.cos(ang) * S(10)
+                if k == 3:
+                    ry = cy + S(80) - S(ln) / 3.2 * 1.1
+                    rx = cx + S(dx * .55) + math.sin(ang) * S(ln) / 3.2 * 1.1
+                    d.ellipse((rx - S(36), ry - S(16), rx + S(36), ry + S(16)), outline=(255, 210, 60), width=int(S(12)))
+            d.line((cx - S(330), cy - S(400) + (t * 2 % 1) * S(800), cx + S(330), cy - S(400) + (t * 2 % 1) * S(800)), fill=(120, 200, 255), width=int(S(6)))
+        elif nome in ("fita_silver", "fita_verde"):
+            cor = (185, 190, 198) if nome == "fita_silver" else (95, 120, 70)
+            esc = tuple(max(0, c - 50) for c in cor)
+            L = S(220) + S(300) * min(1, t * 1.5)
+            d.polygon([(cx + S(60), cy + S(160)), (cx + S(60) + L, cy + S(160) + L * .25), (cx + S(60) + L, cy + S(260) + L * .25), (cx + S(60), cy + S(260))], fill=cor)
+            for k in range(6):
+                xx = cx + S(80) + k * L / 6
+                d.line((xx, cy + S(165) + (xx - cx - S(60)) * .25, xx, cy + S(255) + (xx - cx - S(60)) * .25), fill=esc, width=int(S(3)))
+            d.ellipse((cx - S(300), cy - S(260), cx + S(220), cy + S(260)), fill=cor, outline=esc, width=int(S(10)))
+            d.ellipse((cx - S(160), cy - S(120), cx + S(80), cy + S(120)), fill=(150, 110, 70))
+            d.ellipse((cx - S(130), cy - S(90), cx + S(50), cy + S(90)), fill=(40, 40, 50))
+        elif nome == "caixa_municao":
+            y0 = cy - S(200) + S(6) * math.sin(t * 10)
+            d.rectangle((cx - S(380), y0, cx + S(380), y0 + S(420)), fill=(85, 105, 60), outline=(50, 65, 35), width=int(S(10)))
+            d.rectangle((cx - S(400), y0 - S(60), cx + S(400), y0 + S(20)), fill=(70, 90, 50))
+            d.rounded_rectangle((cx - S(90), y0 - S(110), cx + S(90), y0 - S(60)), int(S(20)), outline=(40, 40, 40), width=int(S(16)))
+            # fita de papel rasgando
+            rasgo = min(1, t * 1.5)
+            d.rectangle((cx - S(400), y0 - S(10), cx - S(400) + S(800) * (1 - rasgo * .5), y0 + S(50)), fill=(220, 200, 150))
+            d.polygon([(cx - S(400) + S(800) * (1 - rasgo * .5), y0 - S(10)), (cx - S(370) + S(800) * (1 - rasgo * .5), y0 + S(20)), (cx - S(400) + S(800) * (1 - rasgo * .5), y0 + S(50))], fill=(200, 180, 130))
+            ctext(d, cx, y0 + S(240), "MUNIÇÃO", fonte(MONT, int(S(90)), "Black"), (230, 225, 180))
+        elif nome == "sol":
+            r = S(190) * (1 + .05 * math.sin(t * 10))
+            for k in range(12):
+                a = k * math.pi / 6 + t * .8
+                d.line((cx + math.cos(a) * r * 1.25, cy + math.sin(a) * r * 1.25, cx + math.cos(a) * r * 1.9, cy + math.sin(a) * r * 1.9), fill=(255, 200, 40), width=int(S(30)))
+            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 215, 50), outline=(255, 160, 30), width=int(S(12)))
+        elif nome == "montanha":
+            d.polygon([(cx - S(450), cy + S(350)), (cx - S(60), cy - S(330)), (cx + S(450), cy + S(350))], fill=(110, 120, 140))
+            d.polygon([(cx - S(170), cy - S(140)), (cx - S(60), cy - S(330)), (cx + S(60), cy - S(130)), (cx - S(30), cy - S(170)), (cx - S(100), cy - S(110))], fill=(245, 250, 255))
+            d.polygon([(cx + S(80), cy + S(350)), (cx + S(300), cy - S(60)), (cx + S(520), cy + S(350))], fill=(90, 100, 120))
+            sx = cx + S(260); sy = cy - S(300)
+            d.ellipse((sx - S(90), sy - S(90), sx + S(90), sy + S(90)), fill=(255, 210, 50))
+            for k in range(8):
+                a = k * math.pi / 4 + t
+                d.line((sx + math.cos(a) * S(115), sy + math.sin(a) * S(115), sx + math.cos(a) * S(170), sy + math.sin(a) * S(170)), fill=(255, 200, 40), width=int(S(16)))
+        elif nome in ("cotonete", "palito_algodao"):
+            ang = math.sin(t * 5) * .15
+            L = S(380)
+            dx, dy = math.cos(ang + .5) * L, math.sin(ang + .5) * L
+            haste = (240, 240, 245) if nome == "cotonete" else (200, 160, 100)
+            d.line((cx - dx, cy - dy, cx + dx, cy + dy), fill=haste, width=int(S(34)))
+            for sgn in (-1, 1):
+                px, py = cx + sgn * dx, cy + sgn * dy
+                rr = S(70)
+                d.ellipse((px - rr, py - rr * 1.25, px + rr, py + rr * 1.25), fill=(250, 250, 255), outline=(215, 220, 230), width=int(S(6)))
+                d.ellipse((px - rr * .45, py - rr * .8, px, py - rr * .3), fill=(255, 255, 255))
+        elif nome == "orelha":
+            d.ellipse((cx - S(230), cy - S(330), cx + S(230), cy + S(330)), fill=(235, 180, 150), outline=(190, 130, 110), width=int(S(12)))
+            d.arc((cx - S(150), cy - S(240), cx + S(170), cy + S(200)), 200, 80, fill=(190, 130, 110), width=int(S(26)))
+            d.ellipse((cx - S(50), cy - S(30), cx + S(60), cy + S(90)), fill=(110, 60, 50))
+            # cotonete entrando
+            ent = S(60) * math.sin(t * 6)
+            d.line((cx + S(10) + ent, cy + S(30), cx + S(420) + ent, cy + S(260)), fill=(240, 240, 245), width=int(S(24)))
+            d.ellipse((cx + S(380) + ent, cy + S(210), cx + S(470) + ent, cy + S(310)), fill=(250, 250, 255))
+            d.text((cx - S(380), cy - S(380)), "X", font=fonte(MONT, int(S(150)), "Black"), fill=(235, 50, 50))
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))

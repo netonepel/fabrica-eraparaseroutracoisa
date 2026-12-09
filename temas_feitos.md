@@ -25,12 +25,19 @@
 | 21 | Fita crepe (pintores de carro, nome Scotch) | 45s | 141ZmglBYaw9Ajkc5v-Q_qHvQgWlpNIdy | 09/12 22h26 — fontes: Lemelson-MIT, Smithsonian Magazine, MNopedia |
 | 22 | Vaselina (rod wax de poço de petróleo) | 45s | 1sn4Hk7flp16ESbv5Tv4dx-3DCZn3NuLc | 10/12 14h41 — fontes: Wikipedia, British Journal of Dermatology (2021), AOGHS |
 | 23 | Ketchup / pílulas de tomate (1834-1839) | 44s | 1rK2q8vXH_P0niua_zIN5Ge3XxtwntAHC | 10/12 17h41 — fontes: JSTOR Daily, Atlas Obscura, Popular Science |
+| 24 | Raio-X (Röntgen, tela que brilhou, mão da esposa) | 45s | 1oybEta4QCyei_peBxGC-Da2NxN5PzYH2 | 10/12 22h55 — fontes: Nobel Prize, PBS NewsHour, DPMA |
+| 25 | Silver tape (Vesta Stoudt, caixas de munição, 1943) | 44s | 1TUJKs17Zo_ofj_TlqwlyKyfTrOxtEIyo | 11/12 13h22 — fontes: Johnson & Johnson (heritage), U.S. Army |
+| 26 | Protetor solar (Greiter/Piz Buin, red vet pet, Coppertone, FPS 1962) | 45s | 1M143H5pRwj-f-xYYUEAofosKaJdIhpxL | 11/12 17h19 — fontes: History.com, Proc Bayl Univ Med Cent 2021, Pharmacy Times |
+| 27 | Cotonete (Baby Gays, feito pra bebê, não pro ouvido) | 44s | 1kyDO_Dmdp8swjkTvysTF8bgT3LGTFc0m | 11/12 20h58 — fontes: Wikipedia (Cotton swab), Mental Floss |
 
 Também evitar: heroína (droga). Já descartado por risco de alcance.
 
 ## Ideias de próximos temas (conferir os fatos antes)
 Lote 08/12 (20 a 23): primeiro lote no formato curto (35-45 s) com as regras do Projeto SEGUIDORES (série #NN, laço aberto, pergunta sim/não na fala 3, teaser do próximo). O 23 (ketchup) não tem teaser específico: sugestão pro próximo lote: raio-X.
 raio-X (Röntgen, acidente), marca-passo (resistor errado), vaselina (resto de poço de petróleo), anestesia/éter ("festas de éter"), insulina, protetor solar, ketchup (vendido como remédio), Dr Pepper / Pepsi (remédio de farmácia), batata chips (cliente reclamão: conferir se é lenda), sorvete de casquinha, cotonete, fio dental, escova de dente, chiclete, Bombril, Leite de Rosas, Maizena, guaraná, Kodak (inventou a câmera digital e engavetou), Nintendo (era fábrica de baralho), Nokia (fazia papel e botas de borracha), Lamborghini (fazia tratores), Samsung (vendia peixe seco), Avon (brinde de livros).
+
+Lote 09/12 (24 a 27): raio-X, silver tape, protetor solar, cotonete. Objetos novos em cenas2.py: mao_raiox, fita_silver, fita_verde, caixa_municao, sol, montanha, cotonete, palito_algodao, orelha. O 27 (cotonete) não tem teaser específico.
+Obs.: o FPS foi criado em 1962 (não 1974). Sugestões pro próximo lote: anestesia/éter (cuidado: não falar de uso recreativo), insulina, fio dental, Pepsi (remédio de farmácia), Kodak, Bombril.
 
 ## Análise de métricas
 - Até 04/12: tempo médio assistido Viagra 11s, Post-it 7,8s, Bolha 7,6s, Listerine 1,5s, Play-Doh 1,5s, Coca 1,1s. Saúde e corpo prendem mais.
