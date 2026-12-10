@@ -57,6 +57,9 @@ Você prefere falar do término ou guardar pra você? 👇
 Fonte: Larson e Sbarra, Social Psychological and Personality Science (2015)
 #reconquista #relacionamento #termino #psicologia #superacao #fyp
 
+## Execuções sem produção
+- 10/12/2026: canal ainda não conectado no Buffer e Estoque com 6 vídeos; nada produzido.
+
 ## Monetização (atualizar quando mudar)
 - Degrau atual: 0 (conta ainda não criada).
 - Link de venda do guia: (nenhum ainda)
