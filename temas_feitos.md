@@ -43,3 +43,6 @@ Obs.: o FPS foi criado em 1962 (não 1974). Sugestões pro próximo lote: aneste
 - Até 04/12: tempo médio assistido Viagra 11s, Post-it 7,8s, Bolha 7,6s, Listerine 1,5s, Play-Doh 1,5s, Coca 1,1s. Saúde e corpo prendem mais.
 - 07/12 (Buffer, dados até 06/12 21h): WD-40 183 views/17 curtidas/11,3 s; Slinky 132/7/13,9 s; Micro-ondas 132/5/6,2 s (1 compartilhamento); Botox 131/1/13,3 s; Super Bonder 116/9/15,3 s; Minoxidil 87/2/4,2 s. 0 comentários em todos. Os vídeos de 02 a 03/12 aparecem com 0 views no Buffer (dado incompleto).
 - Última análise: 07/12. A próxima pode ser a partir de 11/12.
+
+## Execuções sem produção
+- 10/12 05h (tarefa diária): fila com 6 agendados (#22 a #27, último em 11/12 20h58). Nada produzido, conforme a regra (6 ou mais = não produzir). Próxima análise de métricas a partir de 11/12.
