@@ -29,6 +29,10 @@
 | 25 | Silver tape (Vesta Stoudt, caixas de munição, 1943) | 44s | 1TUJKs17Zo_ofj_TlqwlyKyfTrOxtEIyo | 11/12 13h22 — fontes: Johnson & Johnson (heritage), U.S. Army |
 | 26 | Protetor solar (Greiter/Piz Buin, red vet pet, Coppertone, FPS 1962) | 45s | 1M143H5pRwj-f-xYYUEAofosKaJdIhpxL | 11/12 17h19 — fontes: History.com, Proc Bayl Univ Med Cent 2021, Pharmacy Times |
 | 27 | Cotonete (Baby Gays, feito pra bebê, não pro ouvido) | 44s | 1kyDO_Dmdp8swjkTvysTF8bgT3LGTFc0m | 11/12 20h58 — fontes: Wikipedia (Cotton swab), Mental Floss |
+| 28 | Para-brisa / vidro laminado (Bénédictus, frasco que caiu, 1903) | 46s | 1BeCAJfMKE-hj4drpp795MfhxHvDMijUO | 12/12 08h48 — fontes: Wikipedia (Laminated glass), McGill OSS, Today I Found Out |
+| 29 | Chiclete (Thomas Adams, chicle de Santa Anna, substituto da borracha) | 44s | 1Da1jfzLCt1YPHtZOhE8xxLVk2W82blCU | 12/12 16h11 — fontes: Smithsonian Magazine, History.com, Britannica |
+| 30 | Aço inox (Harry Brearley, canos de arma, 1913, vinagre e limão) | 45s | 1CQI2KTKO8OuaL0fsBDvchuzu709G9k42 | 12/12 19h23 — fontes: Science Museum (Londres), Wikipedia (Harry Brearley) |
+| 31 | Sacarina / adoçante (Fahlberg, pão doce no jantar, 1878) | 44s | 1bXwMkDWHECi91e97Ewxrla0ZYTro72H9 | 13/12 09h43 — fontes: Science History Institute, Britannica |
 
 Também evitar: heroína (droga). Já descartado por risco de alcance.
 
@@ -39,10 +43,14 @@ raio-X (Röntgen, acidente), marca-passo (resistor errado), vaselina (resto de p
 Lote 09/12 (24 a 27): raio-X, silver tape, protetor solar, cotonete. Objetos novos em cenas2.py: mao_raiox, fita_silver, fita_verde, caixa_municao, sol, montanha, cotonete, palito_algodao, orelha. O 27 (cotonete) não tem teaser específico.
 Obs.: o FPS foi criado em 1962 (não 1974). Sugestões pro próximo lote: anestesia/éter (cuidado: não falar de uso recreativo), insulina, fio dental, Pepsi (remédio de farmácia), Kodak, Bombril.
 
+Lote 11/12 (28 a 31): para-brisa, chiclete, inox, sacarina. Teasers encadeados 28->29->30->31; o 31 tem teaser genérico. Objetos novos em cenas2.py: parabrisa, frasco_rachado, chiclete, pneu, talheres, pao, adocante.
+Cuidados: no inox, a história da "pilha de sucata que não enferrujou" não está nas fontes (ficou de fora). Na sacarina, descoberta em 1878 (artigo publicado em 1879). Sugestões pro próximo lote: pneu vulcanizado (Goodyear, conferir se é lenda), fósforo (John Walker), insulina, fio dental, Pepsi (remédio de farmácia), Bombril, Kodak.
+
 ## Análise de métricas
 - Até 04/12: tempo médio assistido Viagra 11s, Post-it 7,8s, Bolha 7,6s, Listerine 1,5s, Play-Doh 1,5s, Coca 1,1s. Saúde e corpo prendem mais.
 - 07/12 (Buffer, dados até 06/12 21h): WD-40 183 views/17 curtidas/11,3 s; Slinky 132/7/13,9 s; Micro-ondas 132/5/6,2 s (1 compartilhamento); Botox 131/1/13,3 s; Super Bonder 116/9/15,3 s; Minoxidil 87/2/4,2 s. 0 comentários em todos. Os vídeos de 02 a 03/12 aparecem com 0 views no Buffer (dado incompleto).
 - Última análise: 07/12. A próxima pode ser a partir de 11/12.
 
 ## Execuções sem produção
+- 11/12 05h: fila com 3 agendados; produzidos 4 (#28 a #31). Análise semanal não feita (última em 07/12, menos de 7 dias); próxima a partir de 14/12.
 - 10/12 05h (tarefa diária): fila com 6 agendados (#22 a #27, último em 11/12 20h58). Nada produzido, conforme a regra (6 ou mais = não produzir). Próxima análise de métricas a partir de 11/12.

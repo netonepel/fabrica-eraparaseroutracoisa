@@ -614,6 +614,89 @@ def registrar(g):
             d.line((cx + S(10) + ent, cy + S(30), cx + S(420) + ent, cy + S(260)), fill=(240, 240, 245), width=int(S(24)))
             d.ellipse((cx + S(380) + ent, cy + S(210), cx + S(470) + ent, cy + S(310)), fill=(250, 250, 255))
             d.text((cx - S(380), cy - S(380)), "X", font=fonte(MONT, int(S(150)), "Black"), fill=(235, 50, 50))
+        elif nome == "parabrisa":
+            # para-brisa trapezoidal com moldura; rachaduras em teia que crescem, mas o vidro fica no lugar
+            d.polygon([(cx - S(420), cy + S(220)), (cx - S(300), cy - S(220)), (cx + S(300), cy - S(220)), (cx + S(420), cy + S(220))], fill=(60, 65, 75))
+            d.polygon([(cx - S(380), cy + S(195)), (cx - S(275), cy - S(195)), (cx + S(275), cy - S(195)), (cx + S(380), cy + S(195))], fill=(170, 215, 240))
+            d.polygon([(cx - S(240), cy - S(170)), (cx - S(150), cy - S(170)), (cx - S(300), cy + S(160)), (cx - S(350), cy + S(160))], fill=(215, 240, 255))
+            px, py = cx + S(90), cy - S(20)
+            g = 0.55 + 0.45 * min(1, t * 1.6)
+            for k in range(9):
+                a = k * 2 * math.pi / 9 + .3
+                L = S(230) * g * (0.7 + 0.3 * ((k * 7) % 3) / 2)
+                mx, my = px + math.cos(a) * L * .5 + S(12) * math.sin(k), py + math.sin(a) * L * .5
+                d.line((px, py, mx, my, px + math.cos(a) * L, py + math.sin(a) * L), fill=(255, 255, 255), width=int(S(5)))
+            for rr in (S(60), S(130)):
+                rr2 = rr * g
+                if rr2 > 2: d.ellipse((px - rr2, py - rr2 * .8, px + rr2, py + rr2 * .8), outline=(255, 255, 255), width=int(S(4)))
+            d.rectangle((cx - S(460), cy + S(220), cx + S(460), cy + S(290)), fill=(200, 40, 50))
+        elif nome == "frasco_rachado":
+            q = min(1, t * 2)
+            yq = cy - S(160) + S(160) * q
+            d.polygon([(cx - S(60), yq - S(330)), (cx + S(60), yq - S(330)), (cx + S(60), yq - S(120)), (cx + S(260), yq + S(300)),
+                       (cx - S(260), yq + S(300)), (cx - S(60), yq - S(120))], fill=(225, 240, 245), outline=(255, 255, 255))
+            d.polygon([(cx - S(230), yq + S(230)), (cx + S(230), yq + S(230)), (cx + S(255), yq + S(295)), (cx - S(255), yq + S(295))], fill=(240, 220, 160))
+            d.rectangle((cx - S(450), cy + S(300), cx + S(450), cy + S(330)), fill=(120, 90, 60))
+            if q >= 1:
+                for (x1, y1, x2, y2, x3, y3) in [(-40, -60, 40, 40, 140, 120), (20, -200, -60, -40, -140, 160), (-20, 0, 120, 60, 200, 240), (0, -120, -150, 80, -220, 260)]:
+                    d.line((cx + S(x1), yq + S(y1), cx + S(x2), yq + S(y2), cx + S(x3), yq + S(y3)), fill=(90, 110, 130), width=int(S(6)))
+        elif nome == "chiclete":
+            # tablete de goma + bola de chiclete crescendo
+            for k in range(3):
+                x0 = cx - S(380) + k * S(70)
+                d.rounded_rectangle((x0, cy + S(60) - k * S(30), x0 + S(320), cy + S(150) - k * S(30)), int(S(18)), fill=(255, 150, 190), outline=(200, 90, 140), width=int(S(6)))
+            r = S(110) + S(160) * (0.5 + 0.5 * math.sin(t * 5))
+            bx, by = cx + S(170), cy - S(120)
+            d.ellipse((bx - r, by - r, bx + r, by + r), fill=(255, 120, 175), outline=(220, 80, 140), width=int(S(8)))
+            d.ellipse((bx - r * .5, by - r * .6, bx - r * .1, by - r * .25), fill=(255, 200, 225))
+        elif nome == "pneu":
+            ang = t * 4
+            d.ellipse((cx - S(330), cy - S(330), cx + S(330), cy + S(330)), fill=(35, 35, 40))
+            for k in range(16):
+                a = ang + k * math.pi / 8
+                d.line((cx + math.cos(a) * S(250), cy + math.sin(a) * S(250), cx + math.cos(a) * S(325), cy + math.sin(a) * S(325)), fill=(70, 70, 78), width=int(S(22)))
+            d.ellipse((cx - S(180), cy - S(180), cx + S(180), cy + S(180)), fill=(190, 195, 205), outline=(120, 125, 135), width=int(S(10)))
+            for k in range(5):
+                a = ang + k * 2 * math.pi / 5
+                d.ellipse((cx + math.cos(a) * S(100) - S(22), cy + math.sin(a) * S(100) - S(22), cx + math.cos(a) * S(100) + S(22), cy + math.sin(a) * S(100) + S(22)), fill=(90, 95, 105))
+        elif nome == "talheres":
+            brilho = int(40 * (0.5 + 0.5 * math.sin(t * 8)))
+            met = (190 + brilho // 2, 198 + brilho // 2, 210 + brilho // 2)
+            esc = (120, 128, 140)
+            # garfo
+            d.rounded_rectangle((cx - S(250), cy - S(60), cx - S(200), cy + S(380)), int(S(22)), fill=met, outline=esc, width=int(S(4)))
+            d.rounded_rectangle((cx - S(300), cy - S(200), cx - S(150), cy - S(40)), int(S(30)), fill=met, outline=esc, width=int(S(4)))
+            for k in range(4):
+                d.rectangle((cx - S(296) + k * S(40), cy - S(380), cx - S(276) + k * S(40), cy - S(180)), fill=met, outline=esc)
+            # faca
+            d.rounded_rectangle((cx + S(170), cy + S(40), cx + S(240), cy + S(380)), int(S(22)), fill=met, outline=esc, width=int(S(4)))
+            d.polygon([(cx + S(170), cy + S(50)), (cx + S(170), cy - S(380)), (cx + S(250), cy - S(300)), (cx + S(250), cy + S(50))], fill=met, outline=esc)
+            d.line((cx + S(200), cy - S(320), cx + S(200), cy + S(20)), fill=(255, 255, 255), width=int(S(8)))
+            # brilho
+            sx, sy = cx + S(20), cy - S(260) + S(40) * math.sin(t * 6)
+            for a in range(4):
+                aa = a * math.pi / 2
+                d.line((sx, sy, sx + math.cos(aa) * S(50), sy + math.sin(aa) * S(50)), fill=(255, 255, 255), width=int(S(8)))
+        elif nome == "pao":
+            d.ellipse((cx - S(360), cy - S(170), cx + S(360), cy + S(210)), fill=(205, 140, 70), outline=(150, 95, 45), width=int(S(10)))
+            d.ellipse((cx - S(300), cy - S(140), cx + S(300), cy + S(120)), fill=(225, 165, 90))
+            for k in range(3):
+                d.arc((cx - S(220) + k * S(150), cy - S(120), cx - S(80) + k * S(150), cy + S(40)), 200, 340, fill=(160, 100, 50), width=int(S(12)))
+            # brilhos de doce
+            for k in range(7):
+                a = k * 0.9 + t * 3
+                x = cx + math.cos(a) * S(300); y = cy - S(250) + math.sin(a * 1.3) * S(60)
+                rr = S(14) + S(8) * math.sin(t * 9 + k)
+                d.polygon([(x, y - rr * 2), (x + rr * .6, y), (x, y + rr * 2), (x - rr * .6, y)], fill=(255, 235, 120))
+        elif nome == "adocante":
+            # caixinha de adoçante em pastilhas, sem marca
+            d.rounded_rectangle((cx - S(200), cy - S(320), cx + S(200), cy + S(260)), int(S(30)), fill=(250, 250, 245), outline=(200, 200, 195), width=int(S(8)))
+            d.rectangle((cx - S(200), cy - S(140), cx + S(200), cy - S(20)), fill=(80, 180, 120))
+            ctext(d, cx, cy - S(80), "DOCE", fonte(MONT, int(S(80)), "Black Italic"), (255, 255, 255))
+            for k in range(6):
+                yy = cy + S(320) - ((t * 500 + k * 120) % 300) * s * .4
+                xx = cx - S(260) + k * S(105)
+                d.ellipse((xx - S(30), yy - S(30), xx + S(30), yy + S(30)), fill=(255, 255, 255), outline=(190, 190, 190), width=int(S(4)))
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))
