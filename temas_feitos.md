@@ -33,6 +33,10 @@
 | 29 | Chiclete (Thomas Adams, chicle de Santa Anna, substituto da borracha) | 44s | 1Da1jfzLCt1YPHtZOhE8xxLVk2W82blCU | 12/12 16h11 — fontes: Smithsonian Magazine, History.com, Britannica |
 | 30 | Aço inox (Harry Brearley, canos de arma, 1913, vinagre e limão) | 45s | 1CQI2KTKO8OuaL0fsBDvchuzu709G9k42 | 12/12 19h23 — fontes: Science Museum (Londres), Wikipedia (Harry Brearley) |
 | 31 | Sacarina / adoçante (Fahlberg, pão doce no jantar, 1878) | 44s | 1bXwMkDWHECi91e97Ewxrla0ZYTro72H9 | 13/12 09h43 — fontes: Science History Institute, Britannica |
+| 32 | Fósforo de riscar (John Walker, palito raspado, 1826, Samuel Jones/Lucifers) | 43s | 1IANJGZMfGwQa3lSULDL-482FOK8MUfpP | 13/12 12h43 — fontes: Smithsonian Magazine, Country Life |
+| 33 | Pneu / borracha vulcanizada (Goodyear, fogão, 1839, morreu devendo US$ 200 mil) | 46s | 1Zg8NXs8OddYIL1X0wLynqZiC28CoiWHZ | 13/12 15h43 — fontes: Lemelson-MIT, Linda Hall Library, Goodyear (história) |
+| 34 | Picolé (Frank Epperson, 11 anos, 1905, Pop's sicle, vendeu os direitos em 1925) | 44s | 1rYjFX12dvcxprQ7egeGdGBZivyAubuvX | 14/12 06h00 — fontes: Lemelson-MIT, NPR, History.com |
+| 35 | Pepsi (Caleb Bradham, farmácia, Brad's Drink 1893, dispepsia/pepsina, faliu com o açúcar) | 46s | 15VPutekgCHvMaxHPCt6MhdPWiFElaxqc | 14/12 09h31 — fontes: NC DNCR, Mental Floss, PepsiCo |
 
 Também evitar: heroína (droga). Já descartado por risco de alcance.
 
@@ -46,11 +50,15 @@ Obs.: o FPS foi criado em 1962 (não 1974). Sugestões pro próximo lote: aneste
 Lote 11/12 (28 a 31): para-brisa, chiclete, inox, sacarina. Teasers encadeados 28->29->30->31; o 31 tem teaser genérico. Objetos novos em cenas2.py: parabrisa, frasco_rachado, chiclete, pneu, talheres, pao, adocante.
 Cuidados: no inox, a história da "pilha de sucata que não enferrujou" não está nas fontes (ficou de fora). Na sacarina, descoberta em 1878 (artigo publicado em 1879). Sugestões pro próximo lote: pneu vulcanizado (Goodyear, conferir se é lenda), fósforo (John Walker), insulina, fio dental, Pepsi (remédio de farmácia), Bombril, Kodak.
 
+Lote 12/12 (32 a 35): fósforo, pneu, picolé, Pepsi. Teasers encadeados 32->33->34->35 (usando "No próximo vídeo", não "Amanhã"); o 35 tem teaser genérico. Objetos novos em cenas2.py: fosforo, fogao, picole, estomago.
+Cuidados: no picolé, cidade e ano da patente divergem nas fontes (ficou "perto de São Francisco" e sem ano da patente); NPR chama a história de "um pouco apócrifa". Na Pepsi, a origem do nome é disputada (entrou como "dizem que"). Sugestões pro próximo lote: insulina, fio dental, escova de dente, Bombril, Kodak, Dr Pepper, sorvete de casquinha.
+
 ## Análise de métricas
 - Até 04/12: tempo médio assistido Viagra 11s, Post-it 7,8s, Bolha 7,6s, Listerine 1,5s, Play-Doh 1,5s, Coca 1,1s. Saúde e corpo prendem mais.
 - 07/12 (Buffer, dados até 06/12 21h): WD-40 183 views/17 curtidas/11,3 s; Slinky 132/7/13,9 s; Micro-ondas 132/5/6,2 s (1 compartilhamento); Botox 131/1/13,3 s; Super Bonder 116/9/15,3 s; Minoxidil 87/2/4,2 s. 0 comentários em todos. Os vídeos de 02 a 03/12 aparecem com 0 views no Buffer (dado incompleto).
 - Última análise: 07/12. A próxima pode ser a partir de 11/12.
 
 ## Execuções sem produção
+- 12/12 05h: fila com 4 agendados; produzidos 4 (#32 a #35). Fila vai até 14/12 09h31. Análise semanal não feita (última em 07/12); próxima a partir de 14/12.
 - 11/12 05h: fila com 3 agendados; produzidos 4 (#28 a #31). Análise semanal não feita (última em 07/12, menos de 7 dias); próxima a partir de 14/12.
 - 10/12 05h (tarefa diária): fila com 6 agendados (#22 a #27, último em 11/12 20h58). Nada produzido, conforme a regra (6 ou mais = não produzir). Próxima análise de métricas a partir de 11/12.

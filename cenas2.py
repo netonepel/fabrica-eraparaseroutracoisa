@@ -697,6 +697,48 @@ def registrar(g):
                 yy = cy + S(320) - ((t * 500 + k * 120) % 300) * s * .4
                 xx = cx - S(260) + k * S(105)
                 d.ellipse((xx - S(30), yy - S(30), xx + S(30), yy + S(30)), fill=(255, 255, 255), outline=(190, 190, 190), width=int(S(4)))
+        elif nome == "fosforo":
+            # palito com chama tremulando
+            cy = cy + S(110)
+            d.rounded_rectangle((cx - S(26), cy - S(150), cx + S(26), cy + S(380)), int(S(14)), fill=(225, 190, 130), outline=(170, 130, 80), width=int(S(4)))
+            d.ellipse((cx - S(55), cy - S(240), cx + S(55), cy - S(110)), fill=(170, 40, 40), outline=(120, 25, 25), width=int(S(5)))
+            fl = 1 + 0.12 * math.sin(t * 22) + 0.06 * math.sin(t * 37)
+            for k, (r, cor) in enumerate([(130, (255, 140, 30)), (95, (255, 200, 60)), (55, (255, 245, 190))]):
+                rr = S(r) * fl
+                topo = cy - S(240) - rr * 2.2
+                d.polygon([(cx - rr, cy - S(220)), (cx + rr, cy - S(220)), (cx + rr * 0.15 * math.sin(t * 15), topo)], fill=cor)
+                d.ellipse((cx - rr, cy - S(220) - rr, cx + rr, cy - S(220) + rr), fill=cor)
+        elif nome == "fogao":
+            # fogão a lenha barrigudo, brasa pulsando
+            ferro = (60, 62, 70); esc = (30, 30, 36)
+            d.rectangle((cx - S(40), cy - S(420), cx + S(40), cy - S(250)), fill=ferro, outline=esc, width=int(S(5)))
+            d.ellipse((cx - S(230), cy - S(270), cx + S(230), cy + S(230)), fill=ferro, outline=esc, width=int(S(8)))
+            d.rectangle((cx - S(250), cy + S(200), cx + S(250), cy + S(250)), fill=esc)
+            for px in (-200, 170):
+                d.rectangle((cx + S(px), cy + S(250), cx + S(px + 30), cy + S(360)), fill=esc)
+            br = int(60 * (0.5 + 0.5 * math.sin(t * 10)))
+            d.rounded_rectangle((cx - S(110), cy - S(40), cx + S(110), cy + S(110)), int(S(20)), fill=(200 + br // 2, 70 + br, 20), outline=esc, width=int(S(6)))
+            for k in range(3):
+                yy = cy - S(450) - S(70) * k - S(60) * ((t * 2) % 1)
+                d.ellipse((cx - S(40) + S(20) * math.sin(t * 5 + k), yy - S(30), cx + S(40) + S(20) * math.sin(t * 5 + k), yy + S(30)), fill=(150, 150, 160))
+        elif nome == "picole":
+            # picolé com mordida e gota
+            d.rounded_rectangle((cx - S(26), cy + S(120), cx + S(26), cy + S(400)), int(S(16)), fill=(225, 190, 130), outline=(170, 130, 80), width=int(S(4)))
+            d.rounded_rectangle((cx - S(150), cy - S(330), cx + S(150), cy + S(170)), int(S(120)), fill=(240, 80, 110), outline=(180, 40, 70), width=int(S(6)))
+            d.rounded_rectangle((cx - S(150), cy - S(330), cx + S(150), cy - S(150)), int(S(120)), fill=(250, 200, 80))
+            d.line((cx - S(90), cy - S(250), cx - S(90), cy + S(80)), fill=(255, 170, 190), width=int(S(18)))
+            gy = cy + S(180) + S(160) * ((t * 1.5) % 1)
+            d.ellipse((cx + S(90), gy - S(22), cx + S(120), gy + S(22)), fill=(240, 80, 110))
+        elif nome == "estomago":
+            # estômago com ondinhas de azia
+            pulso = 1 + 0.05 * math.sin(t * 9)
+            d.ellipse((cx - S(260) * pulso, cy - S(160) * pulso, cx + S(200) * pulso, cy + S(260) * pulso), fill=(235, 130, 140), outline=(170, 70, 85), width=int(S(8)))
+            d.rounded_rectangle((cx - S(250), cy - S(380), cx - S(170), cy - S(80)), int(S(35)), fill=(235, 130, 140), outline=(170, 70, 85), width=int(S(8)))
+            d.rounded_rectangle((cx + S(120), cy + S(120), cx + S(330), cy + S(190)), int(S(30)), fill=(235, 130, 140), outline=(170, 70, 85), width=int(S(8)))
+            for k in range(3):
+                yy = cy - S(20) + S(80) * k
+                pts = [(cx - S(160) + S(30) * j, yy + S(18) * math.sin(j * 1.3 + t * 12)) for j in range(11)]
+                d.line(pts, fill=(255, 220, 80), width=int(S(10)))
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))
