@@ -739,6 +739,92 @@ def registrar(g):
                 yy = cy - S(20) + S(80) * k
                 pts = [(cx - S(160) + S(30) * j, yy + S(18) * math.sin(j * 1.3 + t * 12)) for j in range(11)]
                 d.line(pts, fill=(255, 220, 80), width=int(S(10)))
+        elif nome == "escova":
+            # escova de dente inclinada com cerdas e espuma
+            ang = -0.35 + 0.08 * math.sin(t * 10)
+            ca, sa = math.cos(ang), math.sin(ang)
+            def R(x, y): return (cx + S(x) * ca - S(y) * sa, cy + S(x) * sa + S(y) * ca)
+            d.polygon([R(-380, -30), R(220, -30), R(220, 30), R(-380, 30)], fill=(80, 170, 230), outline=(30, 100, 160))
+            d.polygon([R(220, -40), R(400, -40), R(400, 30), R(220, 30)], fill=(80, 170, 230), outline=(30, 100, 160))
+            for k in range(8):
+                x0 = 230 + k * 21
+                d.polygon([R(x0, -40), R(x0 + 15, -40), R(x0 + 15, -150), R(x0, -150)], fill=(245, 245, 250))
+            for k in range(5):
+                bx, by = R(260 + k * 35, -170 - 20 * math.sin(t * 6 + k))
+                r = S(22 + 6 * k % 3)
+                d.ellipse((bx - r, by - r, bx + r, by + r), fill=(255, 255, 255), outline=(200, 220, 240), width=int(S(3)))
+        elif nome == "osso":
+            # osso branco com furinhos
+            sc = 1 + 0.04 * math.sin(t * 8)
+            d.rounded_rectangle((cx - S(300) * sc, cy - S(45), cx + S(300) * sc, cy + S(45)), int(S(40)), fill=(240, 232, 210), outline=(170, 155, 120), width=int(S(6)))
+            for sx in (-1, 1):
+                for sy in (-1, 1):
+                    ex, ey = cx + sx * S(300) * sc, cy + sy * S(55)
+                    d.ellipse((ex - S(75), ey - S(75), ex + S(75), ey + S(75)), fill=(240, 232, 210), outline=(170, 155, 120), width=int(S(6)))
+            d.rounded_rectangle((cx - S(300) * sc, cy - S(40), cx + S(300) * sc, cy + S(40)), int(S(35)), fill=(240, 232, 210))
+            n = int(1 + t * 6) % 7
+            for k in range(n):
+                hx = cx + S(120) + S(28) * k
+                d.ellipse((hx - S(9), cy - S(9), hx + S(9), cy + S(9)), fill=(90, 70, 50))
+        elif nome == "geleca":
+            # massinha cor-de-rosa sendo esticada entre duas bolas
+            est = 0.6 + 0.4 * math.sin(t * 6)
+            lx, rx = cx - S(140) - S(160) * est, cx + S(140) + S(160) * est
+            for x0 in (lx, rx):
+                d.ellipse((x0 - S(130), cy - S(130), x0 + S(130), cy + S(130)), fill=(245, 140, 110), outline=(200, 90, 70), width=int(S(6)))
+            esp = S(70) * (1.2 - est * 0.8)
+            d.polygon([(lx, cy - esp), (rx, cy - esp), (rx, cy + esp), (lx, cy + esp)], fill=(245, 140, 110))
+            d.ellipse((lx - S(70), cy - S(90), lx - S(20), cy - S(50)), fill=(255, 200, 180))
+        elif nome == "caixa_areia":
+            # caixa de areia com grãos e pazinha
+            d.polygon([(cx - S(380), cy - S(60)), (cx + S(380), cy - S(60)), (cx + S(320), cy + S(260)), (cx - S(320), cy + S(260))], fill=(90, 160, 200), outline=(40, 90, 130))
+            d.ellipse((cx - S(360), cy - S(130), cx + S(360), cy + S(10)), fill=(225, 200, 150), outline=(180, 150, 100), width=int(S(5)))
+            random.seed(7)
+            for k in range(60):
+                gx = cx + random.uniform(-300, 300) * S(1)
+                gy = cy - S(60) + random.uniform(-45, 45) * S(1)
+                d.ellipse((gx - S(6), gy - S(6), gx + S(6), gy + S(6)), fill=(160, 130, 90))
+            py = cy - S(250) - S(40) * math.sin(t * 7)
+            d.rounded_rectangle((cx + S(150), py, cx + S(190), py + S(230)), int(S(12)), fill=(240, 90, 90))
+            d.rounded_rectangle((cx + S(90), py + S(200), cx + S(250), py + S(300)), int(S(18)), fill=(240, 90, 90))
+        elif nome == "saco_argila":
+            # saco de argila pingando bolinhas cinzas (absorvente industrial)
+            d.rounded_rectangle((cx - S(220), cy - S(300), cx + S(220), cy + S(280)), int(S(40)), fill=(205, 185, 150), outline=(140, 115, 80), width=int(S(7)))
+            d.rectangle((cx - S(150), cy - S(120), cx + S(150), cy + S(60)), fill=(240, 230, 210))
+            d.rectangle((cx - S(110), cy - S(70), cx + S(110), cy - S(50)), fill=(140, 115, 80))
+            d.rectangle((cx - S(110), cy - S(10), cx + S(60), cy + S(10)), fill=(140, 115, 80))
+            for k in range(6):
+                fy = cy + S(300) + S(160) * ((t * 2 + k / 6) % 1)
+                fx = cx - S(100) + S(40) * k
+                d.ellipse((fx - S(12), fy - S(12), fx + S(12), fy + S(12)), fill=(150, 150, 150))
+        elif nome == "casquinha":
+            # casquinha com duas bolas de sorvete (linhas recortadas dentro do cone)
+            cy = cy + S(130)
+            cone = [(cx - S(170), cy - S(40)), (cx + S(170), cy - S(40)), (cx, cy + S(420))]
+            d.polygon(cone, fill=(220, 160, 80))
+            camada = Image.new("RGBA", im.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(camada)
+            for k in range(-5, 6):
+                dl.line((cx + S(60) * k - S(150), cy - S(40), cx + S(60) * k + S(150), cy + S(420)), fill=(170, 115, 50, 255), width=int(S(5)))
+                dl.line((cx + S(60) * k + S(150), cy - S(40), cx + S(60) * k - S(150), cy + S(420)), fill=(170, 115, 50, 255), width=int(S(5)))
+            mask = Image.new("L", im.size, 0); ImageDraw.Draw(mask).polygon(cone, fill=255)
+            from PIL import ImageChops
+            camada.putalpha(ImageChops.multiply(camada.getchannel("A"), mask))
+            im.paste(camada, (0, 0), camada); d = ImageDraw.Draw(im)
+            d.polygon(cone, outline=(160, 105, 40))
+            bob = S(10) * math.sin(t * 8)
+            d.ellipse((cx - S(190), cy - S(260) + bob, cx + S(190), cy + S(20) + bob), fill=(250, 235, 200), outline=(210, 190, 150), width=int(S(5)))
+            d.ellipse((cx - S(160), cy - S(470) + bob, cx + S(160), cy - S(190) + bob), fill=(240, 120, 160), outline=(190, 80, 120), width=int(S(5)))
+            d.ellipse((cx - S(90), cy - S(430) + bob, cx - S(40), cy - S(390) + bob), fill=(255, 190, 210))
+        elif nome == "waffle":
+            # waffle plano que vai enrolando
+            w = S(380) * (1 - 0.5 * min(1, t * 1.4))
+            d.rounded_rectangle((cx - w, cy - S(300), cx + w, cy + S(300)), int(S(30)), fill=(225, 170, 90), outline=(160, 110, 40), width=int(S(7)))
+            for k in range(1, 6):
+                yy = cy - S(300) + k * S(100)
+                d.line((cx - w, yy, cx + w, yy), fill=(170, 120, 55), width=int(S(6)))
+            nx = max(2, int(w / S(90)))
+            for k in range(-nx, nx + 1):
+                d.line((cx + k * S(90), cy - S(300), cx + k * S(90), cy + S(300)), fill=(170, 120, 55), width=int(S(6)))
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))

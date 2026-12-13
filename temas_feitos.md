@@ -37,6 +37,10 @@
 | 33 | Pneu / borracha vulcanizada (Goodyear, fogão, 1839, morreu devendo US$ 200 mil) | 46s | 1Zg8NXs8OddYIL1X0wLynqZiC28CoiWHZ | 13/12 15h43 — fontes: Lemelson-MIT, Linda Hall Library, Goodyear (história) |
 | 34 | Picolé (Frank Epperson, 11 anos, 1905, Pop's sicle, vendeu os direitos em 1925) | 44s | 1rYjFX12dvcxprQ7egeGdGBZivyAubuvX | 14/12 06h00 — fontes: Lemelson-MIT, NPR, History.com |
 | 35 | Pepsi (Caleb Bradham, farmácia, Brad's Drink 1893, dispepsia/pepsina, faliu com o açúcar) | 46s | 15VPutekgCHvMaxHPCt6MhdPWiFElaxqc | 14/12 09h31 — fontes: NC DNCR, Mental Floss, PepsiCo |
+| 36 | Escova de dente (William Addis, preso em 1770 por tumulto, osso do jantar, cerdas de um guarda, fábrica em 1780, Wisdom) | 44s | 1uaH-noYy4uT-CR3vfKoXxk68qQ_azpcD | 14/12 13h05 — fontes: Wikipedia (Toothbrush), ACM Ubiquity, History.com |
+| 37 | Massinha Silly Putty (James Wright/GE, borracha sintética na 2ª Guerra, ovos de US$ 1 em 1950, 250 mil em 3 dias, Apollo 8) | 45s | 1sfkncb2ZwU6f0_nUhtuOpLkO6447Tfrv | 15/12 07h30 — fontes: Science History Institute (Distillations), Wikipedia (Silly Putty) |
+| 38 | Areia de gato (Ed Lowe, 1947, argila absorvente de fábrica, 10 sacos Kitty Litter, 65 centavos, deu de graça, vendida por ~US$ 200 mi em 1990) | 45s | 1mQwpZHNGYeo2_nJrHl7884GQUvj0n7-l | 15/12 10h49 — fontes: Mental Floss, Wikipedia (Ed Lowe), Michigan Public |
+| 39 | Casquinha de sorvete (Feira de St. Louis 1904, Ernest Hamwi e zalabia, 7 pretendentes, cones já em livro inglês dos anos 1880) | 45s | 1qu4LRae1N4fmagB3AZ0IxYENNRGJqpe0 | 15/12 22h01 — fontes: Library of Congress, TIME, Smithsonian Magazine |
 
 Também evitar: heroína (droga). Já descartado por risco de alcance.
 
@@ -53,12 +57,16 @@ Cuidados: no inox, a história da "pilha de sucata que não enferrujou" não est
 Lote 12/12 (32 a 35): fósforo, pneu, picolé, Pepsi. Teasers encadeados 32->33->34->35 (usando "No próximo vídeo", não "Amanhã"); o 35 tem teaser genérico. Objetos novos em cenas2.py: fosforo, fogao, picole, estomago.
 Cuidados: no picolé, cidade e ano da patente divergem nas fontes (ficou "perto de São Francisco" e sem ano da patente); NPR chama a história de "um pouco apócrifa". Na Pepsi, a origem do nome é disputada (entrou como "dizem que"). Sugestões pro próximo lote: insulina, fio dental, escova de dente, Bombril, Kodak, Dr Pepper, sorvete de casquinha.
 
+Lote 13/12 (36 a 39): escova de dente, massinha Silly Putty, areia de gato, casquinha. Teasers encadeados 36->37->38->39; o 39 tem teaser genérico. Objetos novos em cenas2.py: escova, osso, geleca, caixa_areia, saco_argila, casquinha, waffle.
+Cuidados: o objeto "ovo" é o ovo explodindo do micro-ondas (não serve como ovo de plástico). Na areia de gato, as fontes divergem se a vizinha pediu areia ou cinzas (ficou "areia") e sobre o ano da Tidy Cat (ficou de fora). Na casquinha, a história de Hamwi entrou como "dizem que" (TIME: não há prova contemporânea); o ano do livro de Agnes Marshall diverge (1887/1888), ficou "anos 1880". Sugestões pro próximo lote: fio dental, Dr Pepper, Kodak, Tupperware, Bombril, insulina.
+
 ## Análise de métricas
 - Até 04/12: tempo médio assistido Viagra 11s, Post-it 7,8s, Bolha 7,6s, Listerine 1,5s, Play-Doh 1,5s, Coca 1,1s. Saúde e corpo prendem mais.
 - 07/12 (Buffer, dados até 06/12 21h): WD-40 183 views/17 curtidas/11,3 s; Slinky 132/7/13,9 s; Micro-ondas 132/5/6,2 s (1 compartilhamento); Botox 131/1/13,3 s; Super Bonder 116/9/15,3 s; Minoxidil 87/2/4,2 s. 0 comentários em todos. Os vídeos de 02 a 03/12 aparecem com 0 views no Buffer (dado incompleto).
 - Última análise: 07/12. A próxima pode ser a partir de 11/12.
 
 ## Execuções sem produção
+- 13/12 05h: fila com 5 agendados; produzidos 4 (#36 a #39). Fila vai até 15/12 22h01. Análise semanal não feita (última em 07/12, 6 dias); próxima a partir de 14/12.
 - 12/12 05h: fila com 4 agendados; produzidos 4 (#32 a #35). Fila vai até 14/12 09h31. Análise semanal não feita (última em 07/12); próxima a partir de 14/12.
 - 11/12 05h: fila com 3 agendados; produzidos 4 (#28 a #31). Análise semanal não feita (última em 07/12, menos de 7 dias); próxima a partir de 14/12.
 - 10/12 05h (tarefa diária): fila com 6 agendados (#22 a #27, último em 11/12 20h58). Nada produzido, conforme a regra (6 ou mais = não produzir). Próxima análise de métricas a partir de 11/12.
