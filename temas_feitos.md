@@ -63,9 +63,16 @@ Cuidados: o objeto "ovo" é o ovo explodindo do micro-ondas (não serve como ovo
 ## Análise de métricas
 - Até 04/12: tempo médio assistido Viagra 11s, Post-it 7,8s, Bolha 7,6s, Listerine 1,5s, Play-Doh 1,5s, Coca 1,1s. Saúde e corpo prendem mais.
 - 07/12 (Buffer, dados até 06/12 21h): WD-40 183 views/17 curtidas/11,3 s; Slinky 132/7/13,9 s; Micro-ondas 132/5/6,2 s (1 compartilhamento); Botox 131/1/13,3 s; Super Bonder 116/9/15,3 s; Minoxidil 87/2/4,2 s. 0 comentários em todos. Os vídeos de 02 a 03/12 aparecem com 0 views no Buffer (dado incompleto).
-- Última análise: 07/12. A próxima pode ser a partir de 11/12.
+- 14/12 (Buffer, dados até 13/12 ~19h; #33 pneu ainda com 0): **formato curto + regras SEGUIDORES (#20 a #32, 13 vídeos)**: média de 103 views e 8,1 s de tempo médio; **0 comentários em todos** (a pergunta sim/não e o A ou B ainda não geraram nenhum). Formato longo (04 a 09/12, 12 vídeos): média de 155 views e 10,4 s. Ou seja: as regras não melhoraram views nem tempo médio em segundos; a retenção relativa ficou parecida (~18% de 45 s contra ~16% de 65 s).
+  - Melhores curtos: Fita crepe 222 views/10,7 s; Vaselina 152/8,8 s; Raio-X 116/8,7 s; Sacarina 50/11,2 s (poucas views, mas boa retenção); Chiclete 106/9,8 s/7 curtidas; Cotonete 120/8,4 s/8 curtidas.
+  - Piores curtos: Marca-passo 85/5,6 s; Fósforo 21/6,3 s; Para-brisa 96/6,8 s; Protetor solar 108/6,9 s; Ketchup 82/6,9 s.
+  - Destaques de todo o canal: Penicilina 450 views/16,3 s/34 curtidas/1 compartilhamento; Saquinho de chá 277/19,3 s/25 curtidas.
+  - Ajuste de temas: priorizar objeto de casa/oficina do dia a dia (fita crepe, vaselina, saquinho de chá) e remédio "famoso" (penicilina); evitar temas técnicos/médicos pouco conhecidos (marca-passo) e de carro/vidro (para-brisa foi mal, pneu ainda sem dado).
+  - Para o Neto decidir: o curto não está dando mais alcance; vale reavaliar se volta a ~60 s (os dois melhores do canal são longos).
+- Última análise: 14/12. A próxima a partir de 21/12.
 
 ## Execuções sem produção
+- 14/12 05h: fila com 6 agendados (#34 a #39, último em 15/12 22h01). Nada produzido, conforme a regra (6 ou mais). Análise semanal feita (ver acima). Obs.: o prompt da tarefa ainda fala em vídeo de 60 s, mas segui o CLAUDE.md (35 a 45 s, decisão de 07/12).
 - 13/12 05h: fila com 5 agendados; produzidos 4 (#36 a #39). Fila vai até 15/12 22h01. Análise semanal não feita (última em 07/12, 6 dias); próxima a partir de 14/12.
 - 12/12 05h: fila com 4 agendados; produzidos 4 (#32 a #35). Fila vai até 14/12 09h31. Análise semanal não feita (última em 07/12); próxima a partir de 14/12.
 - 11/12 05h: fila com 3 agendados; produzidos 4 (#28 a #31). Análise semanal não feita (última em 07/12, menos de 7 dias); próxima a partir de 14/12.
