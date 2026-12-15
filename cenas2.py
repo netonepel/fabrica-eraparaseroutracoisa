@@ -825,6 +825,58 @@ def registrar(g):
             nx = max(2, int(w / S(90)))
             for k in range(-nx, nx + 1):
                 d.line((cx + k * S(90), cy - S(300), cx + k * S(90), cy + S(300)), fill=(170, 120, 55), width=int(S(6)))
+        elif nome == "fralda":
+            # fralda dobrada (formato de calcinha) com botões de pressão, balançando
+            bob = S(12) * math.sin(t * 7)
+            y0 = cy - S(200) + bob
+            corpo = [(cx - S(360), y0), (cx + S(360), y0), (cx + S(300), y0 + S(170)), (cx + S(120), y0 + S(400)), (cx - S(120), y0 + S(400)), (cx - S(300), y0 + S(170))]
+            d.polygon(corpo, fill=(245, 248, 252), outline=(170, 190, 215))
+            d.line(corpo + [corpo[0]], fill=(170, 190, 215), width=int(S(8)))
+            d.rectangle((cx - S(360), y0, cx + S(360), y0 + S(60)), fill=(150, 200, 240))
+            for k in (-1, 1):
+                d.ellipse((cx + k * S(290) - S(22), y0 + S(8), cx + k * S(290) + S(22), y0 + S(52)), fill=(240, 240, 240), outline=(120, 140, 160), width=int(S(4)))
+            for k in range(-2, 3):
+                d.ellipse((cx + k * S(90) - S(14), y0 + S(180), cx + k * S(90) + S(14), y0 + S(208)), fill=(255, 200, 120))
+        elif nome == "marshmallow":
+            # três marshmallows cilíndricos fofos, um pulando
+            for k, (dx, dy) in enumerate([(-S(220), S(120)), (S(220), S(120)), (0, -S(120))]):
+                pulo = S(40) * abs(math.sin(t * 6 + k)) if k == 2 else 0
+                x, y = cx + dx, cy + dy - pulo
+                d.rounded_rectangle((x - S(170), y - S(110), x + S(170), y + S(130)), int(S(70)), fill=(250, 248, 242), outline=(215, 205, 190), width=int(S(6)))
+                d.ellipse((x - S(170), y - S(160), x + S(170), y - S(60)), fill=(255, 253, 248), outline=(215, 205, 190), width=int(S(6)))
+                d.ellipse((x - S(60), y - S(130), x + S(10), y - S(100)), fill=(255, 225, 235))
+        elif nome == "flor_malva":
+            # planta de malva: caule, folhas e flores rosadas que abrem
+            d.line((cx, cy + S(450), cx, cy - S(250)), fill=(70, 140, 70), width=int(S(16)))
+            for k in (-1, 1):
+                d.ellipse((cx + k * S(30) - S(120) + k * S(90), cy + S(150), cx + k * S(30) + S(120) + k * S(90), cy + S(250)), fill=(90, 170, 90))
+            ab = 0.6 + 0.4 * min(1, t * 2)
+            for (fx, fy) in [(0, -S(300)), (-S(180), -S(80)), (S(180), S(20))]:
+                x, y = cx + fx, cy + fy
+                if fx: d.line((cx, y + S(60), x, y), fill=(70, 140, 70), width=int(S(10)))
+                for a in range(5):
+                    ang = a * 2 * math.pi / 5 + t
+                    px, py = x + S(75) * ab * math.cos(ang), y + S(75) * ab * math.sin(ang)
+                    d.ellipse((px - S(60) * ab, py - S(60) * ab, px + S(60) * ab, py + S(60) * ab), fill=(240, 170, 200))
+                d.ellipse((x - S(30), y - S(30), x + S(30), y + S(30)), fill=(200, 80, 130))
+        elif nome == "xicara":
+            # xícara de café com fumaça ondulando
+            d.ellipse((cx - S(330), cy + S(230), cx + S(330), cy + S(330)), fill=(235, 230, 220), outline=(180, 170, 160), width=int(S(5)))
+            d.rounded_rectangle((cx - S(240), cy - S(150), cx + S(240), cy + S(260)), int(S(60)), fill=(250, 250, 248), outline=(180, 170, 160), width=int(S(6)))
+            d.ellipse((cx - S(240), cy - S(190), cx + S(240), cy - S(110)), fill=(110, 65, 35), outline=(180, 170, 160), width=int(S(6)))
+            d.ellipse((cx + S(200), cy - S(80), cx + S(380), cy + S(140)), outline=(250, 250, 248), width=int(S(36)))
+            for k in (-1, 0, 1):
+                pts = [(cx + k * S(110) + S(30) * math.sin(j * 0.9 + t * 8 + k), cy - S(230) - j * S(40)) for j in range(5)]
+                d.line(pts, fill=(235, 235, 235), width=int(S(14)))
+        elif nome == "tecido_roxo":
+            # rolo de tecido roxo que vai desenrolando
+            ext = S(400) + S(200) * min(1, t * 1.5)
+            d.rectangle((cx - S(250), cy - S(200), cx - S(250) + ext + S(150), cy + S(200)), fill=(130, 60, 160))
+            for k in range(1, 8):
+                xx = cx - S(250) + k * S(80)
+                if xx < cx - S(250) + ext + S(150): d.line((xx, cy - S(200), xx, cy + S(200)), fill=(150, 80, 180), width=int(S(5)))
+            d.ellipse((cx - S(400), cy - S(220), cx - S(160), cy + S(220)), fill=(110, 45, 140), outline=(80, 30, 110), width=int(S(6)))
+            d.ellipse((cx - S(310), cy - S(50), cx - S(250), cy + S(50)), fill=(60, 20, 80))
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))
