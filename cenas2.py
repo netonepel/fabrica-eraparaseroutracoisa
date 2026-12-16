@@ -877,6 +877,71 @@ def registrar(g):
                 if xx < cx - S(250) + ext + S(150): d.line((xx, cy - S(200), xx, cy + S(200)), fill=(150, 80, 180), width=int(S(5)))
             d.ellipse((cx - S(400), cy - S(220), cx - S(160), cy + S(220)), fill=(110, 45, 140), outline=(80, 30, 110), width=int(S(6)))
             d.ellipse((cx - S(310), cy - S(50), cx - S(250), cy + S(50)), fill=(60, 20, 80))
+        elif nome == "curativo":
+            # curativo adesivo genérico (cor de pele, gaze no meio, furinhos), girando de leve
+            ang = math.radians(-20 + 10 * math.sin(t * 4))
+            ca, sa = math.cos(ang), math.sin(ang)
+            def R(x, y): return (cx + x * ca - y * sa, cy + x * sa + y * ca)
+            L, A = S(420), S(130)
+            d.polygon([R(-L, -A), R(L, -A), R(L, A), R(-L, A)], fill=(235, 190, 150))
+            for k in (-1, 1):
+                ex = k * L
+                d.ellipse((R(ex, 0)[0] - A, R(ex, 0)[1] - A, R(ex, 0)[0] + A, R(ex, 0)[1] + A), fill=(235, 190, 150))
+            g = S(150)
+            d.polygon([R(-g, -A * .8), R(g, -A * .8), R(g, A * .8), R(-g, A * .8)], fill=(250, 245, 240))
+            for i in range(-3, 4):
+                for j in (-1, 0, 1):
+                    for base_x in (-S(290), S(290)):
+                        px, py = R(base_x + i * S(25), j * S(45))
+                        d.ellipse((px - S(6), py - S(6), px + S(6), py + S(6)), fill=(205, 155, 115))
+        elif nome == "rolo_filme":
+            # rolo de filme plástico transparente desenrolando sobre uma tigela
+            d.pieslice((cx - S(300), cy + S(20), cx + S(300), cy + S(420)), 0, 180, fill=(230, 120, 80))
+            ext = S(150) + S(250) * min(1, t * 1.6)
+            d.polygon([(cx - S(300), cy - S(260)), (cx + S(300), cy - S(260)), (cx + S(320), cy - S(260) + ext), (cx - S(320), cy - S(260) + ext)], fill=(200, 230, 245))
+            d.line((cx - S(320), cy - S(260) + ext, cx + S(320), cy - S(260) + ext), fill=(240, 250, 255), width=int(S(6)))
+            for k in range(3):
+                x = cx - S(200) + k * S(160)
+                d.line((x, cy - S(220), x + S(50), cy - S(260) + ext - S(20)), fill=(240, 250, 255), width=int(S(5)))
+            d.rounded_rectangle((cx - S(340), cy - S(340), cx + S(340), cy - S(240)), int(S(45)), fill=(225, 240, 250), outline=(150, 180, 200), width=int(S(6)))
+            d.ellipse((cx - S(370), cy - S(340), cx - S(300), cy - S(240)), fill=(170, 200, 220), outline=(130, 160, 180), width=int(S(5)))
+        elif nome == "aviao":
+            # aviãozinho antigo de hélice cruzando a tela
+            x0 = cx + S(160) * math.sin(t * 2.5) ; y0 = cy + S(30) * math.sin(t * 5)
+            d.rounded_rectangle((x0 - S(380), y0 - S(70), x0 + S(300), y0 + S(70)), int(S(60)), fill=(200, 205, 215), outline=(120, 125, 140), width=int(S(6)))
+            d.polygon([(x0 - S(120), y0 - S(40)), (x0 + S(80), y0 - S(40)), (x0 + S(10), y0 - S(330)), (x0 - S(110), y0 - S(330))], fill=(170, 175, 190))
+            d.polygon([(x0 - S(120), y0 + S(40)), (x0 + S(80), y0 + S(40)), (x0 + S(10), y0 + S(330)), (x0 - S(110), y0 + S(330))], fill=(150, 155, 170))
+            d.polygon([(x0 - S(380), y0 - S(40)), (x0 - S(300), y0 - S(40)), (x0 - S(360), y0 - S(200)), (x0 - S(420), y0 - S(200))], fill=(170, 175, 190))
+            d.ellipse((x0 + S(100), y0 - S(50), x0 + S(200), y0 + S(10)), fill=(120, 190, 230))
+            hp = S(160) * abs(math.cos(t * 40))
+            d.rectangle((x0 + S(300), y0 - S(15), x0 + S(330), y0 + S(15)), fill=(90, 90, 100))
+            d.ellipse((x0 + S(305), y0 - hp - S(10), x0 + S(335), y0 + hp + S(10)), fill=(110, 80, 50))
+        elif nome == "tonica":
+            # copo de água tônica com bolhas; com t alto, brilha azul (luz negra)
+            br = min(1, t * 1.5)
+            for r in (S(420), S(360), S(300)):
+                a = int(60 * br)
+                d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(40 + a // 3, 40 + a // 3, 90 + a))
+            liq = tuple(int(a + (b - a) * br) for a, b in zip((225, 240, 230), (120, 200, 255)))
+            d.polygon([(cx - S(200), cy - S(300)), (cx + S(200), cy - S(300)), (cx + S(160), cy + S(330)), (cx - S(160), cy + S(330))], fill=(235, 240, 245), outline=(180, 190, 200))
+            d.polygon([(cx - S(185), cy - S(200)), (cx + S(185), cy - S(200)), (cx + S(150), cy + S(315)), (cx - S(150), cy + S(315))], fill=liq)
+            for k in range(9):
+                bx = cx - S(120) + (k * 37 % 240) * s
+                by = cy + S(300) - ((k * 90 + t * 900) % 480) * s
+                d.ellipse((bx - S(12), by - S(12), bx + S(12), by + S(12)), outline=(255, 255, 255), width=int(S(4)))
+            d.ellipse((cx + S(40), cy - S(260), cx + S(200), cy - S(140)), fill=(250, 240, 120), outline=(200, 190, 60), width=int(S(5)))
+        elif nome == "banheira":
+            # banheira com jatos de bolhas subindo
+            d.rounded_rectangle((cx - S(420), cy - S(60), cx + S(420), cy + S(260)), int(S(90)), fill=(245, 245, 250), outline=(170, 175, 190), width=int(S(8)))
+            d.rectangle((cx - S(400), cy - S(60), cx + S(400), cy + S(20)), fill=(110, 190, 230))
+            for k in range(14):
+                bx = cx - S(360) + (k * 53 % 720) * s
+                h = ((k * 70 + t * 700) % 260) * s
+                r = S(14 + (k % 3) * 8)
+                d.ellipse((bx - r, cy - S(30) - h - r, bx + r, cy - S(30) - h + r), outline=(200, 235, 255), width=int(S(5)))
+            for k in (-1, 1):
+                d.rectangle((cx + k * S(300) - S(20), cy + S(250), cx + k * S(300) + S(20), cy + S(320)), fill=(190, 160, 60))
+            d.rounded_rectangle((cx + S(300), cy - S(220), cx + S(340), cy - S(60)), int(S(15)), fill=(190, 195, 205))
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))

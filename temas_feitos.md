@@ -45,6 +45,10 @@
 | 41 | Marshmallow (malva do pântano, raiz com mel no Egito, remédio de tosse/garganta, França ~1850, trocada por gelatina, extrusão 1955) | 46s | 1MRncFTiTw8CA2QFRkb7spyM-wdxMI7dS | 16/12 14h27 — fontes: Mental Floss, Encyclopedia.com (Gale), UBC FNH200 |
 | 42 | Café descafeinado (Ludwig Roselius, pai morreu em 1902, carga molhada de água do mar como lenda, patente 1905 com benzeno) | 45s | 1TVDLWHJCSG5379V9pK58-bI4eL6KxEsT | 16/12 22h26 — fontes: Atlas Obscura, Wolfsonian-FIU, Wikipedia (Café HAG) |
 | 43 | Cor malva / roxo sintético (William Perkin, 18 anos, 1856, quinino contra malária, gosma preta + álcool) | 46s | 1jRlx9Kec3Gkj7wJsr0C6bDXA9QibdV2O | 17/12 14h41 — fontes: Science History Institute, JSTOR Daily, Linda Hall Library |
+| 44 | Band-Aid / curativo (Earle Dickson, comprador de algodão da J&J, esposa Josephine com cortes na cozinha, gaze no meio da fita, US$ 3 mil no 1º ano, de graça pros escoteiros, US$ 30 mi/ano em 1961) | 45s | 1zoV_QR6i0vXIGQNg56dZXVN7Xp0RE1zP | 17/12 17h41 — fontes: Lemelson-MIT, Smithsonian Magazine |
+| 45 | Filme plástico / Saran (Ralph Wiley, Dow, 1933, película verde e fedida na vidraria, spray em aviões de caça, embalagem de metralhadoras, varejo 1949, 200 mi de rolos em 5 anos) | 45s | 1IL2H3Gt4wFemb7mKtmjb5Xu4RL-eZ6Pv | 17/12 22h55 — fontes: Wikipedia (Saran), Dow (história), PlanSponsor |
+| 46 | Água tônica (quinino da casca da cinchona, Peru, britânicos na Índia contra malária, gás e açúcar, 1858 Londres, hoje ~20+ litros pra dose de remédio, brilha na luz UV) | 44s | 1Vx0jhgrY8SpcsK9vYEDQ5oSx539KTzdE | 18/12 13h22 — fontes: Wikipedia (Tonic water), Scientific American, Mental Floss |
+| 47 | Hidromassagem / Jacuzzi (irmãos italianos na Califórnia, hélices e avião do correio, bombas de irrigação, filho Kenny com artrite, bomba J-300, vendas 1956 a hospitais e escolas, banheira com jatos 1968) | 45s | 1KO0MVKMg9nWWWHBkP9B24SHasQwbZlfD | 18/12 17h19 — fontes: Wikipedia (Jacuzzi), Jacuzzi (história), FundingUniverse |
 
 Também evitar: heroína (droga). Já descartado por risco de alcance.
 
@@ -67,6 +71,9 @@ Cuidados: o objeto "ovo" é o ovo explodindo do micro-ondas (não serve como ovo
 Lote 15/12 (40 a 43): fralda, marshmallow, descafeinado, cor malva (Perkin). Teasers encadeados 40->41->42->43; o 43 tem teaser genérico. Objetos novos em cenas2.py: fralda, marshmallow, flor_malva, xicara, tecido_roxo.
 Cuidados: na fralda, as fontes divergem no ano da cortina (1946 vs. fim dos anos 1940): ficou "anos 1940"; número de patentes dela diverge (ficou de fora). No descafeinado, a carga molhada de água do mar entrou como "conta-se" / "pode ser lenda"; patente alemã 1905 (as americanas são de 1908). No marshmallow, a extrusão é de 1955 (não 1948); a troca por gelatina não tem ano (ficou sem). No Perkin, rainha Vitória e número de moluscos ficaram de fora (sem fonte). O teaser do #40 diz "Amanhã", mas o #41 sai no mesmo dia (16/12): nos próximos, usar "No próximo vídeo". Sugestões pro próximo lote: Dr Pepper, Kodak, Tupperware, Bombril, fio dental, batata chips (conferir lenda), água tônica (sem falar de gin).
 
+Lote 16/12 (44 a 47): band-aid, filme plástico, água tônica, hidromassagem (Jacuzzi). Teasers encadeados 44->45->46->47; o 47 não tem teaser (fecha direto no CTA). Objetos novos em cenas2.py: curativo, rolo_filme, aviao, tonica, banheira.
+Cuidados: no band-aid, nenhuma fonte dá o ano exato da invenção (ficou sem ano; patente 1926) e o nome Band-Aid só aparece em texto (desenho é curativo genérico). No Saran, "Sarah e Ann" é etimologia popular (ficou de fora); o nome "eonite" não está nas fontes; varejo em 1949 (o anúncio da Dow é de 1953). Na tônica, sem gin; a conta dos "mais de 20 litros" é nossa (dose terapêutica de 2.100 mg/dia da Wikipedia dividida pelo limite de 83 a 100 mg/L); Schweppes 1870 não confirmado (ficou de fora). Na Jacuzzi, idade de 15 meses só no site da empresa (ficou "ainda bebê"/"filho pequeno"); a queda de avião de 1921 ficou de fora (tragédia). Sugestões pro próximo lote: Dr Pepper, Kodak, Tupperware, Bombril, fio dental, batata chips (conferir lenda), cookie com gotas de chocolate (conferir lenda).
+
 ## Análise de métricas
 - Até 04/12: tempo médio assistido Viagra 11s, Post-it 7,8s, Bolha 7,6s, Listerine 1,5s, Play-Doh 1,5s, Coca 1,1s. Saúde e corpo prendem mais.
 - 07/12 (Buffer, dados até 06/12 21h): WD-40 183 views/17 curtidas/11,3 s; Slinky 132/7/13,9 s; Micro-ondas 132/5/6,2 s (1 compartilhamento); Botox 131/1/13,3 s; Super Bonder 116/9/15,3 s; Minoxidil 87/2/4,2 s. 0 comentários em todos. Os vídeos de 02 a 03/12 aparecem com 0 views no Buffer (dado incompleto).
@@ -79,6 +86,7 @@ Cuidados: na fralda, as fontes divergem no ano da cortina (1946 vs. fim dos anos
 - Última análise: 14/12. A próxima a partir de 21/12.
 
 ## Execuções sem produção
+- 16/12 05h17: fila com 4 agendados (#40 a #43); produzidos 4 (#44 a #47). Fila vai até 18/12 17h19. Análise semanal não feita (última em 14/12); próxima a partir de 21/12. Obs.: o prompt da tarefa ainda fala em 60 s; segui o CLAUDE.md (35 a 45 s).
 - 15/12 05h17: fila com 3 agendados (#37 a #39); produzidos 4 (#40 a #43). Fila vai até 17/12 14h41. Análise semanal não feita (última em 14/12); próxima a partir de 21/12. Obs.: o prompt da tarefa ainda fala em 60 s; segui o CLAUDE.md (35 a 45 s).
 - 14/12 05h: fila com 6 agendados (#34 a #39, último em 15/12 22h01). Nada produzido, conforme a regra (6 ou mais). Análise semanal feita (ver acima). Obs.: o prompt da tarefa ainda fala em vídeo de 60 s, mas segui o CLAUDE.md (35 a 45 s, decisão de 07/12).
 - 13/12 05h: fila com 5 agendados; produzidos 4 (#36 a #39). Fila vai até 15/12 22h01. Análise semanal não feita (última em 07/12, 6 dias); próxima a partir de 14/12.
