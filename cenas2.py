@@ -942,6 +942,45 @@ def registrar(g):
             for k in (-1, 1):
                 d.rectangle((cx + k * S(300) - S(20), cy + S(250), cx + k * S(300) + S(20), cy + S(320)), fill=(190, 160, 60))
             d.rounded_rectangle((cx + S(300), cy - S(220), cx + S(340), cy - S(60)), int(S(15)), fill=(190, 195, 205))
+        elif nome == "pote_plastico":
+            # pote de plástico com tampa que sobe e desce ("arroto" do lacre)
+            up = S(40) * abs(math.sin(t * 6))
+            d.rounded_rectangle((cx - S(300), cy - S(120), cx + S(300), cy + S(260)), int(S(50)), fill=(200, 235, 225), outline=(120, 170, 160), width=int(S(7)))
+            d.rectangle((cx - S(280), cy - S(40), cx + S(280), cy + S(230)), fill=(170, 215, 205))
+            d.rounded_rectangle((cx - S(330), cy - S(190) - up, cx + S(330), cy - S(110) - up), int(S(30)), fill=(240, 120, 80), outline=(190, 80, 50), width=int(S(7)))
+            d.rounded_rectangle((cx + S(300), cy - S(185) - up, cx + S(380), cy - S(130) - up), int(S(20)), fill=(240, 120, 80), outline=(190, 80, 50), width=int(S(5)))
+            if up > S(20):
+                for k in (-1, 0, 1):
+                    d.line((cx + k * S(120), cy - S(220) - up, cx + k * S(140), cy - S(280) - up), fill=(255, 255, 255), width=int(S(10)))
+        elif nome == "lavalouca":
+            # roda com pratos em pé dentro de uma caldeira de cobre, com jatos de água
+            d.rounded_rectangle((cx - S(380), cy - S(60), cx + S(380), cy + S(320)), int(S(40)), fill=(190, 110, 60), outline=(130, 70, 35), width=int(S(8)))
+            d.ellipse((cx - S(380), cy - S(140), cx + S(380), cy + S(20)), fill=(150, 85, 45), outline=(130, 70, 35), width=int(S(8)))
+            for k in range(7):
+                a = k * math.pi / 3.5 + t * 3
+                px = cx + S(260) * math.cos(a)
+                py = cy - S(60) + S(45) * math.sin(a)
+                d.ellipse((px - S(55), py - S(200), px + S(55), py), fill=(250, 250, 245), outline=(90, 120, 200), width=int(S(6)))
+            for k in range(-3, 4):
+                yy = cy + S(60) - S(80) * ((t * 5 + k * 0.3) % 1)
+                d.ellipse((cx + k * S(90) - S(14), yy - S(14), cx + k * S(90) + S(14), yy + S(14)), fill=(140, 200, 255))
+        elif nome == "cookie":
+            # biscoito com gotas de chocolate girando devagar
+            d.ellipse((cx - S(320), cy - S(320), cx + S(320), cy + S(320)), fill=(215, 160, 90), outline=(170, 115, 55), width=int(S(10)))
+            for k in range(11):
+                a = k * 2.4 + t * 1.5
+                r = S(60) + S(220) * ((k * 37) % 100) / 100
+                px, py = cx + r * math.cos(a), cy + r * math.sin(a)
+                d.ellipse((px - S(32), py - S(28), px + S(32), py + S(28)), fill=(80, 45, 25))
+        elif nome == "isotonico":
+            # garrafa genérica de bebida esportiva verde-limão, sem rótulo de marca
+            d.rounded_rectangle((cx - S(170), cy - S(250), cx + S(170), cy + S(330)), int(S(60)), fill=(170, 230, 60), outline=(100, 160, 30), width=int(S(8)))
+            d.rectangle((cx - S(90), cy - S(330), cx + S(90), cy - S(240)), fill=(170, 230, 60), outline=(100, 160, 30), width=int(S(6)))
+            d.rounded_rectangle((cx - S(110), cy - S(400), cx + S(110), cy - S(320)), int(S(15)), fill=(30, 30, 30))
+            d.rectangle((cx - S(170), cy - S(40), cx + S(170), cy + S(110)), fill=(250, 250, 250))
+            for k in range(4):
+                yy = cy + S(250) - S(400) * ((t * 2 + k * 0.25) % 1)
+                d.ellipse((cx - S(100) + k * S(60) - S(12), yy - S(12), cx - S(100) + k * S(60) + S(12), yy + S(12)), fill=(220, 255, 160))
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))
