@@ -93,6 +93,7 @@ Cuidados: no Tupperware, o ano em que Tupper entrou na DuPont diverge (1937 vs. 
 - Última análise: 14/12. A próxima a partir de 21/12.
 
 ## Execuções sem produção
+- 18/12 05h22: fila com 6 agendados (#46 a #51, último em 19/12 19h23). Nada produzido, conforme a regra (6 ou mais). Análise semanal não feita (última em 14/12); próxima a partir de 21/12.
 - 17/12 05h22: fila com 5 agendados (#43 a #47); produzidos 4 (#48 a #51). Fila vai até 19/12 19h23. Análise semanal não feita (última em 14/12); próxima a partir de 21/12. Obs.: o prompt da tarefa ainda fala em 60 s; segui o CLAUDE.md (35 a 45 s).
 - 16/12 05h17: fila com 4 agendados (#40 a #43); produzidos 4 (#44 a #47). Fila vai até 18/12 17h19. Análise semanal não feita (última em 14/12); próxima a partir de 21/12. Obs.: o prompt da tarefa ainda fala em 60 s; segui o CLAUDE.md (35 a 45 s).
 - 15/12 05h17: fila com 3 agendados (#37 a #39); produzidos 4 (#40 a #43). Fila vai até 17/12 14h41. Análise semanal não feita (última em 14/12); próxima a partir de 21/12. Obs.: o prompt da tarefa ainda fala em 60 s; segui o CLAUDE.md (35 a 45 s).
