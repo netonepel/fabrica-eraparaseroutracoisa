@@ -981,6 +981,43 @@ def registrar(g):
             for k in range(4):
                 yy = cy + S(250) - S(400) * ((t * 2 + k * 0.25) % 1)
                 d.ellipse((cx - S(100) + k * S(60) - S(12), yy - S(12), cx - S(100) + k * S(60) + S(12), yy + S(12)), fill=(220, 255, 160))
+        elif nome == "ar_condicionado":
+            # aparelho split genérico na parede soprando ondas de ar frio
+            d.rounded_rectangle((cx - S(400), cy - S(260), cx + S(400), cy - S(40)), int(S(50)), fill=(245, 248, 252), outline=(160, 170, 185), width=int(S(8)))
+            d.rectangle((cx - S(340), cy - S(90), cx + S(340), cy - S(70)), fill=(170, 180, 195))
+            d.ellipse((cx + S(300), cy - S(220), cx + S(330), cy - S(190)), fill=(90, 210, 120))
+            for k in range(3):
+                off = ((t * 3 + k / 3) % 1)
+                yy = cy + S(10) + S(320) * off
+                pts = [(cx + x * s, yy + S(25) * math.sin(x / 60 + t * 8)) for x in range(-300, 301, 30)]
+                d.line(pts, fill=(150, 210, 255), width=int(S(12)))
+        elif nome == "pomada":
+            # pote genérico de pomada (sem marca) com vapor subindo
+            d.rounded_rectangle((cx - S(250), cy - S(40), cx + S(250), cy + S(280)), int(S(40)), fill=(235, 240, 245), outline=(140, 150, 165), width=int(S(8)))
+            d.rectangle((cx - S(250), cy + S(40), cx + S(250), cy + S(160)), fill=(120, 190, 160))
+            d.rounded_rectangle((cx - S(270), cy - S(110), cx + S(270), cy - S(30)), int(S(20)), fill=(200, 205, 215), outline=(140, 150, 165), width=int(S(7)))
+            for k in (-1, 0, 1):
+                ph = t * 6 + k
+                pts = [(cx + k * S(140) + S(30) * math.sin(y / 40 + ph), cy - S(140) - y * s) for y in range(0, 300, 20)]
+                d.line(pts, fill=(255, 255, 255), width=int(S(10)))
+        elif nome == "batata_chips":
+            # lascas de batata frita girando
+            for k in range(6):
+                a = k * 1.05 + t * 1.2
+                px = cx + S(220) * math.cos(a)
+                py = cy + S(180) * math.sin(a)
+                w, h = S(150), S(110)
+                d.ellipse((px - w, py - h, px + w, py + h), fill=(240, 200, 90), outline=(200, 150, 50), width=int(S(6)))
+                d.ellipse((px - S(40), py - S(20), px - S(20), py), fill=(205, 150, 60))
+                d.ellipse((px + S(30), py + S(10), px + S(50), py + S(30)), fill=(205, 150, 60))
+        elif nome == "disco":
+            # disco voador de brinquedo (ou forma de torta) planando
+            yy = cy - S(60) * math.sin(t * math.pi * 2)
+            xx = cx + S(120) * math.sin(t * math.pi)
+            d.ellipse((xx - S(330), yy - S(110), xx + S(330), yy + S(110)), fill=(230, 80, 70), outline=(160, 40, 35), width=int(S(9)))
+            d.ellipse((xx - S(220), yy - S(65), xx + S(220), yy + S(55)), outline=(250, 140, 120), width=int(S(7)))
+            for k in range(3):
+                d.line((xx - S(380) - k * S(70), yy + (k - 1) * S(50), xx - S(450) - k * S(90), yy + (k - 1) * S(50)), fill=(255, 255, 255), width=int(S(8)))
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))
