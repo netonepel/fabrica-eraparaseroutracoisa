@@ -1018,6 +1018,55 @@ def registrar(g):
             d.ellipse((xx - S(220), yy - S(65), xx + S(220), yy + S(55)), outline=(250, 140, 120), width=int(S(7)))
             for k in range(3):
                 d.line((xx - S(380) - k * S(70), yy + (k - 1) * S(50), xx - S(450) - k * S(90), yy + (k - 1) * S(50)), fill=(255, 255, 255), width=int(S(8)))
+        elif nome == "ziper":
+            # zíper genérico abrindo e fechando (duas fileiras de dentinhos e um cursor)
+            ab = 0.5 + 0.5 * math.sin(t * math.pi * 2)
+            cur_y = cy - S(380) + S(700) * ab
+            d.rectangle((cx - S(230), cy - S(420), cx - S(40), cy + S(420)), fill=(60, 90, 160))
+            d.rectangle((cx + S(40), cy - S(420), cx + S(230), cy + S(420)), fill=(60, 90, 160))
+            for k in range(22):
+                y = cy - S(410) + k * S(38)
+                gap = S(0) if y > cur_y else S(60) * min(1, (cur_y - y) / S(200))
+                lado = -1 if k % 2 else 1
+                x0 = cx - gap * (1 if lado < 0 else -1)
+                d.rectangle((x0 - S(45) + lado * S(10), y, x0 + S(45) + lado * S(10), y + S(22)), fill=(210, 210, 220), outline=(150, 150, 160))
+            d.rounded_rectangle((cx - S(60), cur_y - S(40), cx + S(60), cur_y + S(60)), int(S(15)), fill=(190, 190, 200), outline=(120, 120, 130), width=int(S(5)))
+            d.rounded_rectangle((cx - S(30), cur_y + S(50), cx + S(30), cur_y + S(190)), int(S(20)), fill=(170, 170, 180), outline=(120, 120, 130), width=int(S(5)))
+        elif nome == "bota":
+            # bota de cano alto com cadarço comprido balançando
+            d.polygon([(cx - S(180), cy - S(380)), (cx + S(80), cy - S(380)), (cx + S(90), cy + S(160)), (cx + S(380), cy + S(220)),
+                       (cx + S(380), cy + S(360)), (cx - S(200), cy + S(360))], fill=(130, 80, 40), outline=(80, 45, 20))
+            d.rectangle((cx - S(220), cy + S(330), cx + S(400), cy + S(380)), fill=(50, 35, 25))
+            for k in range(9):
+                y = cy - S(340) + k * S(55)
+                d.line((cx - S(120), y, cx + S(40), y + S(30)), fill=(240, 230, 200), width=int(S(8)))
+                d.line((cx + S(40), y, cx - S(120), y + S(30)), fill=(240, 230, 200), width=int(S(8)))
+            bal = math.sin(t * 6) * S(60)
+            d.line([(cx - S(40), cy - S(380)), (cx - S(120) + bal, cy - S(200)), (cx - S(260) + bal, cy - S(60))], fill=(240, 230, 200), width=int(S(8)))
+            d.line([(cx - S(40), cy - S(380)), (cx + S(60) - bal, cy - S(220)), (cx + S(10) - bal, cy - S(40))], fill=(240, 230, 200), width=int(S(8)))
+        elif nome == "tubo_batata":
+            # tubo genérico de salgadinho (sem marca) com lascas em sela empilhadas saindo
+            d.rounded_rectangle((cx - S(170), cy - S(250), cx + S(170), cy + S(420)), int(S(30)), fill=(200, 40, 40), outline=(130, 20, 20), width=int(S(8)))
+            d.rectangle((cx - S(170), cy - S(40), cx + S(170), cy + S(120)), fill=(250, 220, 80))
+            d.ellipse((cx - S(170), cy - S(290), cx + S(170), cy - S(210)), fill=(220, 220, 225), outline=(150, 150, 160), width=int(S(6)))
+            sobe = S(50) * min(1, t * 1.6)
+            for k in range(5):
+                y = cy - S(265) - k * S(30) - sobe * (k / 4)
+                d.arc((cx - S(150), y - S(40), cx + S(150), y + S(60)), 190, 350, fill=(240, 200, 90), width=int(S(26)))
+        elif nome == "sabonete":
+            # barra de sabonete branca boiando na água com bolhas
+            yy = cy + S(25) * math.sin(t * math.pi * 4)
+            d.rectangle((cx - S(500), cy + S(40), cx + S(500), cy + S(420)), fill=(90, 160, 220))
+            for k in range(3):
+                pts = [(x, cy + S(40) + S(14) * math.sin((x - cx) / S(70) + t * 8 + k)) for x in range(int(cx - S(500)), int(cx + S(501)), 20)]
+                d.line(pts, fill=(170, 215, 245), width=int(S(8)))
+            d.rounded_rectangle((cx - S(260), yy - S(130), cx + S(260), yy + S(80)), int(S(60)), fill=(250, 250, 245), outline=(200, 200, 205), width=int(S(8)))
+            d.rounded_rectangle((cx - S(180), yy - S(80), cx + S(180), yy + S(20)), int(S(40)), outline=(225, 225, 230), width=int(S(6)))
+            for k in range(7):
+                by = yy - S(160) - S(300) * ((t * 2 + k * 0.14) % 1)
+                bx = cx - S(240) + k * S(80)
+                r = S(18 + (k * 7) % 20)
+                d.ellipse((bx - r, by - r, bx + r, by + r), outline=(255, 255, 255), width=int(S(5)))
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))
