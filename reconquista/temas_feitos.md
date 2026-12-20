@@ -68,6 +68,7 @@ Fonte: Larson e Sbarra, Social Psychological and Personality Science (2015)
 - 17/12/2026: canal ainda não conectado no Buffer (só existe o eraparaseroutracoisa) e Estoque com 6 vídeos; nada produzido.
 - 18/12/2026: canal ainda não conectado no Buffer (só existe o eraparaseroutracoisa) e Estoque com 6 vídeos; nada produzido.
 - 19/12/2026: canal ainda não conectado no Buffer (só existe o eraparaseroutracoisa) e Estoque com 6 vídeos; nada produzido.
+- 20/12/2026: canal ainda não conectado no Buffer (só existe o eraparaseroutracoisa) e Estoque com 6 vídeos; nada produzido.
 
 ## Monetização (atualizar quando mudar)
 - Degrau atual: 0 (conta ainda não criada).
