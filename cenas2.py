@@ -1067,6 +1067,54 @@ def registrar(g):
                 bx = cx - S(240) + k * S(80)
                 r = S(18 + (k * 7) % 20)
                 d.ellipse((bx - r, by - r, bx + r, by + r), outline=(255, 255, 255), width=int(S(5)))
+        elif nome == "cobra":
+            # cobra generica marrom em S, lingua piscando
+            pts = []
+            for k in range(60):
+                u = k / 59
+                x = cx - S(380) + u * S(700)
+                y = cy + S(150) * math.sin(u * math.pi * 2.2 + t * 4)
+                pts.append((x, y))
+            for k in range(len(pts) - 1):
+                w = S(70 - 40 * (k / 60) ** 2) if k < 50 else S(55)
+                d.line([pts[k], pts[k + 1]], fill=(140, 100, 55), width=int(w))
+            for k in range(3, 56, 6):
+                x, y = pts[k]
+                d.polygon([(x - S(18), y), (x, y - S(16)), (x + S(18), y), (x, y + S(16))], fill=(90, 60, 30))
+            hx, hy = pts[-1]
+            d.ellipse((hx - S(60), hy - S(45), hx + S(70), hy + S(45)), fill=(150, 108, 60))
+            d.ellipse((hx + S(15), hy - S(28), hx + S(35), hy - S(8)), fill=(255, 220, 60))
+            d.ellipse((hx + S(21), hy - S(24), hx + S(29), hy - S(12)), fill=(20, 20, 20))
+            if math.sin(t * 20) > 0:
+                d.line([(hx + S(70), hy + S(5)), (hx + S(130), hy + S(5))], fill=(220, 40, 60), width=int(S(8)))
+                d.line([(hx + S(130), hy + S(5)), (hx + S(155), hy - S(15))], fill=(220, 40, 60), width=int(S(6)))
+                d.line([(hx + S(130), hy + S(5)), (hx + S(155), hy + S(25))], fill=(220, 40, 60), width=int(S(6)))
+        elif nome == "toalha_vinho":
+            # mesa com toalha branca, taca tombada e mancha de vinho crescendo
+            d.polygon([(cx - S(480), cy + S(20)), (cx + S(480), cy + S(20)), (cx + S(430), cy + S(380)), (cx - S(430), cy + S(380))], fill=(245, 245, 240), outline=(210, 210, 210))
+            for k in range(1, 6):
+                x = cx - S(480) + k * S(160)
+                d.line([(x, cy + S(20)), (x - S(8), cy + S(380))], fill=(225, 225, 225), width=int(S(4)))
+            r = S(60 + 140 * min(1, t * 1.3))
+            d.ellipse((cx - r * 1.4, cy + S(200) - r * 0.5, cx + r * 1.4, cy + S(200) + r * 0.5), fill=(130, 20, 45))
+            # taca tombada
+            d.ellipse((cx - S(240), cy - S(30), cx - S(60), cy + S(130)), outline=(200, 220, 235), width=int(S(10)))
+            d.line([(cx - S(60), cy + S(50)), (cx + S(140), cy + S(70))], fill=(200, 220, 235), width=int(S(12)))
+            d.line([(cx + S(140), cy - S(10)), (cx + S(140), cy + S(150))], fill=(200, 220, 235), width=int(S(12)))
+        elif nome == "tenis":
+            # tenis de lona com gotas escorrendo
+            d.polygon([(cx - S(380), cy + S(140)), (cx - S(360), cy - S(40)), (cx - S(120), cy - S(120)), (cx + S(60), cy - S(20)), (cx + S(380), cy + S(60)), (cx + S(400), cy + S(140))], fill=(235, 235, 245))
+            d.rounded_rectangle((cx - S(400), cy + S(130), cx + S(420), cy + S(200)), int(S(30)), fill=(250, 250, 250), outline=(180, 180, 190), width=int(S(6)))
+            for k in range(5):
+                x = cx - S(130) + k * S(45)
+                d.line([(x, cy - S(100) + k * S(18)), (x + S(40), cy - S(80) + k * S(18))], fill=(70, 90, 200), width=int(S(8)))
+            d.line([(cx - S(400), cy + S(165)), (cx + S(420), cy + S(165))], fill=(70, 90, 200), width=int(S(6)))
+            for k in range(6):
+                fase = (t * 1.5 + k * 0.17) % 1
+                x = cx - S(300) + k * S(120)
+                y = cy - S(260) + fase * S(380)
+                rr = S(22)
+                d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=(120, 190, 255), outline=(255, 255, 255), width=int(S(4)))
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))
