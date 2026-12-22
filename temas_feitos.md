@@ -119,6 +119,7 @@ Cuidados: no captopril, a história dos 'trabalhadores de bananal que desmaiavam
 - Última análise: 21/12. A próxima a partir de 28/12.
 
 ## Execuções sem produção
+- 22/12 05h22: fila com 6 agendados (#58 a #63, último em 23/12 22h26). Nada produzido, conforme a regra (6 ou mais). Análise semanal não feita (última em 21/12); próxima a partir de 28/12.
 - 21/12 05h22: fila com 5 agendados (#55 a #59, último em 22/12 10h49); produzidos 4 (#60 a #63). Fila vai até 23/12 22h26. Análise semanal feita (ver acima). Obs.: o prompt da tarefa ainda fala em 60 s; segui o CLAUDE.md (35 a 45 s; dois vídeos ficaram com 45,5 e 45,9 s).
 - 20/12 05h22: fila com 4 agendados (#52 a #55, último em 21/12 06h00); produzidos 4 (#56 a #59). Fila vai até 22/12 10h49. Análise semanal não feita (última em 14/12, 6 dias); próxima a partir de 21/12. Obs.: o prompt da tarefa ainda fala em 60 s; segui o CLAUDE.md (35 a 45 s).
 - 19/12 05h22: fila com 3 agendados (#49 a #51, último em 19/12 19h23); produzidos 4 (#52 a #55). Fila vai até 21/12 06h00. Análise semanal não feita (última em 14/12); próxima a partir de 21/12. Obs.: o prompt da tarefa ainda fala em 60 s; segui o CLAUDE.md (35 a 45 s).
