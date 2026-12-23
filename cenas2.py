@@ -1115,6 +1115,73 @@ def registrar(g):
                 y = cy - S(260) + fase * S(380)
                 rr = S(22)
                 d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=(120, 190, 255), outline=(255, 255, 255), width=int(S(4)))
+        elif nome == "vaca":
+            # vaca generica malhada, de lado, mexendo o rabo
+            d.rounded_rectangle((cx - S(300), cy - S(140), cx + S(220), cy + S(120)), int(S(90)), fill=(250, 250, 250), outline=(60, 60, 60), width=int(S(6)))
+            for (mx, my, mr) in [(-180, -40, 60), (0, 30, 70), (120, -70, 45)]:
+                d.ellipse((cx + S(mx - mr), cy + S(my - mr * .8), cx + S(mx + mr), cy + S(my + mr * .8)), fill=(40, 40, 40))
+            for lx in (-240, -130, 60, 160):
+                d.rectangle((cx + S(lx), cy + S(100), cx + S(lx + 40), cy + S(280)), fill=(250, 250, 250), outline=(60, 60, 60), width=int(S(5)))
+                d.rectangle((cx + S(lx), cy + S(250), cx + S(lx + 40), cy + S(285)), fill=(60, 60, 60))
+            d.ellipse((cx + S(170), cy - S(230), cx + S(380), cy - S(40)), fill=(250, 250, 250), outline=(60, 60, 60), width=int(S(6)))
+            d.ellipse((cx + S(270), cy - S(120), cx + S(400), cy - S(20)), fill=(245, 170, 180), outline=(60, 60, 60), width=int(S(5)))
+            d.ellipse((cx + S(250), cy - S(170), cx + S(280), cy - S(140)), fill=(20, 20, 20))
+            d.polygon([(cx + S(190), cy - S(210)), (cx + S(160), cy - S(270)), (cx + S(220), cy - S(225))], fill=(230, 220, 200))
+            ang = math.sin(t * 8) * .5
+            d.line([(cx - S(290), cy - S(80)), (cx - S(290) - S(130) * math.cos(ang + 1.2), cy - S(80) + S(130) * math.sin(ang + 1.2))], fill=(60, 60, 60), width=int(S(10)))
+        elif nome == "rato":
+            # ratinho cinza generico com o rabo balancando
+            d.ellipse((cx - S(260), cy - S(120), cx + S(160), cy + S(150)), fill=(150, 150, 160), outline=(70, 70, 80), width=int(S(6)))
+            d.polygon([(cx + S(100), cy - S(90)), (cx + S(330), cy + S(20)), (cx + S(100), cy + S(110))], fill=(150, 150, 160), outline=(70, 70, 80))
+            d.ellipse((cx + S(310), cy - S(5), cx + S(350), cy + S(35)), fill=(240, 140, 160))
+            d.ellipse((cx + S(40), cy - S(230), cx + S(180), cy - S(80)), fill=(170, 170, 180), outline=(70, 70, 80), width=int(S(6)))
+            d.ellipse((cx + S(80), cy - S(190), cx + S(150), cy - S(110)), fill=(240, 170, 185))
+            d.ellipse((cx + S(190), cy - S(40), cx + S(225), cy - S(5)), fill=(20, 20, 20))
+            pts = []
+            for k in range(20):
+                u = k / 19
+                pts.append((cx - S(250) - S(300) * u, cy + S(80) + S(60) * math.sin(u * 6 + t * 10)))
+            d.line(pts, fill=(230, 150, 165), width=int(S(10)))
+        elif nome == "caneta":
+            # caneta esferografica generica, sem marca, escrevendo uma linha
+            ang = -0.6
+            ca, sa = math.cos(ang), math.sin(ang)
+            def P(x, y): return (cx + S(x * ca - y * sa), cy + S(x * sa + y * ca))
+            prog = min(1, t * 1.6)
+            d.line([(cx - S(420), cy + S(300)), (cx - S(420) + S(300) * prog, cy + S(300) - S(30) * math.sin(prog * 9))], fill=(40, 70, 200), width=int(S(10)))
+            ox = -420 + 300 * prog
+            def Q(x, y): return (cx + S(ox) + S(x * ca - y * sa), cy + S(300) + S(x * sa + y * ca))
+            d.polygon([Q(0, 0), Q(70, -22), Q(70, 22)], fill=(200, 200, 205))
+            d.polygon([Q(70, -26), Q(520, -26), Q(520, 26), Q(70, 26)], fill=(235, 235, 240), outline=(120, 120, 130))
+            d.polygon([Q(440, -30), Q(560, -30), Q(560, 30), Q(440, 30)], fill=(40, 70, 200))
+            d.polygon([Q(440, -30), Q(520, -50), Q(530, -40), Q(460, -26)], fill=(40, 70, 200))
+            b = Q(0, 0); r = S(14)
+            d.ellipse((b[0] - r, b[1] - r, b[0] + r, b[1] + r), fill=(90, 90, 100))
+        elif nome == "maquina_escrever":
+            # maquina de escrever generica
+            d.rectangle((cx - S(240), cy - S(330), cx + S(240), cy - S(80)), fill=(255, 255, 250), outline=(150, 150, 150), width=int(S(4)))
+            for k in range(4):
+                d.line([(cx - S(200), cy - S(290) + k * S(45)), (cx + S(150), cy - S(290) + k * S(45))], fill=(60, 60, 60), width=int(S(6)))
+            if (t * 3) % 1 > .5:
+                d.ellipse((cx + S(60), cy - S(170), cx + S(150), cy - S(120)), fill=(90, 90, 90))
+            d.rounded_rectangle((cx - S(330), cy - S(110), cx + S(330), cy - S(40)), int(S(30)), fill=(60, 60, 70))
+            d.rounded_rectangle((cx - S(380), cy - S(60), cx + S(380), cy + S(260)), int(S(40)), fill=(40, 110, 120), outline=(20, 60, 70), width=int(S(6)))
+            for row in range(3):
+                for col in range(9):
+                    x = cx - S(300) + col * S(75) + row * S(18); y = cy + S(20) + row * S(70)
+                    d.ellipse((x - S(26), y - S(26), x + S(26), y + S(26)), fill=(240, 240, 235), outline=(30, 30, 30), width=int(S(4)))
+        elif nome == "corretivo":
+            # frasquinho branco generico com pincel pintando por cima de um erro
+            d.rectangle((cx - S(380), cy - S(260), cx + S(60), cy + S(300)), fill=(255, 255, 250), outline=(180, 180, 180), width=int(S(4)))
+            for k in range(5):
+                d.line([(cx - S(340), cy - S(200) + k * S(90)), (cx + S(20), cy - S(200) + k * S(90))], fill=(60, 60, 60), width=int(S(8)))
+            prog = min(1, t * 1.5)
+            d.rounded_rectangle((cx - S(345), cy - S(35), cx - S(345) + S(370) * prog, cy + S(15)), int(S(12)), fill=(255, 255, 255), outline=(230, 230, 230))
+            d.rounded_rectangle((cx + S(120), cy - S(40), cx + S(360), cy + S(300)), int(S(50)), fill=(250, 250, 250), outline=(150, 150, 160), width=int(S(6)))
+            d.rectangle((cx + S(170), cy - S(110), cx + S(310), cy - S(30)), fill=(60, 60, 70))
+            bx = cx - S(345) + S(370) * prog
+            d.line([(bx, cy - S(10)), (bx + S(120), cy - S(220))], fill=(150, 110, 70), width=int(S(14)))
+            d.ellipse((bx - S(18), cy - S(30), bx + S(18), cy + S(10)), fill=(255, 255, 255), outline=(200, 200, 200))
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))
