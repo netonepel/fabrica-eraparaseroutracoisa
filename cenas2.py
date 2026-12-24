@@ -1182,6 +1182,92 @@ def registrar(g):
             bx = cx - S(345) + S(370) * prog
             d.line([(bx, cy - S(10)), (bx + S(120), cy - S(220))], fill=(150, 110, 70), width=int(S(14)))
             d.ellipse((bx - S(18), cy - S(30), bx + S(18), cy + S(10)), fill=(255, 255, 255), outline=(200, 200, 200))
+        elif nome == "algodao_doce":
+            # algodao-doce rosa no palito, nuvem pulsando
+            d.line([(cx, cy + S(40)), (cx, cy + S(380))], fill=(235, 220, 190), width=int(S(22)))
+            pul = 1 + 0.04 * math.sin(t * 9)
+            for (bx, by, br) in [(0, -160, 190), (-150, -60, 150), (150, -60, 150), (-90, -280, 130), (100, -270, 135), (0, 20, 140), (-200, -200, 110), (210, -190, 110)]:
+                r = S(br) * pul
+                x = cx + S(bx); y = cy + S(by)
+                d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 160, 205))
+            for (bx, by, br) in [(-60, -220, 60), (80, -120, 50), (-130, -50, 40), (40, -300, 40)]:
+                r = S(br)
+                x = cx + S(bx); y = cy + S(by)
+                d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 205, 230))
+        elif nome == "dente":
+            # dente branco com olhinhos e um brilho piscando
+            d.polygon([(cx - S(230), cy - S(200)), (cx - S(250), cy - S(20)), (cx - S(190), cy + S(330)), (cx - S(90), cy + S(330)), (cx - S(40), cy + S(130)), (cx + S(40), cy + S(130)), (cx + S(90), cy + S(330)), (cx + S(190), cy + S(330)), (cx + S(250), cy - S(20)), (cx + S(230), cy - S(200))], fill=(250, 250, 250), outline=(170, 180, 190))
+            for k in range(-1, 2):
+                d.ellipse((cx + S(k * 150 - 110), cy - S(320), cx + S(k * 150 + 110), cy - S(120)), fill=(250, 250, 250))
+            d.ellipse((cx - S(110), cy - S(90), cx - S(60), cy - S(30)), fill=(30, 30, 40))
+            d.ellipse((cx + S(60), cy - S(90), cx + S(110), cy - S(30)), fill=(30, 30, 40))
+            d.arc((cx - S(80), cy - S(40), cx + S(80), cy + S(60)), 20, 160, fill=(30, 30, 40), width=int(S(10)))
+            if (t * 2) % 1 > .5:
+                x, y = cx + S(200), cy - S(260)
+                d.polygon([(x, y - S(60)), (x + S(15), y - S(15)), (x + S(60), y), (x + S(15), y + S(15)), (x, y + S(60)), (x - S(15), y + S(15)), (x - S(60), y), (x - S(15), y - S(15))], fill=(255, 240, 120))
+        elif nome == "estetoscopio":
+            # tubo de madeira (estetoscopio antigo) com ondinhas de som saindo do peito
+            d.ellipse((cx - S(420), cy + S(60), cx - S(100), cy + S(380)), fill=(240, 190, 160))
+            d.ellipse((cx - S(310), cy + S(170), cx - S(210), cy + S(270)), fill=(220, 60, 80))
+            ang = -0.75
+            ca, sa = math.cos(ang), math.sin(ang)
+            def P(x, y): return (cx - S(260) + S(x * ca - y * sa), cy + S(200) + S(x * sa + y * ca))
+            d.polygon([P(60, -45), P(560, -45), P(560, 45), P(60, 45)], fill=(170, 115, 60), outline=(110, 70, 30))
+            for u in (180, 320, 460):
+                d.line([P(u, -45), P(u, 45)], fill=(120, 80, 40), width=int(S(5)))
+            d.polygon([P(20, -70), P(60, -45), P(60, 45), P(20, 70)], fill=(150, 100, 50))
+            ex, ey = P(640, 0)
+            d.ellipse((ex - S(80), ey - S(110), ex + S(80), ey + S(110)), fill=(240, 190, 160), outline=(180, 130, 110), width=int(S(5)))
+            for k in range(3):
+                fase = (t * 1.5 + k / 3) % 1
+                rr = S(60 + fase * 180)
+                cxx, cyy = P(330, 0)
+                d.arc((cxx - rr, cyy - rr, cxx + rr, cyy + rr), 200, 340, fill=(255, 255, 255), width=int(S(6)))
+        elif nome == "sacola":
+            # sacola plastica branca balancando
+            ang = math.sin(t * 5) * 0.08
+            def P(x, y): return (cx + S(x * math.cos(ang) - y * math.sin(ang)), cy - S(330) + S(x * math.sin(ang) + y * math.cos(ang)))
+            d.polygon([P(-260, 180), P(260, 180), P(300, 640), P(-300, 640)], fill=(245, 245, 250), outline=(180, 180, 195))
+            d.polygon([P(-260, 180), P(-260, 40), P(-140, 40), P(-120, 180)], fill=(245, 245, 250), outline=(180, 180, 195))
+            d.polygon([P(260, 180), P(260, 40), P(140, 40), P(120, 180)], fill=(245, 245, 250), outline=(180, 180, 195))
+            d.polygon([P(-200, 100), P(-180, 100), P(-170, 180), P(-210, 180)], fill=(200, 200, 215))
+            for (x1, y1, x2, y2) in [(-200, 260, -120, 560), (60, 230, 120, 600), (180, 300, 220, 520)]:
+                d.line([P(x1, y1), P(x2, y2)], fill=(215, 215, 228), width=int(S(6)))
+        elif nome == "arvore":
+            # arvore generica com folhas balancando
+            d.rectangle((cx - S(55), cy + S(40), cx + S(55), cy + S(380)), fill=(120, 80, 45))
+            sw = math.sin(t * 4) * S(12)
+            for (bx, by, br) in [(0, -180, 200), (-170, -60, 150), (170, -60, 150), (-100, -300, 130), (110, -300, 130)]:
+                r = S(br)
+                x = cx + S(bx) + sw; y = cy + S(by)
+                d.ellipse((x - r, y - r, x + r, y + r), fill=(60, 160, 80))
+            for (bx, by, br) in [(-60, -220, 50), (90, -120, 45)]:
+                r = S(br); x = cx + S(bx) + sw; y = cy + S(by)
+                d.ellipse((x - r, y - r, x + r, y + r), fill=(90, 190, 100))
+        elif nome == "cubo_magico":
+            # cubo 3x3 generico em perspectiva, com a fileira de cima girando de cor
+            cores = [(230, 40, 40), (40, 160, 70), (40, 90, 220), (255, 210, 30), (255, 140, 20), (250, 250, 250)]
+            L = S(230)
+            top = (cx, cy - S(60))
+            def iso(a, b, face):
+                if face == 0:   # topo
+                    return (top[0] + (a - b) * L * 0.87 / 3, top[1] - L + (a + b) * L * 0.5 / 3)
+                if face == 1:   # esquerda
+                    return (top[0] - L * 0.87 + a * L * 0.87 / 3, top[1] - L * 0.5 + a * L * 0.5 / 3 + b * L / 3 * 1.0 + L * 0.0)
+                return (top[0] + a * L * 0.87 / 3, top[1] + L * 0.0 - a * L * 0.5 / 3 + b * L / 3)
+            off = int(t * 4)
+            for face in range(3):
+                for i in range(3):
+                    for j in range(3):
+                        if face == 0:
+                            p = [iso(i, j, 0), iso(i + 1, j, 0), iso(i + 1, j + 1, 0), iso(i, j + 1, 0)]
+                            c = cores[(i * 3 + j + face) % 6]
+                        else:
+                            p = [iso(i, j, face), iso(i + 1, j, face), iso(i + 1, j + 1, face), iso(i, j + 1, face)]
+                            k = (i + j * 2 + face * 2 + (off if j == 0 else 0)) % 6
+                            c = cores[k]
+                        d.polygon(p, fill=c, outline=(20, 20, 20))
+                        d.line(p + [p[0]], fill=(20, 20, 20), width=int(S(10)))
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))
