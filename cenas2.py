@@ -1268,6 +1268,74 @@ def registrar(g):
                             c = cores[k]
                         d.polygon(p, fill=c, outline=(20, 20, 20))
                         d.line(p + [p[0]], fill=(20, 20, 20), width=int(S(10)))
+        elif nome == "esteira":
+            # roda de degraus de prisao (treadwheel) girando, com corrimao em cima
+            R = S(270)
+            cy = cy + S(80)
+            d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=(150, 105, 60), outline=(90, 60, 30), width=int(S(12)))
+            d.ellipse((cx - S(60), cy - S(60), cx + S(60), cy + S(60)), fill=(90, 60, 30))
+            rot = t * 2.5
+            for k in range(16):
+                a = rot + k * 2 * math.pi / 16
+                x1, y1 = cx + math.cos(a) * S(60), cy + math.sin(a) * S(60)
+                x2, y2 = cx + math.cos(a) * R, cy + math.sin(a) * R
+                d.line([(x1, y1), (x2, y2)], fill=(110, 75, 40), width=int(S(8)))
+                bx, by = cx + math.cos(a) * (R + S(25)), cy + math.sin(a) * (R + S(25))
+                d.rectangle((bx - S(30), by - S(14), bx + S(30), by + S(14)), fill=(190, 140, 80), outline=(90, 60, 30))
+            d.rectangle((cx - S(420), cy - R - S(110), cx + S(420), cy - R - S(88)), fill=(80, 80, 90))
+            for px in (-420, 400):
+                d.rectangle((cx + S(px), cy - R - S(110), cx + S(px + 20), cy + R), fill=(80, 80, 90))
+            # bonequinho andando nos degraus
+            pe = math.sin(t * 12) * S(30)
+            hx, hy = cx - S(60), cy - R - S(185)
+            d.ellipse((hx - S(32), hy - S(32), hx + S(32), hy + S(32)), fill=(240, 200, 170))
+            d.line([(hx, hy + S(32)), (hx, hy + S(120))], fill=(60, 60, 70), width=int(S(26)))
+            d.line([(hx, hy + S(55)), (hx + S(60), hy + S(70))], fill=(60, 60, 70), width=int(S(16)))
+            d.line([(hx, hy + S(120)), (hx - S(30) + pe, hy + S(180))], fill=(60, 60, 70), width=int(S(18)))
+            d.line([(hx, hy + S(120)), (hx + S(30) - pe, hy + S(180))], fill=(60, 60, 70), width=int(S(18)))
+        elif nome == "lagarto":
+            # lagarto preto com manchas laranja-rosadas, rabo grosso balancando, lingua
+            sw = math.sin(t * 5) * S(40)
+            d.ellipse((cx - S(330), cy - S(110), cx + S(170), cy + S(110)), fill=(40, 35, 35))
+            d.polygon([(cx + S(120), cy - S(80)), (cx + S(430), cy - S(20) + sw), (cx + S(440), cy + S(30) + sw), (cx + S(120), cy + S(80))], fill=(40, 35, 35))
+            d.ellipse((cx - S(470), cy - S(80), cx - S(270), cy + S(70)), fill=(40, 35, 35))
+            for (lx, ly) in [(-250, 80), (-250, -80), (80, 90), (80, -90)]:
+                y0, y1 = (cy + S(ly) - S(30), cy + S(ly) + S(90)) if ly > 0 else (cy + S(ly) - S(90), cy + S(ly) + S(30))
+                d.ellipse((cx + S(lx - 40), y0, cx + S(lx + 40), y1), fill=(40, 35, 35))
+            for (mx, my, mr) in [(-200, -40, 35), (-100, 30, 40), (0, -50, 38), (90, 20, 34), (-280, 10, 28), (200, -10, 30), (300, 10, 26)]:
+                d.ellipse((cx + S(mx - mr), cy + S(my - mr), cx + S(mx + mr), cy + S(my + mr)), fill=(250, 140, 110))
+            d.ellipse((cx - S(420), cy - S(50), cx - S(390), cy - S(20)), fill=(255, 220, 60))
+            if (t * 3) % 1 > .5:
+                d.line([(cx - S(470), cy + S(10)), (cx - S(560), cy + S(20))], fill=(220, 60, 120), width=int(S(10)))
+        elif nome == "serra_corrente":
+            # serra de corrente cirurgica antiga: corrente serrilhada entre dois cabos de madeira
+            vai = math.sin(t * 8) * S(60)
+            pts = []
+            for k in range(13):
+                x = cx - S(420) + k * S(70) + vai
+                y = cy + S(120) * math.sin(k / 12 * math.pi) - S(40)
+                pts.append((x, y))
+            for k in range(12):
+                (x1, y1), (x2, y2) = pts[k], pts[k + 1]
+                d.ellipse((x1 - S(32), y1 - S(22), x1 + S(42), y1 + S(22)), outline=(190, 195, 205), width=int(S(13)))
+                d.polygon([(x1, y1 - S(18)), ((x1 + x2) / 2, y1 - S(70)), (x2, y2 - S(18))], fill=(210, 215, 225))
+            for (x, y) in (pts[0], pts[-1]):
+                d.line([(x, y), (x, y - S(60))], fill=(150, 150, 160), width=int(S(8)))
+                d.ellipse((x - S(75), y - S(300), x + S(75), y - S(80)), fill=(160, 105, 55), outline=(100, 65, 30), width=int(S(6)))
+        elif nome == "filtro_cafe":
+            # pote de latao furado com papel branco por dentro, cafe pingando na xicara
+            d.polygon([(cx - S(260), cy - S(330)), (cx + S(260), cy - S(330)), (cx + S(120), cy - S(40)), (cx - S(120), cy - S(40))], fill=(205, 160, 60), outline=(140, 100, 30))
+            d.polygon([(cx - S(230), cy - S(330)), (cx + S(230), cy - S(330)), (cx + S(105), cy - S(70)), (cx - S(105), cy - S(70))], fill=(250, 250, 245))
+            d.ellipse((cx - S(200), cy - S(360), cx + S(200), cy - S(300)), fill=(110, 70, 40))
+            for k in range(-2, 3):
+                d.ellipse((cx + S(k * 35 - 8), cy - S(58), cx + S(k * 35 + 8), cy - S(42)), fill=(90, 60, 20))
+            for k in range(3):
+                fy = ((t * 2 + k / 3) % 1)
+                y = cy - S(30) + fy * S(200)
+                d.ellipse((cx - S(14), y - S(20), cx + S(14), y + S(20)), fill=(90, 50, 25))
+            d.rectangle((cx - S(200), cy + S(180), cx + S(200), cy + S(400)), fill=(250, 250, 250), outline=(180, 180, 190))
+            d.arc((cx + S(170), cy + S(220), cx + S(300), cy + S(350)), 270, 90, fill=(250, 250, 250), width=int(S(26)))
+            d.ellipse((cx - S(200), cy + S(160), cx + S(200), cy + S(210)), fill=(90, 50, 25))
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))
