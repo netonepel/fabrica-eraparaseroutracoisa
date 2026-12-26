@@ -140,6 +140,7 @@ Cuidados: na esteira, a data da proibição diverge (PBS/JSTOR: lei de 1898; Smi
 - Última análise: 21/12. A próxima a partir de 28/12.
 
 ## Execuções sem produção
+- 26/12 05h22: fila com 6 agendados (#70 a #75, último em 27/12 15h43). Nada produzido, conforme a regra (6 ou mais). Análise semanal não feita (última em 21/12); próxima a partir de 28/12.
 - 25/12 05h22: fila com 5 agendados (#67 a #71, último em 26/12 16h11); produzidos 4 (#72 a #75). Fila vai até 27/12 15h43. Análise semanal não feita (última em 21/12); próxima a partir de 28/12. Obs.: o prompt da tarefa ainda fala em 60 s; segui o CLAUDE.md (35 a 45 s).
 - 24/12 05h22: fila com 4 agendados (#64 a #67, último em 25/12 13h22); produzidos 4 (#68 a #71). Fila vai até 26/12 16h11. Análise semanal não feita (última em 21/12); próxima a partir de 28/12. Obs.: o prompt da tarefa ainda fala em 60 s; segui o CLAUDE.md (35 a 45 s; um vídeo ficou com 45,2 s).
 - 23/12 05h22: fila com 3 agendados (#61 a #63, último em 23/12 22h26); produzidos 4 (#64 a #67). Fila vai até 25/12 13h22. Análise semanal não feita (última em 21/12); próxima a partir de 28/12. Obs.: o prompt da tarefa ainda fala em 60 s; segui o CLAUDE.md (35 a 45 s; um vídeo ficou com 45,5 s).
