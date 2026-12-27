@@ -1336,6 +1336,68 @@ def registrar(g):
             d.rectangle((cx - S(200), cy + S(180), cx + S(200), cy + S(400)), fill=(250, 250, 250), outline=(180, 180, 190))
             d.arc((cx + S(170), cy + S(220), cx + S(300), cy + S(350)), 270, 90, fill=(250, 250, 250), width=int(S(26)))
             d.ellipse((cx - S(200), cy + S(160), cx + S(200), cy + S(210)), fill=(90, 50, 25))
+        elif nome == "dinamite":
+            # feixe de 3 bananas vermelhas genericas amarradas, pavio com faisca piscando
+            for k, dx in enumerate((-150, 0, 150)):
+                d.rounded_rectangle((cx + S(dx - 70), cy - S(260), cx + S(dx + 70), cy + S(300)), radius=int(S(40)), fill=(200, 40, 35), outline=(130, 20, 20), width=int(S(8)))
+            for yy in (-120, 160):
+                d.rectangle((cx - S(240), cy + S(yy - 22), cx + S(240), cy + S(yy + 22)), fill=(60, 50, 45))
+            pts = [(cx, cy - S(260)), (cx + S(40), cy - S(340)), (cx + S(120), cy - S(380)), (cx + S(170), cy - S(450))]
+            d.line(pts, fill=(230, 220, 200), width=int(S(12)))
+            if (t * 6) % 1 > .3:
+                fx, fy = pts[-1]
+                for a in range(0, 360, 45):
+                    r = S(50 + 20 * math.sin(t * 20 + a))
+                    d.line([(fx, fy), (fx + math.cos(math.radians(a)) * r, fy + math.sin(math.radians(a)) * r)], fill=(255, 210, 50), width=int(S(10)))
+                d.ellipse((fx - S(22), fy - S(22), fx + S(22), fy + S(22)), fill=(255, 250, 200))
+        elif nome == "nachos":
+            # prato com triangulos de tortilha, queijo derretido escorrendo e rodelas de pimenta
+            d.ellipse((cx - S(440), cy + S(60), cx + S(440), cy + S(330)), fill=(240, 240, 235), outline=(190, 190, 195), width=int(S(8)))
+            tri = [(-300, 180, 0), (-120, 120, 1), (80, 170, 0), (260, 130, 1), (-200, 30, 1), (0, 0, 0), (180, 20, 1), (-60, -110, 1), (110, -100, 0)]
+            for (x, y, inv) in tri:
+                if inv:
+                    pts = [(cx + S(x - 120), cy + S(y - 80)), (cx + S(x + 120), cy + S(y - 80)), (cx + S(x), cy + S(y + 110))]
+                else:
+                    pts = [(cx + S(x), cy + S(y - 110)), (cx + S(x + 120), cy + S(y + 80)), (cx + S(x - 120), cy + S(y + 80))]
+                d.polygon(pts, fill=(235, 180, 70), outline=(190, 130, 40))
+            esc = t * S(60)
+            for (x, y) in [(-150, 40), (40, -40), (200, 60), (-40, 120)]:
+                d.ellipse((cx + S(x - 90), cy + S(y - 50), cx + S(x + 90), cy + S(y + 50)), fill=(255, 200, 30))
+                d.rounded_rectangle((cx + S(x - 15), cy + S(y), cx + S(x + 15), cy + S(y + 70) + esc), radius=int(S(14)), fill=(255, 200, 30))
+            for (x, y) in [(-120, 0), (90, 30), (-10, -100), (210, 120), (-250, 130)]:
+                d.ellipse((cx + S(x - 32), cy + S(y - 32), cx + S(x + 32), cy + S(y + 32)), fill=(60, 150, 50), outline=(30, 90, 30), width=int(S(6)))
+                d.ellipse((cx + S(x - 10), cy + S(y - 10), cx + S(x + 10), cy + S(y + 10)), fill=(220, 230, 150))
+        elif nome == "maquina_waffle":
+            # maquina de waffle redonda antiga aberta, grade quadriculada; tampa abre e fecha
+            ab = (math.sin(t * 4) * .5 + .5)
+            d.ellipse((cx - S(330), cy + S(20), cx + S(330), cy + S(320)), fill=(150, 150, 160), outline=(90, 90, 100), width=int(S(10)))
+            d.ellipse((cx - S(280), cy + S(50), cx + S(280), cy + S(290)), fill=(60, 60, 70))
+            for k in range(-4, 5):
+                hv = S(110) * math.sqrt(max(0, 1 - (k * 60 / 280) ** 2))
+                d.line([(cx + S(k * 60), cy + S(170) - hv), (cx + S(k * 60), cy + S(170) + hv)], fill=(120, 120, 130), width=int(S(10)))
+                hh = S(270) * math.sqrt(max(0, 1 - (k * 26 / 115) ** 2))
+                d.line([(cx - hh, cy + S(170 + k * 26)), (cx + hh, cy + S(170 + k * 26))], fill=(120, 120, 130), width=int(S(8)))
+            h = S(60 + 220 * ab)
+            d.ellipse((cx - S(330), cy - h - S(150), cx + S(330), cy - h + S(150)), fill=(180, 180, 190), outline=(90, 90, 100), width=int(S(10)))
+            d.line([(cx + S(300), cy + S(170)), (cx + S(300), cy - h)], fill=(90, 90, 100), width=int(S(14)))
+            d.rounded_rectangle((cx - S(500), cy + S(140), cx - S(320), cy + S(200)), radius=int(S(25)), fill=(70, 45, 25))
+            d.rounded_rectangle((cx - S(500), cy - h - S(30), cx - S(320), cy - h + S(30)), radius=int(S(25)), fill=(70, 45, 25))
+        elif nome == "colirio":
+            # frasquinho conta-gotas generico branco, gota caindo num olho com cilios compridos
+            d.rounded_rectangle((cx - S(90), cy - S(360), cx + S(90), cy - S(160)), radius=int(S(30)), fill=(245, 245, 250), outline=(170, 170, 185), width=int(S(6)))
+            d.polygon([(cx - S(50), cy - S(160)), (cx + S(50), cy - S(160)), (cx, cy - S(90))], fill=(230, 230, 240), outline=(170, 170, 185))
+            d.rectangle((cx - S(90), cy - S(300), cx + S(90), cy - S(240)), fill=(120, 200, 190))
+            fy = cy - S(80) + ((t * 1.5) % 1) * S(170)
+            d.ellipse((cx - S(18), fy - S(26), cx + S(18), fy + S(26)), fill=(150, 210, 255))
+            ey = cy + S(220)
+            d.ellipse((cx - S(260), ey - S(110), cx + S(260), ey + S(110)), fill=(250, 250, 250), outline=(60, 40, 30), width=int(S(10)))
+            d.ellipse((cx - S(85), ey - S(85), cx + S(85), ey + S(85)), fill=(90, 140, 70))
+            d.ellipse((cx - S(38), ey - S(38), cx + S(38), ey + S(38)), fill=(20, 20, 20))
+            cres = S(40 + 50 * min(1, t * 1.5))
+            for k in range(-6, 7):
+                a = math.radians(-90 + k * 12)
+                x0, y0 = cx + math.cos(a) * S(250), ey + math.sin(a) * S(100)
+                d.line([(x0, y0), (x0 + math.cos(a) * cres, y0 + math.sin(a) * cres * 1.4)], fill=(30, 20, 15), width=int(S(9)))
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))
