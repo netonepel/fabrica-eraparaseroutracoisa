@@ -1398,6 +1398,78 @@ def registrar(g):
                 a = math.radians(-90 + k * 12)
                 x0, y0 = cx + math.cos(a) * S(250), ey + math.sin(a) * S(100)
                 d.line([(x0, y0), (x0 + math.cos(a) * cres, y0 + math.sin(a) * cres * 1.4)], fill=(30, 20, 15), width=int(S(9)))
+        elif nome == "esponja":
+            # bloco de espuma branca generico, com furinhos, limpando um risco de caneta na parede
+            d.rectangle((cx - S(420), cy - S(40), cx + S(420), cy + S(330)), fill=(235, 225, 205))
+            lim = cx - S(380) + min(1, t * 1.3) * S(760)
+            for k in range(6):
+                x0 = cx - S(380) + k * S(130)
+                if x0 > lim:
+                    d.line([(x0, cy + S(120)), (x0 + S(60), cy + S(40)), (x0 + S(120), cy + S(140))], fill=(40, 60, 200), width=int(S(14)))
+            bx = lim - S(110)
+            by = cy + S(60) + math.sin(t * 20) * S(20)
+            d.rounded_rectangle((bx - S(150), by - S(90), bx + S(150), by + S(90)), radius=int(S(18)), fill=(252, 252, 255), outline=(170, 175, 190), width=int(S(6)))
+            for i in range(14):
+                px = bx - S(120) + (i * 53 % 240) * S(1)
+                py = by - S(60) + (i * 37 % 120) * S(1)
+                d.ellipse((px - S(6), py - S(6), px + S(6), py + S(6)), fill=(205, 210, 225))
+            d.rounded_rectangle((cx - S(200), cy - S(380), cx + S(200), cy - S(140)), radius=int(S(20)), fill=(250, 250, 255), outline=(170, 175, 190), width=int(S(6)))
+            for i in range(20):
+                px = cx - S(170) + (i * 71 % 340) * S(1)
+                py = cy - S(350) + (i * 43 % 180) * S(1)
+                d.ellipse((px - S(7), py - S(7), px + S(7), py + S(7)), fill=(205, 210, 225))
+        elif nome == "rolo_papel":
+            # rolo de papel generico branco num suporte, folha descendo
+            d.rectangle((cx - S(330), cy - S(330), cx + S(330), cy - S(300)), fill=(150, 150, 160))
+            d.rectangle((cx - S(330), cy - S(330), cx - S(300), cy - S(150)), fill=(150, 150, 160))
+            d.rectangle((cx + S(300), cy - S(330), cx + S(330), cy - S(150)), fill=(150, 150, 160))
+            d.rounded_rectangle((cx - S(290), cy - S(320), cx + S(290), cy - S(80)), radius=int(S(110)), fill=(250, 250, 250), outline=(190, 190, 200), width=int(S(6)))
+            d.ellipse((cx + S(250), cy - S(240), cx + S(300), cy - S(160)), fill=(170, 140, 100))
+            desce = S(150 + 260 * min(1, t * 1.2))
+            d.rectangle((cx - S(270), cy - S(120), cx + S(270), cy - S(120) + desce), fill=(248, 248, 248), outline=(200, 200, 210), width=int(S(4)))
+            for k in range(1, 4):
+                yy = cy - S(120) + k * S(130)
+                if yy < cy - S(120) + desce:
+                    for xx in range(-260, 260, 30):
+                        d.line([(cx + S(xx), yy), (cx + S(xx + 15), yy)], fill=(180, 180, 190), width=int(S(4)))
+        elif nome == "olho_gato":
+            # estrada escura a noite com tachas refletivas brilhando, sem marca
+            d.polygon([(cx - S(120), cy - S(330)), (cx + S(120), cy - S(330)), (cx + S(470), cy + S(380)), (cx - S(470), cy + S(380))], fill=(45, 45, 55))
+            for k in range(6):
+                f = k / 5
+                y = cy - S(300) + f * S(650)
+                w = S(16 + 40 * f)
+                bri = 0.5 + 0.5 * math.sin(t * 8 - k)
+                cor = (255, int(200 + 55 * bri), int(60 * bri))
+                d.rounded_rectangle((cx - w * 1.6, y - w * .5, cx + w * 1.6, y + w * .5), radius=int(w * .3), fill=(90, 90, 100))
+                d.ellipse((cx - w * 1.3, y - w * .35, cx - w * .3, y + w * .35), fill=cor)
+                d.ellipse((cx + w * .3, y - w * .35, cx + w * 1.3, y + w * .35), fill=cor)
+            # gato no muro, so silhueta generica
+            gx, gy = cx + S(330), cy - S(260)
+            d.rectangle((gx - S(140), gy + S(60), gx + S(140), gy + S(110)), fill=(110, 90, 80))
+            d.ellipse((gx - S(60), gy - S(40), gx + S(60), gy + S(70)), fill=(25, 25, 30))
+            d.polygon([(gx - S(55), gy - S(20)), (gx - S(45), gy - S(75)), (gx - S(15), gy - S(35))], fill=(25, 25, 30))
+            d.polygon([(gx + S(55), gy - S(20)), (gx + S(45), gy - S(75)), (gx + S(15), gy - S(35))], fill=(25, 25, 30))
+            pis = 1 if (t * 3) % 1 < .85 else 0
+            if pis:
+                d.ellipse((gx - S(35), gy - S(5), gx - S(10), gy + S(15)), fill=(255, 240, 80))
+                d.ellipse((gx + S(10), gy - S(5), gx + S(35), gy + S(15)), fill=(255, 240, 80))
+        elif nome == "luva":
+            # luva de borracha generica, abanando
+            ang = math.sin(t * 6) * 8
+            g = Image.new("RGBA", (int(S(600)), int(S(800))), (0, 0, 0, 0))
+            gd = ImageDraw.Draw(g)
+            ox, oy = S(300), S(420)
+            cor = (235, 215, 160)
+            lin = (170, 150, 100)
+            gd.rounded_rectangle((ox - S(150), oy - S(80), ox + S(150), oy + S(180)), radius=int(S(70)), fill=cor, outline=lin, width=int(S(6)))
+            gd.rectangle((ox - S(120), oy + S(150), ox + S(120), oy + S(360)), fill=cor, outline=lin, width=int(S(6)))
+            for i, (dx, h) in enumerate([(-112, 250), (-38, 300), (38, 290), (112, 230)]):
+                gd.rounded_rectangle((ox + S(dx) - S(34), oy - S(h), ox + S(dx) + S(34), oy + S(10)), radius=int(S(34)), fill=cor, outline=lin, width=int(S(6)))
+            gd.rounded_rectangle((ox - S(260), oy - S(20), ox - S(120), oy + S(50)), radius=int(S(34)), fill=cor, outline=lin, width=int(S(6)))
+            gd.rounded_rectangle((ox - S(140), oy - S(60), ox + S(140), oy + S(120)), radius=int(S(60)), fill=cor)
+            g = g.rotate(ang, resample=Image.BICUBIC, center=(ox, oy + S(300)))
+            im.paste(g, (int(cx - S(300)), int(cy - S(420))), g)
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))
