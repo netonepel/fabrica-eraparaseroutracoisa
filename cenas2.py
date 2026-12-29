@@ -1470,6 +1470,95 @@ def registrar(g):
             gd.rounded_rectangle((ox - S(140), oy - S(60), ox + S(140), oy + S(120)), radius=int(S(60)), fill=cor)
             g = g.rotate(ang, resample=Image.BICUBIC, center=(ox, oy + S(300)))
             im.paste(g, (int(cx - S(300)), int(cy - S(420))), g)
+        elif nome == "forma_vidro":
+            # travessa de vidro transparente generica com bolo dourado subindo
+            sob = min(1, t * 1.5)
+            d.rounded_rectangle((cx - S(380), cy + S(40), cx + S(380), cy + S(260)), radius=int(S(40)), fill=(200, 225, 235), outline=(235, 250, 255), width=int(S(10)))
+            h = S(40 + 120 * sob)
+            d.rounded_rectangle((cx - S(350), cy + S(230) - h, cx + S(350), cy + S(235)), radius=int(S(30)), fill=(225, 170, 80))
+            d.ellipse((cx - S(350), cy + S(200) - h, cx + S(350), cy + S(260) - h), fill=(240, 195, 105))
+            d.rectangle((cx - S(410), cy + S(30), cx - S(370), cy + S(80)), fill=(200, 225, 235))
+            d.rectangle((cx + S(370), cy + S(30), cx + S(410), cy + S(80)), fill=(200, 225, 235))
+            d.line((cx - S(330), cy + S(70), cx - S(250), cy + S(230)), fill=(255, 255, 255), width=int(S(10)))
+            for k in range(3):
+                yy = cy - S(40) - ((t * 200 + k * 60) % 180) * s
+                xx = cx - S(150) + k * S(150)
+                d.arc((xx - S(30), yy - S(40), xx + S(30), yy + S(40)), 90, 270, fill=(255, 255, 255), width=int(S(8)))
+        elif nome == "lanterna_trem":
+            # lanterna de sinal antiga generica, com chama e vidro
+            bri = 0.6 + 0.4 * math.sin(t * 10)
+            d.arc((cx - S(110), cy - S(420), cx + S(110), cy - S(220)), 180, 360, fill=(60, 60, 70), width=int(S(18)))
+            d.rectangle((cx - S(190), cy - S(330), cx + S(190), cy - S(280)), fill=(70, 70, 80))
+            d.ellipse((cx - S(330) * bri - S(40), cy - S(200) - S(200) * bri, cx + S(330) * bri + S(40), cy + S(200) * bri), fill=(int(120 + 80 * bri), int(80 + 60 * bri), 40))
+            d.rounded_rectangle((cx - S(160), cy - S(280), cx + S(160), cy + S(120)), radius=int(S(60)), fill=(255, int(170 + 60 * bri), 90), outline=(70, 70, 80), width=int(S(16)))
+            for xx in (-80, 0, 80): d.line((cx + S(xx), cy - S(280), cx + S(xx), cy + S(120)), fill=(70, 70, 80), width=int(S(10)))
+            d.ellipse((cx - S(40), cy - S(120), cx + S(40), cy + S(10)), fill=(255, 250, 200))
+            d.rectangle((cx - S(200), cy + S(120), cx + S(200), cy + S(200)), fill=(60, 60, 70))
+        elif nome == "salgadinho":
+            # tigela com cachinhos de milho laranja genericos
+            for k in range(14):
+                a = k * 2.4 + t * 2
+                x = cx + math.cos(a) * S(60 + (k * 23) % 230)
+                y = cy + S(50) + math.sin(a * 1.3) * S(40) - S((k * 37) % 110)
+                w = S(70 + (k * 13) % 50)
+                d.rounded_rectangle((x - w, y - S(28), x + w, y + S(28)), radius=int(S(28)), fill=(240, 140, 30), outline=(200, 100, 20), width=int(S(5)))
+                for j in range(3): d.ellipse((x - w * .6 + j * w * .5, y - S(10), x - w * .6 + j * w * .5 + S(14), y + S(4)), fill=(255, 190, 70))
+            d.chord((cx - S(380), cy - S(160), cx + S(380), cy + S(320)), 0, 180, fill=(200, 60, 60))
+            d.line((cx - S(380), cy + S(80), cx + S(380), cy + S(80)), fill=(230, 100, 100), width=int(S(12)))
+        elif nome == "milho":
+            # espiga de milho generica balançando
+            ang = math.sin(t * 5) * 6
+            g = Image.new("RGBA", (int(S(500)), int(S(900))), (0, 0, 0, 0))
+            gd = ImageDraw.Draw(g)
+            ox, oy = S(250), S(450)
+            gd.ellipse((ox - S(120), oy - S(380), ox + S(120), oy + S(300)), fill=(245, 200, 50))
+            for r in range(11):
+                for c in range(5):
+                    xx = ox - S(90) + c * S(45); yy = oy - S(320) + r * S(58)
+                    gd.ellipse((xx - S(18), yy - S(22), xx + S(18), yy + S(22)), fill=(255, 220, 80), outline=(220, 170, 30), width=int(S(3)))
+            gd.polygon([(ox - S(40), oy + S(380)), (ox - S(200), oy - S(120)), (ox - S(60), oy + S(150))], fill=(110, 170, 70))
+            gd.polygon([(ox + S(40), oy + S(380)), (ox + S(210), oy - S(80)), (ox + S(60), oy + S(150))], fill=(90, 150, 60))
+            g = g.rotate(ang, resample=Image.BICUBIC, center=(ox, oy + S(380)))
+            im.paste(g, (int(cx - S(250)), int(cy - S(450))), g)
+        elif nome == "vaso_flor":
+            # vaso de planta com tubo de luz no meio, acendendo e apagando
+            on = (t * 3) % 1 < .6
+            if on: d.ellipse((cx - S(300), cy - S(480), cx + S(300), cy + S(40)), fill=(110, 100, 60))
+            for k, (dx, dy) in enumerate([(-150, -200), (150, -220), (-60, -330), (80, -120), (-200, -80), (210, -60)]):
+                d.ellipse((cx + S(dx) - S(80), cy + S(dy) - S(40), cx + S(dx) + S(80), cy + S(dy) + S(40)), fill=(80, 170, 80) if on else (50, 110, 60))
+                d.line((cx, cy + S(80), cx + S(dx) * .7, cy + S(dy)), fill=(60, 130, 60), width=int(S(10)))
+            d.rectangle((cx - S(22), cy - S(200), cx + S(22), cy + S(80)), fill=(170, 170, 180))
+            d.ellipse((cx - S(40), cy - S(260), cx + S(40), cy - S(180)), fill=(255, 245, 160) if on else (140, 140, 120))
+            d.polygon([(cx - S(260), cy + S(60)), (cx + S(260), cy + S(60)), (cx + S(190), cy + S(400)), (cx - S(190), cy + S(400))], fill=(200, 110, 70))
+            d.rectangle((cx - S(280), cy + S(40), cx + S(280), cy + S(110)), fill=(220, 130, 85))
+        elif nome == "lanterna":
+            # lanterna de mao generica com facho piscando
+            bri = 1 if (t * 4) % 1 < .5 else 0.35
+            cor = (255, 245, int(140 + 60 * bri))
+            fx = Image.new("RGBA", im.size, (0, 0, 0, 0))
+            fd = ImageDraw.Draw(fx)
+            fd.polygon([(cx + S(120), cy - S(80)), (cx + S(480), cy - S(330)), (cx + S(480), cy + S(330)), (cx + S(120), cy + S(80))], fill=cor + (int(170 * bri),))
+            im.paste(fx, (0, 0), fx)
+            d = ImageDraw.Draw(im)
+            d.rounded_rectangle((cx - S(420), cy - S(60), cx + S(20), cy + S(60)), radius=int(S(30)), fill=(150, 40, 40))
+            d.polygon([(cx + S(10), cy - S(60)), (cx + S(130), cy - S(110)), (cx + S(130), cy + S(110)), (cx + S(10), cy + S(60))], fill=(190, 160, 80))
+            d.ellipse((cx + S(100), cy - S(110), cx + S(160), cy + S(110)), fill=cor)
+            d.rounded_rectangle((cx - S(200), cy - S(85), cx - S(140), cy - S(55)), radius=int(S(10)), fill=(60, 60, 60))
+        elif nome == "colete":
+            # colete protetor generico, sem logo, com fibras amarelas
+            d.polygon([(cx - S(300), cy - S(300)), (cx - S(130), cy - S(380)), (cx - S(80), cy - S(250)), (cx + S(80), cy - S(250)), (cx + S(130), cy - S(380)), (cx + S(300), cy - S(300)), (cx + S(310), cy + S(380)), (cx - S(310), cy + S(380))], fill=(55, 65, 75))
+            d.ellipse((cx - S(330), cy - S(230), cx - S(200), cy + S(20)), fill=(30, 35, 45))
+            d.ellipse((cx + S(200), cy - S(230), cx + S(330), cy + S(20)), fill=(30, 35, 45))
+            for k in range(9):
+                yy = cy - S(180) + k * S(60)
+                d.line((cx - S(250), yy, cx + S(250), yy), fill=(230, 190, 60), width=int(S(6)))
+            for k in range(7):
+                xx = cx - S(240) + k * S(80)
+                d.line((xx, cy - S(200), xx, cy + S(360)), fill=(210, 170, 50), width=int(S(4)))
+            d.rectangle((cx - S(310), cy + S(140), cx + S(310), cy + S(200)), fill=(40, 45, 55))
+            # brilho de impacto
+            if (t * 2) % 1 < .3:
+                d.ellipse((cx + S(30), cy - S(80), cx + S(110), cy), fill=(255, 255, 255))
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))
