@@ -163,6 +163,7 @@ Cuidados: no Pyrex, a travessa quebrada é 'cerâmica/earthenware' em Smithsonia
 - Última análise: 28/12. A próxima a partir de 04/01.
 
 ## Execuções sem produção
+- 30/12 05h22: fila com 6 agendados (#82 a #87, próximo em 30/12 06h50, último em 31/12 22h55). Nada produzido, conforme a regra (6 ou mais). Análise semanal não feita (última em 28/12); próxima a partir de 04/01.
 - 29/12 05h22: fila com 5 agendados (#79 a #83, último em 30/12 14h27); produzidos 4 (#84 a #87). Fila vai até 31/12 22h55. Análise semanal não feita (última em 28/12); próxima a partir de 04/01. Obs.: o prompt da tarefa ainda fala em 60 s; segui o CLAUDE.md (35 a 45 s; os quatro ficaram com 42,8 a 44,3 s).
 - 28/12 05h22: fila com 4 agendados (#76 a #79, último em 29/12 07h30); produzidos 4 (#80 a #83). Fila vai até 30/12 14h27. Análise semanal feita (ver acima). Obs.: o prompt da tarefa ainda fala em 60 s; segui o CLAUDE.md (35 a 45 s; os quatro ficaram com 45,6 a 45,8 s).
 - 27/12 05h22: fila com 3 agendados (#73 a #75, último em 27/12 15h43); produzidos 4 (#76 a #79). Fila vai até 29/12 07h30. Análise semanal não feita (última em 21/12, 6 dias); próxima a partir de 28/12. Obs.: o prompt da tarefa ainda fala em 60 s; segui o CLAUDE.md (35 a 45 s; dois vídeos ficaram com 45,7 e 45,9 s).
