@@ -1559,6 +1559,71 @@ def registrar(g):
             # brilho de impacto
             if (t * 2) % 1 < .3:
                 d.ellipse((cx + S(30), cy - S(80), cx + S(110), cy), fill=(255, 255, 255))
+        elif nome == "escada_rolante":
+            # esteira inclinada antiga com ripas de ferro andando e corrimao
+            x0, y0, x1, y1 = cx - S(400), cy + S(300), cx + S(400), cy - S(250)
+            d.polygon([(x0, y0 + S(60)), (x0, y0), (x1, y1), (x1, y1 + S(60)), (x1, cy + S(380)), (x0, cy + S(380))], fill=(120, 90, 60))
+            d.line((x0, y0, x1, y1), fill=(70, 70, 80), width=int(S(40)))
+            n = 12
+            for k in range(n):
+                f = ((k + t * 3) % n) / n
+                x = x0 + (x1 - x0) * f; y = y0 + (y1 - y0) * f
+                d.rectangle((x - S(22), y - S(30), x + S(22), y - S(8)), fill=(170, 170, 180))
+            d.line((x0, y0 - S(200), x1, y1 - S(200)), fill=(40, 40, 45), width=int(S(22)))
+            for f in (0.15, 0.5, 0.85):
+                x = x0 + (x1 - x0) * f; y = y0 + (y1 - y0) * f
+                d.line((x, y - S(20), x, y - S(200)), fill=(90, 70, 50), width=int(S(12)))
+            # bonequinho subindo
+            f = (t * 0.8) % 1
+            px = x0 + (x1 - x0) * f; py = y0 + (y1 - y0) * f - S(30)
+            d.line((px, py, px, py - S(110)), fill=(40, 40, 60), width=int(S(18)))
+            d.ellipse((px - S(30), py - S(175), px + S(30), py - S(115)), fill=(240, 200, 160))
+            d.rectangle((px - S(40), py - S(205), px + S(40), py - S(175)), fill=(60, 50, 40))
+        elif nome == "palha_aco":
+            # bolinha de palha de aco generica com espuma
+            import random as _r
+            rr = _r.Random(7)
+            for k in range(90):
+                a = rr.random() * 6.28; b = rr.random() * 6.28
+                r1 = S(60 + rr.random() * 200); r2 = S(60 + rr.random() * 200)
+                d.line((cx + math.cos(a) * r1, cy + math.sin(a) * r1 * .7, cx + math.cos(b) * r2, cy + math.sin(b) * r2 * .7), fill=(150 + int(rr.random() * 60),) * 3, width=int(S(4)))
+            d.ellipse((cx - S(200), cy - S(110), cx + S(200), cy + S(110)), outline=(120, 120, 130), width=int(S(6)))
+            for k in range(7):
+                a = k * 0.9 + t * 1.5
+                bx = cx + math.cos(a) * S(240); by = cy - S(150) + math.sin(a * 1.7) * S(60) - S(40) * ((t * 2 + k * .3) % 1)
+                rb = S(30 + (k * 11) % 35)
+                d.ellipse((bx - rb, by - rb, bx + rb, by + rb), fill=(235, 240, 255), outline=(170, 190, 230), width=int(S(4)))
+        elif nome == "panela":
+            # panela de aluminio generica brilhando
+            d.rounded_rectangle((cx - S(300), cy - S(120), cx + S(300), cy + S(260)), radius=int(S(40)), fill=(200, 205, 215), outline=(150, 155, 165), width=int(S(8)))
+            d.ellipse((cx - S(320), cy - S(170), cx + S(320), cy - S(70)), fill=(225, 230, 240), outline=(150, 155, 165), width=int(S(8)))
+            d.rounded_rectangle((cx + S(300), cy - S(100), cx + S(500), cy - S(60)), radius=int(S(18)), fill=(60, 50, 45))
+            d.rounded_rectangle((cx - S(500), cy - S(100), cx - S(300), cy - S(60)), radius=int(S(18)), fill=(60, 50, 45))
+            sh = (t * 1.5) % 1
+            sx = cx - S(260) + S(520) * sh
+            d.polygon([(sx, cy - S(60)), (sx + S(50), cy - S(60)), (sx + S(10), cy + S(240)), (sx - S(40), cy + S(240))], fill=(250, 252, 255))
+        elif nome == "esmalte":
+            # vidrinho de esmalte generico com pincel pingando
+            d.rounded_rectangle((cx - S(170), cy - S(60), cx + S(170), cy + S(300)), radius=int(S(50)), fill=(200, 30, 60), outline=(240, 240, 250), width=int(S(10)))
+            d.rounded_rectangle((cx - S(120), cy - S(20), cx - S(70), cy + S(240)), radius=int(S(20)), fill=(240, 120, 140))
+            d.rectangle((cx - S(70), cy - S(130), cx + S(70), cy - S(60)), fill=(230, 230, 235))
+            ang = math.sin(t * 4) * 0.25
+            bx, by = cx + S(290), cy - S(40)
+            ex, ey = bx + math.sin(ang) * S(170), by - math.cos(ang) * S(170)
+            d.line((bx, by, ex, ey), fill=(20, 20, 25), width=int(S(60)))
+            d.polygon([(bx - S(25), by), (bx + S(25), by), (bx + S(10), by + S(70)), (bx - S(10), by + S(70))], fill=(200, 30, 60))
+            gy = by + S(80) + S(200) * ((t * 2) % 1)
+            d.ellipse((bx - S(15), gy - S(20), bx + S(15), gy + S(20)), fill=(200, 30, 60))
+        elif nome == "tortilha":
+            # pilha de tortilhas redondas que viram triangulos fritos
+            for k in range(4):
+                yy = cy + S(120) - k * S(40)
+                d.ellipse((cx - S(330), yy - S(70), cx + S(330), yy + S(70)), fill=(235, 210, 150), outline=(190, 160, 100), width=int(S(6)))
+            for k in range(6):
+                a = k * 1.05 + t * 2
+                x = cx + math.cos(a) * S(260); y = cy - S(220) + math.sin(a) * S(60)
+                pts = [(x + math.cos(a + j * 2.094) * S(90), y + math.sin(a + j * 2.094) * S(90)) for j in range(3)]
+                d.polygon(pts, fill=(240, 170, 50), outline=(200, 120, 30))
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))

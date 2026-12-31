@@ -1,0 +1,17 @@
+HANDLE = "@eraparaseroutracoisa"
+CTA = ("ESMALTE CLARO", "OU ESCURO?")
+FALAS = [
+ ("O esmalte de unha usa o mesmo ingrediente de tinta de carro.", "O esmalte de unha, usa o mesmo ingrediente de tinta de carro.", "titulo|O ESMALTE É;PRIMO DA;TINTA DE CARRO|2|esmalte|vermelho"),
+ ("E esse ingrediente já foi chamado de algodão-pólvora. Fica até o fim.", "E esse ingrediente, já foi chamado de algodão-pólvora. Fica até o fim.", "card|ALGODÃO-PÓLVORA|FICA ATÉ O FIM|escuro"),
+ ("Comenta aí: você pinta as unhas? Sim ou não?", "Comenta aí: você pinta as unhas? Sim, ou não?", "interro|SIM OU NÃO?"),
+ ("Na China antiga, unha se pintava com cera de abelha e clara de ovo.", "Na China antiga, unha se pintava com cera de abelha, e clara de ovo.", "card|CHINA ANTIGA|CERA E CLARA DE OVO|creme"),
+ ("Em 1917, a marca Cutex já vendia um esmalte líquido com tom rosado.", "Em mil novecentos e dezessete, a marca Kiutéks, já vendia um esmalte líquido com tom rosado.", "ano|1917|ESMALTE LÍQUIDO|roxo"),
+ ("A base desse esmalte: nitrocelulose, muito usada pra pintar carros.", "A base desse esmalte: nitrocelulose, muito usada pra pintar carros.", "card|NITROCELULOSE|TINTA DE CARRO|azul|carro"),
+ ("E também em explosivos. O nome antigo dela era algodão-pólvora.", "E também em explosivos. O nome antigo dela, era algodão-pólvora.", "card|ALGODÃO-PÓLVORA|TAMBÉM EM EXPLOSIVO|vermelho|dinamite"),
+ ("Dizem que o esmalte se inspirou na tinta brilhante dos carros.", "Dizem que o esmalte se inspirou na tinta brilhante dos carros.", "card|INSPIRADO NO CARRO?|DIZEM QUE SIM|laranja|carro"),
+ ("Outros especialistas acham que os dois só nasceram do mesmo verniz.", "Outros especialistas acham que os dois, só nasceram do mesmo verniz.", "duas|TINTA DE;CARRO|ESMALTE;DE UNHA|teal"),
+ ("Nos anos trinta, a Revlon criou um esmalte que imitava o brilho de carro.", "Nos anos trinta, a Révlon criou um esmalte que imitava o brilho de carro.", "obj|esmalte|BRILHO DE CARRO|roxo|1"),
+ ("No próximo: o salgadinho que nasceu no lixo. Segue pra não perder.", "No próximo: o salgadinho que nasceu no lixo. Segue pra não perder.", "card|NO PRÓXIMO|O SALGADINHO DO LIXO|escuro|tortilha"),
+ ("Esmalte claro ou escuro? Comenta aí e segue o canal.", "Esmalte claro, ou escuro? Comenta aí, e segue o canal.", "cta"),
+]
+FONTES = ["Hagley Museum and Library: How to have lovely nails, the history of modern nail polish (China, 3000 a.C., cera de abelha e clara de ovo; Northam Warren/Cutex: líquido incolor em 1916, tom rosado em 1917; Cutex criou verniz baseado em tinta de automóvel; nitrocelulose; uns dizem que foi inspirado no Duco, outros que os dois evoluíram separados) (https://www.hagley.org/librarynews/how-have-lovely-nails-history-modern-nail-polish)", "Royal Society of Chemistry (Education): What's in nail polish (1917, Northam Warren; nitrocelulose muito usada pra pintar carros e em explosivos) (https://edu.rsc.org/everyday-chemistry/whats-in-nail-polish/4017835.article)", "McGill Office for Science and Society (Revlon criou esmalte que imitava o brilho da tinta de carro; China 3000 a.C.) (https://www.mcgill.ca/oss/node/9175)", "Cosmetics and Skin: Nail polishes (nitrocelulose = guncotton, explosivos, filme; contesta a inspiração direta no Duco; Revlon em 1932) (https://cosmeticsandskin.com/ded/polish.php)", "Mental Floss: 8 glossy facts about nail polish (guncotton; Michelle Menard adaptou esmalte de carro nos anos 1920) (https://www.mentalfloss.com/article/66684/8-glossy-facts-about-nail-polish)"]
