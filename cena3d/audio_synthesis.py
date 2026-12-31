@@ -19,6 +19,27 @@ Camadas por tomada (a cena de cada fala começa com "tres|<tomada>|..."):
   interro / cta                resto leve de chuva
 Crossfade de ~0,3 s entre tomadas; "fump" de guarda-chuva abrindo no início da fala 0 e no
 início da tomada londres. A faixa 1-4 kHz é abaixada enquanto há voz. Pico em -12 dBFS.
+
+TEMAS NOVOS (cada vídeo um tema): o roteiro pode ter um dicionário opcional
+    AMBIENCIA = {"<tomada>": "<preset>", ...}
+com um preset por tomada 3D. Presets:
+  estudio          room tone quase silencioso (estúdio de produto)
+  cozinha          zumbido de geladeira (liga/desliga devagar) + fervura leve (borbulhas)
+  oficina          zumbido de lâmpada + ferramentas distantes (marteladas, catraca)
+  laboratorio      borbulhas de frasco + relógio (tique-taque) + room tone
+  farmacia_antiga  sala quente, relógio lento, tilintar de vidro de vez em quando, rua abafada lá fora
+  fabrica          máquinas ritmadas (prensa batendo), esteira roncando, ar comprimido
+  rua_moderna      trânsito (carros passando), passarinhos, passos secos
+  rua_antiga       vento leve, cascos e passos em pedra ao longe, sino distante
+  deserto          vento quente, tecido tremulando, sininhos (o mesmo do guarda-chuva)
+  chuva            chuva com passos molhados e pingos de calha (o mesmo de londres)
+  room             room tone suave (também é o padrão)
+  (também aceitos: transicao, lama, multidao, que são as camadas do guarda-chuva)
+Regras: tomada com preset usa o preset; tomada com nome do guarda-chuva usa a camada antiga;
+qualquer outra tomada 3D sem preset ganha room tone suave; falas 2D (interro, cta) herdam o som da
+fala anterior. O nível dos temas novos é absoluto (room tone fica baixo de verdade; não é normalizado
+para cima). Roteiro só com tomadas do guarda-chuva e sem AMBIENCIA (r_guarda_chuva): saída idêntica à
+de antes, amostra por amostra.
 """
 import importlib.util
 import os
@@ -33,7 +54,11 @@ SEED = 1750  # ano do Hanway: determinístico
 PEAK_DBFS = -12.0
 
 DESERTO = {"deserto", "deserto2", "rei", "sombra"}
-LONDRES = {"londres", "londres2", "hanway"}
+LONDRES = {"londres", "londres2", "hanway", "chuva"}  # "chuva" = preset dos temas novos
+LEGADO = DESERTO | LONDRES | {"transicao", "lama", "multidao"}
+PRESETS_NOVOS = {"estudio", "cozinha", "oficina", "laboratorio", "farmacia_antiga", "fabrica",
+                 "rua_moderna", "rua_antiga", "room"}
+GANHO_NOVO = 10 ** (-9 / 20)  # temas novos: camada cheia (pico 1) sai a -9 dBFS antes do limitador
 
 
 # ----------------------------------------------------------------- utilidades
@@ -315,6 +340,151 @@ def camada_cascos(n, sr, rng):
     return out / (np.abs(out).max() + 1e-9)
 
 
+# ----------------------------------------------------------------- presets dos temas novos
+# Cada função devolve uma camada com pico ~1 (o ganho fica na tabela GANHOS). Usam um rng próprio
+# para não mexer na sequência aleatória das camadas do guarda-chuva.
+def norm(x):
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def ev_bolha(sr, rng, f0=None):
+    """Borbulha: seno curto com pitch subindo (bolha estourando na superfície)."""
+    n = int(0.05 * sr); t = np.arange(n) / sr
+    f = f0 or rng.uniform(350, 1100)
+    fase = 2 * np.pi * np.cumsum(f * (1 + 0.8 * t / 0.05)) / sr
+    return np.sin(fase) * np.exp(-t / 0.012) * np.clip(t / 0.002, 0, 1)
+
+
+def ev_tique_relogio(sr, rng, f=2600):
+    n = int(0.03 * sr); t = np.arange(n) / sr
+    return bp(rng.standard_normal(n), f * 0.7, f * 1.3, sr) * np.exp(-t / 0.004)
+
+
+def ev_clink(sr, rng):
+    """Vidro tilintando: parciais agudas inarmônicas."""
+    n = int(0.6 * sr); t = np.arange(n) / sr; f = rng.uniform(2200, 3400); out = np.zeros(n)
+    for m, a, tau in ((1.0, 1.0, 0.18), (2.32, 0.5, 0.1), (4.1, 0.25, 0.05)):
+        out += a * np.sin(2 * np.pi * f * m * t) * np.exp(-t / tau)
+    return out * np.clip(t / 0.001, 0, 1)
+
+
+def ev_martelada(sr, rng, longe=True):
+    n = int(0.35 * sr); t = np.arange(n) / sr
+    clk = bp(rng.standard_normal(n), 900, 3500, sr) * np.exp(-t / 0.008)
+    corpo = np.sin(2 * np.pi * rng.uniform(180, 260) * t) * np.exp(-t / 0.05)
+    tom = np.sin(2 * np.pi * rng.uniform(1200, 1900) * t) * np.exp(-t / 0.09) * 0.3
+    x = clk * 0.7 + corpo * 0.6 + tom
+    return lp(x, 2500, sr) if longe else x
+
+
+def ev_carro(sr, rng, dur=4.0):
+    """Carro passando: ruído de pneu/motor com envelope que cresce e some (com leve doppler no filtro)."""
+    n = int(dur * sr); t = np.arange(n) / sr
+    c = dur / 2; env = 1 / (1 + ((t - c) / (dur * 0.16)) ** 2)
+    nz = marrom(n, rng) * 0.6 + bp(rng.standard_normal(n), 300, 1500, sr) * 0.4
+    motor = np.sin(2 * np.pi * np.cumsum(rng.uniform(60, 95) * (1.04 - 0.08 * (t > c))) / sr) * 0.3
+    x = lp(nz + motor, 1800, sr) * env
+    return x
+
+
+def ev_passaro(sr, rng):
+    n = int(rng.uniform(0.12, 0.3) * sr); t = np.arange(n) / sr
+    f0 = rng.uniform(2800, 4500)
+    f = f0 * (1 + 0.25 * np.sin(2 * np.pi * rng.uniform(15, 30) * t))
+    return np.sin(2 * np.pi * np.cumsum(f) / sr) * np.sin(np.pi * t / t[-1]) ** 2
+
+
+def ev_prensa(sr, rng):
+    """Batida de prensa: baque grave + clangor metálico."""
+    n = int(0.9 * sr); t = np.arange(n) / sr
+    baque = np.sin(2 * np.pi * (70 - 25 * t) * t) * np.exp(-t / 0.09)
+    clang = np.zeros(n)
+    for m in (1.0, 1.41, 2.13, 2.9):
+        clang += np.sin(2 * np.pi * 420 * m * t + rng.uniform(0, 6)) * np.exp(-t / (0.25 / m))
+    return baque * 0.9 + lp(clang, 3500, sr) * 0.25 + bp(rng.standard_normal(n), 200, 2000, sr) * np.exp(-t / 0.02) * 0.4
+
+
+def ev_ar(sr, rng):
+    """Ar comprimido escapando."""
+    n = int(rng.uniform(0.4, 0.9) * sr); t = np.arange(n) / sr
+    return hp(rng.standard_normal(n), 2500, sr) * np.clip(t / 0.02, 0, 1) * np.exp(-t / (t[-1] * 0.5))
+
+
+def espalha(n, sr, rng, ev, taxa, ganho=(0.5, 1.0), inicio=0.2):
+    out = np.zeros(n)
+    p = int(inicio * sr)
+    while p < n:
+        poe(out, ev(sr, rng) * rng.uniform(*ganho), p)
+        p += int(rng.exponential(sr / taxa)) + int(0.02 * sr)
+    return out
+
+
+def regular(n, sr, rng, ev, periodo, jitter=0.0, ganho=1.0, inicio=0.1):
+    out = np.zeros(n); p = inicio * sr
+    while p < n:
+        poe(out, ev(sr, rng) * ganho, int(p))
+        p += periodo * sr * (1 + rng.uniform(-jitter, jitter))
+    return out
+
+
+def camada_room(n, sr, rng, brilho=400, hum=0.0):
+    x = lp(rosa(n, rng), brilho, sr, 2) * (0.9 + 0.1 * lento(n, sr, rng, 0.2))
+    if hum:
+        t = np.arange(n) / sr
+        x = norm(x) + hum * (np.sin(2 * np.pi * 60 * t) + 0.5 * np.sin(2 * np.pi * 120 * t))
+    return norm(x)
+
+
+def preset_camadas(nome, n, sr, rng):
+    """Lista de (camada, ganho) do preset."""
+    t = np.arange(n) / sr
+    if nome == "estudio":
+        ar = hp(rng.standard_normal(n), 5000, sr) * 0.05
+        return [(norm(lp(marrom(n, rng), 180, sr) + ar), 0.05)]
+    if nome == "room":
+        return [(camada_room(n, sr, rng), 0.1)]
+    if nome == "cozinha":
+        liga = suaviza((lento(n, sr, rng, 0.05) > 0.3).astype(float), sr, 0.8)  # compressor liga/desliga
+        hum = (np.sin(2 * np.pi * 100 * t) + 0.6 * np.sin(2 * np.pi * 150 * t) + 0.4 * bp(rng.standard_normal(n), 80, 300, sr))
+        ferv = espalha(n, sr, rng, ev_bolha, 18, (0.2, 1.0)) + bp(rosa(n, rng), 200, 1200, sr) * 0.5 * (0.7 + 0.3 * lento(n, sr, rng, 2))
+        return [(norm(hum) * (0.3 + 0.7 * liga), 0.18), (norm(ferv), 0.3), (camada_room(n, sr, rng), 0.08)]
+    if nome == "oficina":
+        f = 120.0
+        buzz = sum(np.sin(2 * np.pi * f * k * t) / k for k in range(1, 12))
+        buzz = bp(buzz, 100, 2500, sr) * (0.95 + 0.05 * np.sin(2 * np.pi * 0.7 * t))
+        mart = espalha(n, sr, rng, ev_martelada, 0.7, (0.4, 1.0), 0.6)
+        catraca = espalha(n, sr, rng, lambda sr_, r: regular(int(0.5 * sr_), sr_, r, lambda a, b: ev_tique_relogio(a, b, 1800), 0.06, 0.1), 0.25, (0.3, 0.6), 1.5)
+        return [(norm(buzz), 0.09), (norm(mart), 0.5), (norm(catraca), 0.25), (camada_room(n, sr, rng, 500), 0.12)]
+    if nome == "laboratorio":
+        bolhas = espalha(n, sr, rng, ev_bolha, 9, (0.3, 1.0))
+        tique = regular(n, sr, rng, lambda a, b: ev_tique_relogio(a, b, 2600), 0.5, 0.0) * np.where((np.arange(n) // int(0.5 * sr)) % 2 == 0, 1.0, 0.7)
+        return [(norm(bolhas), 0.4), (norm(tique), 0.15), (camada_room(n, sr, rng, 350), 0.12)]
+    if nome == "farmacia_antiga":
+        tique = regular(n, sr, rng, lambda a, b: ev_tique_relogio(a, b, 1900), 1.0, 0.0)
+        clink = espalha(n, sr, rng, ev_clink, 0.25, (0.3, 0.8), 1.0)
+        rua = lp(marrom(n, rng), 300, sr) * (0.6 + 0.4 * lento(n, sr, rng, 0.15))
+        return [(norm(tique), 0.18), (norm(clink), 0.22), (norm(rua), 0.16), (camada_room(n, sr, rng, 300), 0.14)]
+    if nome == "fabrica":
+        prensa = regular(n, sr, rng, ev_prensa, 1.25, 0.01, 1.0, 0.3)
+        ronco = lp(marrom(n, rng), 160, sr) * (0.75 + 0.25 * np.sin(2 * np.pi * 6 * t) ** 2)
+        chac = bp(rng.standard_normal(n), 600, 1800, sr) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 3.2 * t))) * 0.3
+        ar = espalha(n, sr, rng, ev_ar, 0.3, (0.3, 0.7), 1.2)
+        return [(norm(prensa), 0.45), (norm(ronco + chac), 0.3), (norm(ar), 0.15)]
+    if nome == "rua_moderna":
+        carros = espalha(n, sr, rng, lambda a, b: ev_carro(a, b, b.uniform(3, 5)), 0.35, (0.5, 1.0), 0.0)
+        fundo = lp(marrom(n, rng), 400, sr) * (0.8 + 0.2 * lento(n, sr, rng, 0.2))
+        aves = espalha(n, sr, rng, ev_passaro, 1.2, (0.3, 1.0), 0.5)
+        passos = camada_passos(n, sr, rng, 1.8, 0.05, 0.3, 0.0)
+        return [(norm(carros), 0.45), (norm(fundo), 0.3), (norm(aves), 0.12), (passos, 0.14)]
+    if nome == "rua_antiga":
+        v, raj = camada_vento(n, sr, rng)
+        cascos = lp(camada_cascos(n, sr, rng), 1500, sr)
+        passos = camada_passos(n, sr, rng, 1.9, 0.04, 0.1, 0.0)
+        sino = espalha(n, sr, rng, ev_sino, 0.15, (0.4, 0.8), 2.0)
+        return [(v, 0.25), (norm(cascos), 0.16), (passos, 0.18), (norm(sino), 0.08)]
+    return [(camada_room(n, sr, rng), 0.1)]
+
+
 # ----------------------------------------------------------------- principal
 def tomada_de(cena):
     p = cena.split("|")
@@ -345,12 +515,31 @@ def main():
     assert len(voz_cat) == N
 
     tomadas = [tomada_de(f[2]) for f in falas]
+    ambiencia = getattr(mod, "AMBIENCIA", None) or {}
+    # modo antigo (guarda-chuva): só tomadas conhecidas e sem AMBIENCIA -> mesmo resultado de antes
+    legado = not ambiencia and all(tm in LEGADO or tm == "resto" for tm in tomadas)
+    if legado:
+        grupos = list(tomadas)
+    else:
+        grupos, ant = [], "room"
+        for tm in tomadas:
+            if tm in ambiencia:
+                g = ambiencia[tm]
+            elif tm in LEGADO:
+                g = tm
+            elif tm == "resto":
+                g = ambiencia.get("resto", ant)  # 2D herda o som da fala anterior
+            else:
+                g = "room"
+            if g not in LEGADO and g not in PRESETS_NOVOS:
+                print("  aviso: preset desconhecido %r (tomada %s): room tone" % (g, tm)); g = "room"
+            grupos.append(g); ant = g
     rng = np.random.default_rng(SEED)
 
     # máscaras por grupo (degrau por fala) -> crossfade de 0,3 s
     def mascara(cond):
         m = np.zeros(N)
-        for i, tm in enumerate(tomadas):
+        for i, tm in enumerate(grupos):
             if cond(tm):
                 m[inicios[i]:inicios[i] + durs_n[i] + gap] = 1
         return suaviza(m, sr, 0.3)
@@ -364,7 +553,7 @@ def main():
 
     # rampa de intensidade dentro da transição (0 -> 1)
     rampa = np.zeros(N)
-    for i, tm in enumerate(tomadas):
+    for i, tm in enumerate(grupos):
         if tm == "transicao":
             L = durs_n[i] + gap
             rampa[inicios[i]:inicios[i] + L] = np.linspace(0, 1, L) ** 1.3
@@ -400,11 +589,20 @@ def main():
            + murm * m_mul * 0.45
            + multipassos * m_mul * 0.35)
 
-    # eventos pontuais
+    # presets dos temas novos (rng próprio, gerado só se alguma fala usa)
+    rng2 = np.random.default_rng(SEED + 7)
+    usados = [g for g in dict.fromkeys(grupos) if g in PRESETS_NOVOS]
+    for nome in usados:
+        m = mascara(lambda x, nome=nome: x == nome)
+        for camada, ganho in preset_camadas(nome, N, sr, rng2):
+            mix = mix + camada * ganho * m
+
+    # eventos pontuais (o "fump" de guarda-chuva só no vídeo do guarda-chuva)
     eventos = []
     fump = ev_fump(sr, rng)
-    poe(mix, fump * 0.9, inicios[0]); eventos.append(("fump", inicios[0]))
-    for i, tm in enumerate(tomadas):
+    if legado or grupos[0] in LEGADO:
+        poe(mix, fump * 0.9, inicios[0]); eventos.append(("fump", inicios[0]))
+    for i, tm in enumerate(grupos):
         if tm == "londres":
             poe(mix, ev_fump(sr, rng) * 0.9, inicios[i]); eventos.append(("fump", inicios[i]))
         if tm == "transicao":
@@ -430,9 +628,13 @@ def main():
     # nível: o percentil 99,9 vai a -15 dBFS e um limitador suave (tanh) segura os picos
     # (splash, fump, trovão) para o pico final ficar em -12 dBFS sem afundar o resto
     alvo = 10 ** (PEAK_DBFS / 20)
-    mix = mix / (np.percentile(np.abs(mix), 99.9) + 1e-12) * 10 ** (-15 / 20)
-    mix = alvo * np.tanh(mix / alvo)
-    mix = mix / (np.abs(mix).max() + 1e-12) * alvo
+    if legado:
+        mix = mix / (np.percentile(np.abs(mix), 99.9) + 1e-12) * 10 ** (-15 / 20)
+        mix = alvo * np.tanh(mix / alvo)
+        mix = mix / (np.abs(mix).max() + 1e-12) * alvo
+    else:  # nível absoluto: estúdio fica quase mudo, fábrica fica cheia; o limitador segura os picos
+        mix = mix * GANHO_NOVO
+        mix = alvo * np.tanh(mix / alvo)
     pcm = np.clip(np.round(mix * 32767), -32768, 32767).astype(np.int16)
     assert len(pcm) == N
 
@@ -444,7 +646,7 @@ def main():
     print("amb.wav: %d amostras (voz concatenada: %d), %.2f s a %d Hz, pico %.1f dBFS" % (
         len(pcm), N, N / sr, sr, pico))
     for i, tm in enumerate(tomadas):
-        print("  fala %02d  %6.2f s  %s" % (i, inicios[i] / sr, tm))
+        print("  fala %02d  %6.2f s  %s%s" % (i, inicios[i] / sr, tm, "" if grupos[i] == tm else "  -> " + grupos[i]))
     for nome, pos in eventos:
         print("  evento %-7s %6.2f s" % (nome, pos / sr))
 

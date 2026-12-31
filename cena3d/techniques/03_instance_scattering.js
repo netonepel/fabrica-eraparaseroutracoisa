@@ -4,7 +4,9 @@
 //  - deserto: pedras, tufos de capim seco, conchas e cascalho nas dunas (mais denso perto do herói/câmera)
 //  - multidao: pessoas com guarda-chuva andando em +z e -z (corpo, pernas, braço, cabeça, cabo e copa instanciados)
 //  - damas (londres2): damas de vestido com sombrinhas menores
-// Publica ctx.scatter = { rain, rings, crowd, ladies, desert } e números em ctx.stats.
+//  - poeira no ar dos palcos internos do 13 (palco.poeira = {caixa, n, brilho, cor}): pontos que flutuam devagar,
+//    brilham e piscam, movidos no shader (shot.poeira = 0..2 multiplica o brilho; 0 desliga)
+// Publica ctx.scatter = { rain, rings, crowd, ladies, desert, dust } e números em ctx.stats.
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
@@ -62,6 +64,40 @@ function makeRain(ctx) {
   mesh.frustumCulled = false; mesh.renderOrder = 10; mesh.name = "chuva_instancias";
   mesh.count = 0; mesh.visible = false;
   return mesh;
+}
+
+// ---------------- poeira no ar (palcos internos) ----------------
+const DUST_MAX = 1200;
+function makeDust(ctx) {
+  const R = ctx.rng(1717), pos = new Float32Array(DUST_MAX * 3);
+  for (let i = 0; i < pos.length; i++) pos[i] = R();
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uMin: { value: new THREE.Vector3() }, uMax: { value: new THREE.Vector3(1, 1, 1) },
+      uSize: { value: .0035 }, uH: { value: ctx.H }, uColor: { value: new THREE.Color(1, .95, .85) }, uBright: { value: .5 } },
+    vertexShader: `
+      uniform float uTime, uSize, uH; uniform vec3 uMin, uMax; varying float vA;
+      void main(){
+        vec3 b = position; float h = fract(sin(dot(b, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+        vec3 sz = uMax - uMin;
+        vec3 drift = vec3(sin(uTime * .15 + h * 30.) * .12 + uTime * .01, uTime * (.006 + .018 * h) * (h > .5 ? 1. : -1.), cos(uTime * .11 + h * 17.) * .12);
+        vec3 p = uMin + mod(b * sz + drift, sz);
+        vec4 mv = modelViewMatrix * vec4(p, 1.);
+        float d = -mv.z;
+        gl_PointSize = clamp(uSize * (.5 + h) * uH / max(d, .05), 1., 18.);
+        float tw = .55 + .45 * sin(uTime * (1.2 + h * 3.) + h * 40.);
+        vA = tw * smoothstep(.2, .7, d) * (1. - smoothstep(4., 10., d)) * step(0., d);
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      uniform vec3 uColor; uniform float uBright; varying float vA;
+      void main(){ float r = length(gl_PointCoord - .5); float a = 1. - smoothstep(0., .5, r); a = a * a * vA * uBright;
+        gl_FragColor = vec4(uColor * a, a); }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+  });
+  const pts = new THREE.Points(geo, mat);
+  pts.frustumCulled = false; pts.renderOrder = 11; pts.visible = false; pts.name = "poeira_palco"; pts.userData.noCull = true;
+  return pts;
 }
 
 // ---------------- respingos no chão ----------------
@@ -406,6 +442,7 @@ export default {
   async setup(ctx) {
     const S = {};
     S.rain = makeRain(ctx);
+    S.dust = makeDust(ctx); ctx.scene.add(S.dust);
     Object.assign(S, makeRings());
     S.desert = makeDesert(ctx);
     S.crowd = makeWalkers(ctx, { n: 160, lady: false, seed: 4242, zMin: -16, zMax: 42 });
@@ -423,6 +460,16 @@ export default {
       if (rainy) placeRings(c, S); else S.ringCount = 0;
       S.crowd.group.visible = shot.env === "londres" && (shot.crowd || 0) > 0;
       S.ladies.group.visible = shot.env === "londres" && shot.people === "damas";
+      // poeira do palco
+      const pd = c.palcos?.[shot.env]?.poeira;
+      S.dustOn = !!pd && shot.poeira !== 0;
+      if (pd) {
+        grp.add(S.dust);
+        const k = pd.caixa, u = S.dust.material.uniforms;
+        u.uMin.value.set(k[0], k[1], k[2]); u.uMax.value.set(k[3], k[4], k[5]);
+        u.uColor.value.set(pd.cor || "#fff4e0"); u.uBright.value = (pd.brilho ?? .5) * 2 * (shot.poeira ?? 1);
+        S.dust.geometry.setDrawRange(0, Math.min(DUST_MAX, pd.n || 400));
+      }
       c.stats.inst_respingos = S.ringCount;
     });
   },
@@ -455,6 +502,9 @@ export default {
       S.mat.uniforms.uColor.value.setRGB(.6, .65, .78).multiplyScalar(shot.env === "londres" ? .38 : .45);
       S.rings.count = S.crowns.count = S.ringCount;
     }
+    // ---- poeira ----
+    S.dust.visible = !!S.dustOn;
+    if (S.dustOn) S.dust.material.uniforms.uTime.value = ctx.time + 7.3;
     // ---- multidão / damas ----
     let nc = 0, nl = 0;
     if (S.crowd.group.visible) nc = updateWalkers(ctx, S.crowd, Math.min(S.crowd.n, shot.crowd || 120));

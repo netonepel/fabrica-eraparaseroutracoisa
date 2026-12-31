@@ -14,7 +14,7 @@ const srv = http.createServer((q, r) => {
 const port = srv.address().port;
 const plan = A.plan ? JSON.parse(fs.readFileSync(A.plan, "utf8")) : null;
 const w = +(plan?.w || A.w || 540), h = +(plan?.h || A.h || 960);
-const qs = new URLSearchParams({ w, h }); if (A.only) qs.set("only", A.only); if (A.skip) qs.set("skip", A.skip);
+const qs = new URLSearchParams({ w, h }); if (A.tema || plan?.tema) qs.set("tema", A.tema || plan.tema); if (A.mb) qs.set("mb", A.mb); if (A.only) qs.set("only", A.only); if (A.skip) qs.set("skip", A.skip);
 const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--enable-webgl"] });
 const page = await browser.newPage({ viewport: { width: w, height: h } });
 page.on("console", m => { if (m.type() === "warning" || m.type() === "error") console.log("[page]", m.text()); });

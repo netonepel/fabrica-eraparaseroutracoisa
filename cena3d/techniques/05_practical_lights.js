@@ -3,8 +3,14 @@
 // reais reposicionado a cada subquadro nos lampiões mais próximos da câmera (os outros ficam só emissivos),
 // janelas acesas nas fachadas e 2 lanternas na carruagem (tomada lama).
 // Deserto: só na tomada "transicao" (anoitecendo com chuva), tochas e um braseiro com luz laranja tremulando.
+// Palcos do 13 (estudio, cozinha, oficina, ...): cada item de ctx.palcos[env].praticas vira luminária + luz:
+//   pendente (forma cupula|cone|globo), fluorescente (RectAreaLight), industrial (cúpula grande), softbox
+//   (RectAreaLight + difusor + tripé), luminaria (de bancada, articulada, SpotLight no alvo), lampada (nua no fio).
+//   sombra: true -> SpotLight com sombra (1 por ambiente). shot.praticas (0..1, padrão 1) escurece tudo.
+//   Temas podem acrescentar depois: ctx.practical.addPalco(env, {tipo, pos, alvo, cor, intensidade, ...}).
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { RectAreaLightUniformsLib } from "three/addons/lights/RectAreaLightUniformsLib.js";
 
 const POOL = 6;                 // PointLights reais em Londres (custo por pixel no SwiftShader)
 const LAMP_I = 16;               // intensidade (candela) de um lampião
@@ -166,6 +172,80 @@ export default {
     };
     ctx.stats.practical_lamps = N;
     ctx.stats.practical_pool = POOL;
+
+    // ---------- palcos (13) ----------
+    this.palco = [];
+    if (ctx.palcos) {
+      RectAreaLightUniformsLib.init();
+      for (const [env, P] of Object.entries(ctx.palcos)) for (const sp of P.praticas || []) this.addPalco(ctx, env, sp);
+    }
+    ctx.practical.addPalco = (env, sp) => this.addPalco(ctx, env, sp);
+    ctx.stats.practical_palco = this.palco.length;
+  },
+
+  // luminária + luz de um palco. Devolve {group, light, sp}
+  addPalco(ctx, env, sp) {
+    const grp = ctx.world.envGroups[env]; if (!grp) return null;
+    if (!this._rectInit) { RectAreaLightUniformsLib.init(); this._rectInit = true; }
+    const g = new THREE.Group(); g.name = "pratica_" + sp.tipo; grp.add(g);
+    const cor = new THREE.Color(sp.cor || "#ffe0b0"), I = sp.intensidade ?? 2;
+    const pos = new THREE.Vector3(...sp.pos), alvo = new THREE.Vector3(...(sp.alvo || [sp.pos[0], 0, sp.pos[2]]));
+    const metal = new THREE.MeshStandardMaterial({ color: sp.corCupula || "#2a2c2e", roughness: .4, metalness: .7, side: THREE.DoubleSide });
+    const emis = k => new THREE.MeshBasicMaterial({ color: cor.clone().multiplyScalar(k), fog: false });
+    const cordTo = top => { const len = top - pos.y; if (len <= .01) return; const c = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, len, 4), new THREE.MeshStandardMaterial({ color: "#111", roughness: .8 })); c.position.set(pos.x, pos.y + len / 2, pos.z); g.add(c); };
+    const lathe = (pts, n = 24) => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), n);
+    let light = null, kind = sp.tipo;
+    const spot = (angle, pen, dist) => {
+      const l = new THREE.SpotLight(cor, I, dist, angle, pen, 2); l.position.copy(pos); l.target.position.copy(alvo);
+      if (sp.sombra) { l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -.0006; l.shadow.normalBias = .02; l.shadow.camera.near = .1; l.shadow.camera.far = dist || 12; }
+      g.add(l, l.target); return l;
+    };
+    if (kind === "pendente" || kind === "lampada") {
+      const forma = kind === "lampada" ? "nua" : (sp.forma || "cupula");
+      cordTo(pos.y + (sp.fio ?? (forma === "globo" ? .6 : .7)));
+      if (forma === "cupula") { const sh = new THREE.Mesh(lathe([[.03, .12], [.06, .11], [.16, .04], [.2, -.02], [.205, -.03]]), metal); sh.position.copy(pos); sh.castShadow = true; g.add(sh); }
+      if (forma === "cone") { const sh = new THREE.Mesh(lathe([[.025, .1], [.04, .1], [.17, -.05], [.18, -.06]]), metal); sh.position.copy(pos); sh.castShadow = true; g.add(sh); }
+      if (forma === "globo") { const gl = new THREE.Mesh(new THREE.SphereGeometry(.13, 20, 14), emis(2.2)); gl.position.copy(pos).y -= .05; g.add(gl); const cap = new THREE.Mesh(new THREE.CylinderGeometry(.04, .05, .05, 12), new THREE.MeshStandardMaterial({ color: "#b08a40", metalness: .9, roughness: .3 })); cap.position.copy(pos).y += .08; g.add(cap); }
+      if (forma !== "globo") { const b = new THREE.Mesh(new THREE.SphereGeometry(.035, 12, 8), emis(14)); b.position.copy(pos).y -= .02; g.add(b); }
+      if (sp.sombra || forma === "cupula" || forma === "cone") light = spot(forma === "globo" || forma === "nua" ? 1.35 : 1.05, .65, sp.alcance ?? 6);
+      else { light = new THREE.PointLight(cor, I, sp.alcance ?? 6, 2); light.position.copy(pos); g.add(light); }
+    } else if (kind === "industrial") {
+      cordTo(pos.y + (sp.fio ?? 1.2));
+      const sh = new THREE.Mesh(lathe([[.05, .2], [.1, .18], [.32, .02], [.4, -.1], [.41, -.11]], 28), new THREE.MeshStandardMaterial({ color: sp.corCupula || "#3a4a44", roughness: .45, metalness: .6, side: THREE.DoubleSide }));
+      sh.position.copy(pos); sh.castShadow = true; g.add(sh);
+      const b = new THREE.Mesh(new THREE.CircleGeometry(.3, 20), emis(6)); b.rotation.x = Math.PI / 2; b.position.copy(pos).y -= .06; g.add(b);
+      light = spot(1.15, .55, sp.alcance ?? 14);
+    } else if (kind === "fluorescente") {
+      const L = sp.comprimento ?? 1.2;
+      const box = new THREE.Mesh(new THREE.BoxGeometry(L + .06, .05, .16), new THREE.MeshStandardMaterial({ color: "#d8d8d4", roughness: .5, metalness: .3 })); box.position.copy(pos); g.add(box);
+      for (const dz of [-.035, .035]) { const tb = new THREE.Mesh(new THREE.CylinderGeometry(.013, .013, L, 8), emis(4)); tb.rotation.z = Math.PI / 2; tb.position.set(pos.x, pos.y - .035, pos.z + dz); g.add(tb); }
+      light = new THREE.RectAreaLight(cor, I * 4, L, .12); light.position.set(pos.x, pos.y - .05, pos.z); light.lookAt(pos.x, 0, pos.z); g.add(light);
+    } else if (kind === "softbox") {
+      const w = sp.w ?? 1, h = sp.h ?? 1.3;
+      const head = new THREE.Group(); head.position.copy(pos); head.lookAt(alvo); g.add(head);
+      const fab = new THREE.MeshStandardMaterial({ color: "#151517", roughness: .9 });
+      const body = new THREE.Mesh(new THREE.BoxGeometry(w + .06, h + .06, .32), fab); body.position.z = -.16; head.add(body);
+      const dif = new THREE.Mesh(new THREE.PlaneGeometry(w, h), emis(Math.min(6, I * .55))); dif.position.z = .005; head.add(dif);
+      if (sp.tripe) { // tripé até o chão
+        const st = new THREE.MeshStandardMaterial({ color: "#1c1c1e", roughness: .45, metalness: .6 });
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(.015, .018, pos.y, 8), st); pole.position.set(pos.x, pos.y / 2, pos.z); g.add(pole);
+        for (let k = 0; k < 3; k++) { const a = k / 3 * Math.PI * 2; const leg = new THREE.Mesh(new THREE.CylinderGeometry(.01, .01, .6, 6), st); leg.position.set(pos.x + Math.cos(a) * .22, .2, pos.z + Math.sin(a) * .22); leg.rotation.set(Math.sin(a) * .9, 0, -Math.cos(a) * .9); g.add(leg); }
+      }
+      light = new THREE.RectAreaLight(cor, I, w, h); light.position.copy(pos); light.lookAt(alvo); g.add(light);
+    } else if (kind === "luminaria") { // de bancada: base, dois braços, cúpula apontando para o alvo
+      const st = new THREE.MeshStandardMaterial({ color: sp.corCupula || "#2a4a3a", roughness: .4, metalness: .5 });
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(.08, .09, .025, 20), st); base.position.set(pos.x, (sp.baseY ?? 0) + .012, pos.z); g.add(base);
+      const j1 = base.position.clone().add(new THREE.Vector3(0, .3, 0)), dir = alvo.clone().sub(pos).normalize();
+      const arm = (a, b) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, a.distanceTo(b), 6), st); m.position.copy(a).add(b).multiplyScalar(.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); g.add(m); };
+      arm(base.position, j1); arm(j1, pos);
+      const sh = new THREE.Mesh(lathe([[.02, .06], [.03, .06], [.08, -.04], [.085, -.05]]), st); sh.position.copy(pos); sh.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir); sh.castShadow = true; g.add(sh);
+      const b = new THREE.Mesh(new THREE.SphereGeometry(.025, 10, 8), emis(14)); b.position.copy(pos).addScaledVector(dir, .01); g.add(b);
+      light = spot(.75, .5, sp.alcance ?? 4);
+    }
+    g.traverse(o => { if (o.isLight) o.userData.noCull = true; });
+    const item = { env, group: g, light, sp, base: light ? light.intensity : 0 };
+    this.palco.push(item);
+    return item;
   },
 
   // janelas: usa os vãos do módulo 10 (ctx.lod.windows, já em coordenadas de mundo, no recuo da vidraça);
@@ -270,6 +350,15 @@ export default {
 
   update(ctx) {
     const env = ctx.shot.env, time = ctx.time;
+    if (ctx.palcos?.[env]) { // palco do 13: só as luminárias dele (as de Londres ficam escondidas no grupo de Londres)
+      const k = ctx.shot.praticas ?? 1;
+      for (const it of this.palco) if (it.env === env && it.light) {
+        const fl = it.sp.tipo === "lampada" ? flick(time, 7) : 1;
+        it.light.intensity = it.base * k * fl;
+      }
+      ctx.stats.practical_active = this.palco.filter(it => it.env === env).length;
+      return;
+    }
     if (env === "deserto") {
       if (ctx.shotName !== "transicao") return;
       const dusk = .35 + .65 * Math.min(1, ctx.t * 1.3);  // anoitece: o fogo pesa mais no fim

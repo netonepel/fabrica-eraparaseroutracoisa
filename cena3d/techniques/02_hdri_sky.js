@@ -6,6 +6,9 @@
 // - scene.background = mesmo PMREM (reserva, fica atrás da esfera), scene.fog (FogExp2) com a cor do horizonte,
 //   ctx.ambient (hemisfério) e ctx.sun.color combinando.
 // Publica ctx.sky = { mesh, params, uniforms, fogColor, horizon, zenith, sunColor, envMap }.
+// Palcos do 13 (ctx.palcos[env]): internos (interno: true) escondem a esfera do céu e usam o PMREM do próprio
+// ambiente (palco.envMap), a cor de fundo, a névoa e o hemisfério do palco; externos (rua_moderna) usam este céu
+// com os ajustes de palco.ceu = { coverage, haze, fogDensity, envIntensity } (céu de dia mais aberto).
 import * as THREE from "three";
 
 const VERT = `varying vec3 vDir;
@@ -53,7 +56,7 @@ const lerpV = (a, b, k) => a.clone().lerp(b, k);
 const smooth = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
 
 // parâmetros do céu para (ambiente, elevação do sol, noite, chuva). Tudo linear HDR.
-function skyParams(env, sunElev, night, rain) {
+function skyParams(env, sunElev, night, rain, over = null) {
   const e = Math.sin(THREE.MathUtils.degToRad(Math.max(sunElev, 0)));
   const low = smooth(30, 0, sunElev);                              // sol baixo -> faixa laranja
   const sunCol = V(1, .62 + .36 * e, .38 + .55 * e);               // sol quente quanto mais baixo
@@ -78,12 +81,20 @@ function skyParams(env, sunElev, night, rain) {
   const fog = lerpV(horizon, lerpV(cloudDark, cloudLit, .5), Math.min(1, coverage) * .6)
     .add(glowCol.clone().multiplyScalar(band * .35));
   if (desert) fog.lerp(V(.62, .55, .44).multiplyScalar(B * (1 - .6 * rain)), .35 * (1 - rain)); // poeira
-  return {
+  const P = {
     sunCol, zenith, horizon, cloudLit, cloudDark, glowCol, ground, fog, coverage, band, haze,
     glow: (1 - .85 * storm), disk: 40 * (1 - storm) * B,
     fogDensity: desert ? .007 + .025 * rain : .02 + .012 * rain,
     envIntensity: desert ? 1 : .9,
   };
+  if (over) { // palco externo (13): céu de dia, sem a tempestade fixa de Londres
+    if (over.coverage != null) P.coverage = over.coverage + (1 - over.coverage) * Math.pow(rain, .8);
+    if (over.haze != null) P.haze = over.haze + .4 * rain;
+    if (over.fogDensity != null) P.fogDensity = over.fogDensity + .02 * rain;
+    if (over.envIntensity != null) P.envIntensity = over.envIntensity;
+    if (over.ground) P.ground = V(...over.ground).multiplyScalar(B);
+  }
+  return P;
 }
 
 function makeMaterial() {
@@ -131,7 +142,7 @@ export default {
     let rt = this.cache.get(key);
     if (!rt) {
       const t0 = performance.now();
-      const P = skyParams(env, sunElev, night, rq * .05);
+      const P = skyParams(env, sunElev, night, rq * .05, ctx.palcos?.[env]?.ceu);
       applyParams(this.envMat, P, ctx.sunDir, 0, false);
       rt = this.pmrem.fromScene(this.skyScene, 0, .1, 200);
       this.cache.set(key, rt);
@@ -142,7 +153,10 @@ export default {
   },
   update(ctx) {
     const s = ctx.shot, rain = ctx.rain || 0, env = s.env;
-    const P = skyParams(env, s.sunElev, s.night, rain);
+    const palco = ctx.palcos?.[env];
+    if (palco?.interno && palco.envMap) { this.interior(ctx, palco); return; }
+    this.mesh.visible = true;
+    const P = skyParams(env, s.sunElev, s.night, rain, palco?.ceu);
     // fundo ao vivo
     applyParams(this.mat, P, ctx.sunDir, ctx.time);
     this.mesh.position.copy(ctx.camera.position);
@@ -163,5 +177,19 @@ export default {
     ctx.sun.color.setRGB(P.sunCol.x, P.sunCol.y, P.sunCol.z).lerp(new THREE.Color(.75, .8, .9), env === "londres" ? .5 : rain * .6);
     ctx.sky.params = P; ctx.sky.envMap = rt.texture; ctx.sky.fogColor = scene.fog.color;
     ctx.sky.horizon = P.horizon; ctx.sky.zenith = P.zenith; ctx.sky.sunColor = P.sunCol;
+  },
+  // ambiente interno (13): sem céu; luz de ambiente = PMREM da própria sala; sol = luz da janela
+  interior(ctx, palco) {
+    const scene = ctx.scene, s = ctx.shot;
+    this.mesh.visible = false;
+    scene.environment = palco.envMap; scene.background = palco.fundo;
+    scene.environmentIntensity = (palco.envIntensity ?? 1) * (s.envIntensity ?? 1) * (1 - .7 * (s.night || 0));
+    scene.fog.color.copy(palco.nevoa.cor); scene.fog.density = s.fogDensity ?? palco.nevoa.densidade;
+    const amb = ctx.ambient;
+    amb.color.set(palco.amb.ceu); amb.groundColor.set(palco.amb.chao); amb.intensity = palco.amb.intensidade;
+    ctx.sun.color.set(palco.sol.cor);
+    const c = ctx.sun.color;
+    ctx.sky.params = null; ctx.sky.envMap = palco.envMap; ctx.sky.fogColor = scene.fog.color;
+    ctx.sky.sunColor = new THREE.Vector3(c.r, c.g, c.b);
   },
 };

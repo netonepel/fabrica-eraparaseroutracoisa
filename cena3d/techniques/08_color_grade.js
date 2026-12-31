@@ -6,6 +6,8 @@
 //             lift/gamma/gain, curva S, saturação, split toning, proteção da faixa de legenda, vinheta,
 //             grão animado e sRGB.
 // Parâmetros por tomada em LOOKS. Na "transicao" o look interpola de deserto para Londres por ctx.rain.
+// Palcos do 13: LOOKS[<ambiente>] (estudio, cozinha, oficina, laboratorio, farmacia_antiga, rua_moderna, fabrica)
+// vale para toda tomada desse ambiente; a tomada ajusta com shot.look = { exposure: .2, sat: 1.1, ... }.
 // Publica: ctx.grade = { LOOKS, look (atual, já misturado), bloom: {threshold, strength}, override(obj) }.
 import * as THREE from "three";
 
@@ -45,9 +47,28 @@ export const LOOKS = {
   lama:      over(LONDRES, { exposure: .45, contrast: .3, sat: .9, vignette: .5 }),
   multidao:  over(LONDRES, { exposure: .2, contrast: .24, vignette: .4, ca: 1.0 }),
 };
+// looks dos palcos (13), por ambiente
+const NEUTRO = {
+  exposure: .4, temp: 0, tint: 0, auto: .45, key: .18,
+  lift: [.01, .01, .01], gamma: [1, 1, 1], gain: [1, 1, 1],
+  contrast: .2, sat: 1.05,
+  shadowTint: [.5, .5, .5], highTint: [.5, .5, .5], splitBal: 0, splitAmt: 0,
+  vignette: .3, ca: .6, grain: .015, bloom: .45, thr: 1.1,
+};
+const PALCO_LOOKS = {
+  estudio:         over(NEUTRO, { exposure: .35, contrast: .26, sat: 1.08, vignette: .38, grain: .008, ca: .4, bloom: .35, shadowTint: [.48, .5, .54], highTint: [.53, .51, .48], splitAmt: .15 }),
+  cozinha:         over(NEUTRO, { exposure: .45, temp: .1, sat: 1.08, lift: [.02, .015, .01], gain: [1.03, 1.0, .96], shadowTint: [.46, .5, .52], highTint: [.58, .52, .44], splitAmt: .22, vignette: .32 }),
+  oficina:         over(NEUTRO, { exposure: .5, temp: .2, contrast: .28, sat: .98, shadowTint: [.38, .5, .54], highTint: [.64, .52, .38], splitAmt: .38, vignette: .45, grain: .025, bloom: .6 }),
+  laboratorio:     over(NEUTRO, { exposure: .45, temp: -.08, tint: -.03, contrast: .24, sat: .88, lift: [.02, .025, .025], shadowTint: [.42, .52, .5], highTint: [.56, .53, .46], splitAmt: .3, vignette: .42, grain: .03, bloom: .5 }),
+  farmacia_antiga: over(NEUTRO, { exposure: .5, temp: .25, contrast: .27, sat: .95, lift: [.025, .015, .005], gain: [1.04, 1.0, .9], shadowTint: [.44, .44, .46], highTint: [.66, .54, .38], splitAmt: .4, vignette: .48, grain: .03, bloom: .6 }),
+  rua_moderna:     over(NEUTRO, { exposure: .2, temp: .04, contrast: .22, sat: 1.12, shadowTint: [.45, .5, .55], highTint: [.55, .52, .47], splitAmt: .2, vignette: .26, grain: .012 }),
+  fabrica:         over(NEUTRO, { exposure: .45, temp: -.12, contrast: .3, sat: .9, lift: [.0, .012, .02], shadowTint: [.38, .5, .56], highTint: [.62, .54, .42], splitAmt: .42, vignette: .45, grain: .028, bloom: .7 }),
+};
+for (const [k, v] of Object.entries(PALCO_LOOKS)) if (!LOOKS[k]) LOOKS[k] = v;
 
 function currentLook(ctx) {
-  const L = LOOKS[ctx.shotName] || (ctx.shot?.env === "londres" ? LOOKS.londres : LOOKS.deserto);
+  const env = ctx.shot?.env;
+  const L = LOOKS[ctx.shotName] || PALCO_LOOKS[env] || (env === "londres" ? LOOKS.londres : LOOKS.deserto);
   let look = L;
   if (L.from) {
     const r = Math.min(1, Math.max(0, ctx.rain || 0));
@@ -55,6 +76,7 @@ function currentLook(ctx) {
     look = mixLook(LOOKS[L.from], LOOKS[L.to], k);
     look.exposure += .15 * Math.sin(Math.PI * k); // o céu fecha no meio da troca: compensa um pouco
   }
+  if (ctx.shot?.look) look = over(look, ctx.shot.look);
   if (ctx.grade?._override) look = over(look, ctx.grade._override);
   return look;
 }

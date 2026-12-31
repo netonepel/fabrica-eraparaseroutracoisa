@@ -8,12 +8,14 @@ O dono (Neto) deixou o canal "nas mãos do Claude". Esta fábrica roda numa **ta
 
 1. **Preparar:** `cd` para esta pasta e rodar `bash setup.sh`.
 2. **Ver a fila no Buffer:** mcp__Buffer__list_posts com organizationId `6b10f36c4e7d59d54caa6ed7`, channelIds `["6b10f49e8541f09ecb29938e"]` e status `["scheduled"]`. Conte os agendados.
-   - Se houver **6 ou mais**, não produza nada: só registre e termine.
+   - Se houver **6 ou mais**, não produza nada: só registre, rode o agente MELHORIA e termine.
    - Se houver menos, produza `min(4, 9 - agendados)` vídeos. O Buffer grátis aceita no máximo 10 agendados por canal.
    - **Desde 31/12 o trabalho é dividido em 3 agentes** (decisão do Neto). A sessão da tarefa é o orquestrador: depois deste passo, ela cria o lote e chama os agentes, um depois do outro, com a ferramenta Agent (subagent_type `general-purpose`), passando a pasta do repositório, N, o próximo NN e o caminho do lote `lotes/AAAA-MM-DD.json`:
      1. **IDEIA** (`agentes/ideia.md`): faz os passos 3 a 5 abaixo e grava o lote com os roteiros.
      2. **VIDEO** (`agentes/video.md`): faz os passos 6 a 9 e marca cada vídeo como `video_ok` no lote.
      3. **POSTAR** (`agentes/postar.md`): faz os passos 10 e 11 e o registro em `temas_feitos.md` do passo 12.
+     4. **MELHORIA** (`agentes/melhoria.md`): roda sempre no fim, mesmo quando a fila está cheia e nada foi produzido: faz UMA melhoria pequena e testada e registra em `melhorias.md` (pedido do Neto em 31/12: "melhorias constantes").
+     Desde 31/12 **todo vídeo sai com fundo 3D** (`cena3d/`, ver `agentes/video.md`); 2D só como plano B se o 3D falhar.
      Prompt de cada um: "Você é o agente <NOME> da fábrica do canal Era para ser outra coisa. Leia /home/claude/fabrica-eraparaseroutracoisa/agentes/<arquivo>.md e o CLAUDE.md e siga. Repositório: ...; N = ...; próximo NN = ...; lote: ...". Só chame o próximo se o anterior deixou ao menos um vídeo no status certo. O orquestrador confere o lote no fim de cada agente, faz o git commit/push (passo 12), o passo 13, o 14 e o resumo final (15). Os passos 3 a 11 abaixo continuam valendo como referência para os agentes.
 3. **Escolher temas** que NÃO estejam em `temas_feitos.md`. Priorize saúde, corpo, remédio, comida e objetos de casa: foram os que mais prenderam. Evite drogas (derruba o alcance), sexo explícito, política e tragédia.
 4. **Pesquisar cada tema com WebSearch:** pelo menos 2 fontes confiáveis (museu, universidade, Smithsonian, Lemelson-MIT, Britannica, site oficial). Fato duvidoso ou conflitante fica de fora, ou entra como "dizem que" / "pode ser lenda".

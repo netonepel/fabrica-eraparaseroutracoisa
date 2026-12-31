@@ -238,10 +238,10 @@ export default {
     L.buildings = buildings; L.lamps = lamps;
 
     // ---------- altura do chão: pelo ambiente da tomada ----------
-    const gh = (x, z) => ((ctx.shot && ctx.shot.env) === "londres" ? hLondres(x, z) : hDeserto(x, z));
+    const gh = (x, z) => { const e = ctx.shot && ctx.shot.env; if (e === "londres") return hLondres(x, z); if (!e || e === "deserto") return hDeserto(x, z); return (W.extraGround && W.extraGround[e]) ? W.extraGround[e](x, z) : 0; };
     gh.deserto = hDeserto; gh.londres = hLondres;
     W.groundHeight = gh;
-    W.groundHeightEnv = (env, x, z) => (env === "londres" ? hLondres(x, z) : hDeserto(x, z));
+    W.groundHeightEnv = (env, x, z) => (env === "londres" ? hLondres(x, z) : env === "deserto" ? hDeserto(x, z) : (W.extraGround && W.extraGround[env]) ? W.extraGround[env](x, z) : 0);
     W.proc = { seed: SEED, noise: N, hDeserto, hLondres, flatMask };
 
     // =====================================================================

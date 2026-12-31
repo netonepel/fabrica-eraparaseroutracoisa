@@ -3,6 +3,9 @@
 //     com reflexo fraco/borrado em listras verticais, distorcido por ondinhas de chuva (ctx.time, ctx.rain), fresnel.
 //     Camada transparente pré-multiplicada por cima do chão: a luz/normal map do chão continua por baixo.
 // (2) Deserto: espelho d'água retangular do palácio em ctx.world.layout.pool (opaco, reflete céu/herói/pessoas).
+// (3) Palcos do 13 com palco.reflexo = {y, x0, x1, z0, z1, forca, borrao, fade}: chão brilhante do estúdio e tampos
+//     polidos (cozinha, farmácia). Camada pré-multiplicada (fresnel + borrão), a luz/sombra do tampo continua por baixo.
+//     shot.reflexo (número) troca a força na tomada.
 // Um único alvo de reflexo (só um ambiente fica visível por vez), em meia resolução, reaproveitado entre
 // subquadros quando a câmera quase não mexeu. O refletor some durante o próprio render (sem recursão).
 import * as THREE from "three";
@@ -159,6 +162,31 @@ void main(){
   vec3 col = mix(body, refl, F) + uSunCol * spec * max(uSunDir.y, 0.);
   float ff = fogF(); col = mix(col, fogC(), ff);
   gl_FragColor = vec4(col, 1.);
+}`;
+
+// Palcos: chão/tampo brilhante (pré-multiplicado, como a rua)
+const FRAG_GLOSS = COMMON + /* glsl */`
+uniform float uForca;
+uniform float uBorrao;
+uniform float uFade;
+uniform vec4 uRect; // x0, z0, x1, z1
+void main(){
+  vec3 V = normalize(cameraPosition - vWorld);
+  float F = schlick(V.y, .04);
+  vec2 uv = vProj.xy / vProj.w;
+  vec3 c = vec3(0.); float ws = 0.;
+  for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) {
+    vec2 o = vec2(float(i), float(j));
+    float w = 1. - length(o) / 3.2;
+    c += texture2D(tRefl, uv + o * reflTexel * uBorrao).rgb * w; ws += w;
+  }
+  c = min(c / ws, vec3(40.));
+  vec2 p = vWorld.xz; vec2 e = min(p - uRect.xy, uRect.zw - p);
+  float edge = smoothstep(0., uFade, min(e.x, e.y));
+  float R = clamp(uForca * (.15 + .85 * F), 0., .92) * edge;
+  vec3 col = c * R;
+  float ff = fogF(); col = mix(col, fogC() * R, ff);
+  gl_FragColor = vec4(col, R);
 }`;
 
 // ------------------------------------------------------------------
@@ -348,6 +376,29 @@ export default {
       world.envGroups.deserto.add(rim); pool.rim = "06";
     }
 
+    // ---------- (3) palcos do 13 ----------
+    S.palco = [];
+    for (const [env, P] of Object.entries(ctx.palcos || {})) {
+      const r = P.reflexo; if (!r || !world.envGroups[env]) continue;
+      const m = new THREE.ShaderMaterial({
+        name: "palco_reflector_" + env, vertexShader: VERT, fragmentShader: FRAG_GLOSS, fog: true,
+        uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
+          uForca: { value: r.forca ?? .4 }, uBorrao: { value: r.borrao ?? 2 }, uFade: { value: r.fade ?? .1 },
+          uRect: { value: new THREE.Vector4(r.x0, r.z0, r.x1, r.z1) },
+        }]),
+        transparent: true, depthWrite: false, depthTest: true,
+        blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+        blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
+        polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+      });
+      Object.assign(m.uniforms, shared);
+      const g = new THREE.PlaneGeometry(r.x1 - r.x0, r.z1 - r.z0); g.rotateX(-Math.PI / 2);
+      const me = new THREE.Mesh(g, m); me.position.set((r.x0 + r.x1) / 2, r.y + .0015, (r.z0 + r.z1) / 2);
+      me.name = "reflexo_" + env; me.renderOrder = 2; me.castShadow = me.receiveShadow = false;
+      world.envGroups[env].add(me); hookReflector(ctx, me, r.y);
+      S.palco.push({ env, mesh: me, mat: m, r });
+    }
+
     S.shared = shared; S.poolMat = poolMat; S.streetMat = streetMat;
     ctx.reflection = { renderTarget: S.rt, camera: S.vcam, textureMatrix: S.texMat, meshes: S.meshes, poolMesh: pm, streetMeshes: londonMeshes };
     ctx.stats.reflexo = `alvo ${S.rt.width}x${S.rt.height} half; pool ${madeByUs ? "próprio" : "do 12"} y=${waterY.toFixed(2)}; cobble ${cob ? "sim" : "não"}`;
@@ -357,5 +408,9 @@ export default {
     S.shared.uRain.value = ctx.rain ?? 0;
     if (ctx.sunDir) S.poolMat.uniforms.uSunDir.value.copy(ctx.sunDir);
     if (S.streetMat.uniforms.uHasCobble.value < .5 && ctx.textures?.cobbleNormal) bindStone(ctx, S.streetMat);
+    for (const p of S.palco) if (p.env === ctx.shot.env) {
+      const f = ctx.shot.reflexo ?? p.r.forcaAtual ?? p.r.forca ?? .4;
+      p.mat.uniforms.uForca.value = f; p.mesh.userData.reflEnvOk = f > .001; p.mesh.visible = f > .001;
+    }
   },
 };
