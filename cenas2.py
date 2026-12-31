@@ -1762,5 +1762,45 @@ def registrar(g):
             return im
         return f
 
-    g["GEN"] = {"contador": contador, "titulo": titulo, "ano": ano, "card": card, "riscado": riscado, "lista": lista, "grafico": grafico,
+
+    # fundo 3D renderizado pela pasta cena3d (quadros em $TRES_DIR/NN_<tomada>/0000.jpg ...)
+    _tres_cache = {}
+    def tres(tomada, modo="", a="", b="", c=""):
+        import glob, os
+        base_dir = os.environ.get("TRES_DIR", "")
+        if tomada not in _tres_cache:
+            ds = sorted(glob.glob(os.path.join(base_dir, "*_" + tomada)))
+            fs = sorted(glob.glob(os.path.join(ds[0], "*.jpg"))) if ds else []
+            _tres_cache[tomada] = fs
+        def f(t):
+            fs = _tres_cache[tomada]
+            if fs:
+                k = min(len(fs) - 1, int(round(t * len(fs))))
+                im = Image.open(fs[k]).convert("RGB").resize((W, H), Image.LANCZOS)
+            else:
+                im = fundo("escuro")
+            # véu escuro suave atrás do texto (y 200 a 900) pra legibilidade
+            if modo:
+                ov = Image.new("L", (W, H), 0); od = ImageDraw.Draw(ov)
+                for y in range(150, 1000, 10):
+                    od.rectangle((0, y, W, y + 10), fill=int(110 * math.sin(math.pi * (y - 150) / 850)))
+                im = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), im, ov)
+            d = ImageDraw.Draw(im)
+            if modo == "titulo":
+                L = a.split(";"); am = int(b or -1)
+                for kk, l in enumerate(L):
+                    tk = t * 6 - kk * .5
+                    sz = int(104 * (1 + .25 * max(0, min(1, 1 - tk * 2)))) if tk > 0 else 104
+                    fit(d, W / 2, 360 + kk * 130 - (sz - 104) * .5, l, sz, AMA if kk == am else BRANCO, stroke=9)
+            elif modo == "card":
+                sz = 150
+                while d.textlength(a, font=fonte(MONT, sz, "Black Italic")) > 880: sz -= 6
+                cartela(im, a, 420, int(sz * (.85 + .15 * min(1, t * 5))))
+                if b: fit(d, W / 2, 700, b, 66, AMA, var="Bold Italic")
+            elif modo == "topo":
+                fit(d, W / 2, 300, a, 84, AMA)
+            return im
+        return f
+
+    g["GEN"] = {"tres": tres, "contador": contador, "titulo": titulo, "ano": ano, "card": card, "riscado": riscado, "lista": lista, "grafico": grafico,
                 "obj": objeto_, "duas": duas, "interro": interro}

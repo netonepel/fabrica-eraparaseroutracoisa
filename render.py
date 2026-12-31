@@ -457,6 +457,12 @@ def main(out):
     env = np.convolve(env, np.ones(k) / k, "same"); duck = 1 - .55 * np.clip(env / 1500, 0, 1)
     vz = voz.astype(np.float32); vz *= 0.72 * 32767 / max(1, np.abs(vz).max())
     mix = vz + fx * .7 + mus * duck * 1.9
+    # ambiência sintetizada (cena3d/audio_synthesis.py), se existir
+    amb_p = os.environ.get("AMB") or f"{AUD}/amb.wav"
+    if os.path.exists(amb_p):
+        wa = wave.open(amb_p); amb = np.frombuffer(wa.readframes(wa.getnframes()), np.int16).astype(np.float32)
+        amb = np.pad(amb, (0, max(0, len(mix) - len(amb))))[:len(mix)]
+        mix = mix + amb * float(os.environ.get("AMB_GAIN", ".6"))
     pk = np.abs(mix).max(); mix = mix * (31000 / pk) if pk > 31000 else mix
     mix = mix.astype(np.int16)
     with wave.open(f"{AUD}/mix.wav", "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(mix.tobytes())

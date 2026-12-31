@@ -5,3 +5,6 @@ aud_*/
 __pycache__/
 *.wav
 prev*.jpg
+frames3d/
+frames3d_log.txt
+cena3d/node_modules/

@@ -1,0 +1,30 @@
+{
+ "data": "2026-12-31",
+ "nota": "exemplo do formato do lote (o #92 foi feito à mão, antes dos 3 agentes)",
+ "videos": [
+  {
+   "nn": 92,
+   "tema": "guarda_chuva",
+   "roteiro": "r_guarda_chuva",
+   "titulo_resumo": "Guarda-chuva (era pra sombra de reis)",
+   "categoria": "casa",
+   "pergunta_ab": "Guarda-chuva ou capa de chuva?",
+   "legenda_post": "Nasceu por acidente #92 | O guarda-chuva era pra SOMBRA, não pra chuva ☂️☀️ Guarda-chuva ou capa de chuva? 👇 #curiosidades #guardachuva #casa #vocesabia #eraparaseroutracoisa #fyp",
+   "fontes": [
+    "Merriam-Webster",
+    "Encyclopedia.com",
+    "Christian Science Monitor",
+    "Despertai! (jw.org)",
+    "Etymonline"
+   ],
+   "objetos_novos": [],
+   "status": "postado",
+   "arquivo": "/home/claude/fabrica-eraparaseroutracoisa/up/92_guarda_chuva.mp4",
+   "sha256": "9ad8f02fdd946ff1ad84190d6bb77f4d649cfb791e51b42553f1e7bb16376f96",
+   "duracao_s": 45.0,
+   "drive_id": "1IayyCg2JtLQKOT8ljsrIZdv8yJD1KFlk",
+   "buffer_id": "6b36a3b25871fb99d504eb5c",
+   "due_at": "02/01 16h11"
+  }
+ ]
+}

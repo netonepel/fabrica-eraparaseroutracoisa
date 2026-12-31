@@ -1,0 +1,67 @@
+{
+ "w": 540,
+ "h": 960,
+ "outdir": "/home/claude/fabrica-eraparaseroutracoisa/frames3d/r_guarda_chuva",
+ "tomadas": [
+  {
+   "nome": "deserto",
+   "frames": 119,
+   "dur": 3.974,
+   "dir": "00_deserto"
+  },
+  {
+   "nome": "londres",
+   "frames": 108,
+   "dur": 3.603,
+   "dir": "01_londres"
+  },
+  {
+   "nome": "deserto2",
+   "frames": 104,
+   "dur": 3.463,
+   "dir": "03_deserto2"
+  },
+  {
+   "nome": "rei",
+   "frames": 63,
+   "dur": 2.093,
+   "dir": "04_rei"
+  },
+  {
+   "nome": "sombra",
+   "frames": 86,
+   "dur": 2.871,
+   "dir": "05_sombra"
+  },
+  {
+   "nome": "transicao",
+   "frames": 144,
+   "dur": 4.798,
+   "dir": "06_transicao"
+  },
+  {
+   "nome": "londres2",
+   "frames": 121,
+   "dur": 4.021,
+   "dir": "07_londres2"
+  },
+  {
+   "nome": "hanway",
+   "frames": 137,
+   "dur": 4.566,
+   "dir": "08_hanway"
+  },
+  {
+   "nome": "lama",
+   "frames": 120,
+   "dur": 4.009,
+   "dir": "09_lama"
+  },
+  {
+   "nome": "multidao",
+   "frames": 112,
+   "dur": 3.742,
+   "dir": "10_multidao"
+  }
+ ]
+}
