@@ -1,0 +1,68 @@
+{
+ "tema": "r_pastadente",
+ "w": 540,
+ "h": 960,
+ "outdir": "/home/claude/fabrica-eraparaseroutracoisa/frames3d/r_pastadente",
+ "tomadas": [
+  {
+   "nome": "f01",
+   "frames": 103,
+   "dur": 3.417,
+   "dir": "00_f01"
+  },
+  {
+   "nome": "f02",
+   "frames": 115,
+   "dur": 3.823,
+   "dir": "01_f02"
+  },
+  {
+   "nome": "f04",
+   "frames": 74,
+   "dur": 2.476,
+   "dir": "03_f04"
+  },
+  {
+   "nome": "f05",
+   "frames": 87,
+   "dur": 2.906,
+   "dir": "04_f05"
+  },
+  {
+   "nome": "f06",
+   "frames": 129,
+   "dur": 4.299,
+   "dir": "05_f06"
+  },
+  {
+   "nome": "f07",
+   "frames": 145,
+   "dur": 4.822,
+   "dir": "06_f07"
+  },
+  {
+   "nome": "f08",
+   "frames": 115,
+   "dur": 3.835,
+   "dir": "07_f08"
+  },
+  {
+   "nome": "f09",
+   "frames": 106,
+   "dur": 3.533,
+   "dir": "08_f09"
+  },
+  {
+   "nome": "f10",
+   "frames": 99,
+   "dur": 3.289,
+   "dir": "09_f10"
+  },
+  {
+   "nome": "f11",
+   "frames": 140,
+   "dur": 4.682,
+   "dir": "10_f11"
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "data": "2027-01-01",
+ "videos": [
+  {
+   "nn": 93,
+   "tema": "carrinho",
+   "roteiro": "r_carrinho",
+   "titulo_resumo": "Carrinho de supermercado (nasceu de duas cadeiras dobráveis)",
+   "categoria": "casa",
+   "pergunta_ab": "Carrinho ou cestinha?",
+   "legenda_post": "Nasceu por acidente #93 | O carrinho de supermercado nasceu de duas CADEIRAS 🪑🛒 Carrinho ou cestinha? 👇 #curiosidades #carrinho #casa #vocesabia #eraparaseroutracoisa #fyp",
+   "cuidados": "Protótipo: Smithsonian fala em duas cadeiras dobráveis; Wikipedia e 99pi em uma cadeira dobrável (ficou 'duas', como o Smithsonian). Protótipo de 1936, lançamento em 4/6/1937 (ficou 1937). A frase 'I've pushed my last baby buggy' é sem fonte na Wikipedia (ficou de fora; entrou só 'cansadas de carrinho de bebê', do Smithsonian). NPR não abriu. Fila de sete anos em 1940 só no Smithsonian. Nome da rede (Humpty Dumpty) e do dono (Sylvan Goldman) ficaram de fora por tempo; multimilionário com royalties (só Wikipedia) cortado.",
+   "objetos_novos": [
+    {
+     "nome": "carrinho",
+     "descricao": "carrinho de supermercado genérico de arame (cesto gradeado, alça, quatro rodinhas), sem logo; animar rodinhas girando ou leve deslize"
+    },
+    {
+     "nome": "cadeira_dobravel",
+     "descricao": "duas cadeiras dobráveis de madeira encostadas assento com assento, rodinhas embaixo e uma cesta de arame em cima (o protótipo de 1936); cesta pode surgir com t"
+    }
+   ],
+   "fontes": [
+    "Smithsonian Magazine: The industrious grocer of the 1930s (protótipo de 1936 com duas cadeiras dobráveis, rodas e cesta; carrinho lançado em 4/6/1937 no Humpty Dumpty de Oklahoma City; mulheres cansadas de carrinho de bebê e homens achando 'coisa de mulher' recusaram; modelos contratados; em 1940, fila de espera de sete anos) (https://www.smithsonianmag.com/history/industrious-grocer-1930s-wanted-make-easier-customers-buy-more-just-needed-push-180987633/)",
+    "Wikipedia: Sylvan Goldman (4/6/1937, Oklahoma City, rede Humpty Dumpty; baseado em cadeira dobrável de madeira; homens achavam afeminado, mulheres achavam parecido com carrinho de bebê; contratou modelos homens e mulheres; patente 2.196.914 de 1940; ficou multimilionário com royalties) (https://en.wikipedia.org/wiki/Sylvan_Goldman)",
+    "99% Invisible: Shopping Around (primeiro carrinho era cadeira dobrável com cesta no assento e rodas nas pernas; clientes achavam parecido com carrinho de bebê; modelos pagos e recepcionistas) (https://99percentinvisible.org/article/shopping-around-folding-basket-carriers-became-modern-nesting-carts/)",
+    "Smithsonian NMAH: Goldman's Folding Basket Carriage (ca. 1937; patente pedida em 1938 e concedida em 1940) (https://si.edu/object/goldmans-folding-basket-carriage%3Anmah_1216280)"
+   ],
+   "status": "postado",
+   "arquivo": "/home/claude/fabrica-eraparaseroutracoisa/up/93_carrinho.mp4",
+   "sha256": "23a373dba48d6a3464181011d8f5d0ac90cdc93e3cb2df0de4cf74c393d0a86d",
+   "tamanho": 5707682,
+   "duracao_s": 45.93,
+   "visual": "3d",
+   "tema3d": "cena3d/temas/r_carrinho.js",
+   "capa": "/home/claude/fabrica-eraparaseroutracoisa/capas/93_carrinho.jpg",
+   "drive_id": "1to0Xhd9kB16VsZPi0N3HL6pUZSH_Vu2J",
+   "buffer_id": "6b376e5f5871fb99d552f0b5",
+   "due_at": "02/01 19h23",
+   "buffer_duration_ms": 45933
+  },
+  {
+   "nn": 94,
+   "tema": "pastadente",
+   "roteiro": "r_pastadente",
+   "titulo_resumo": "Pasta de dente em tubo (copiou o tubo de tinta dos pintores)",
+   "categoria": "saude",
+   "pergunta_ab": "Aperta no meio ou no fim?",
+   "legenda_post": "Nasceu por acidente #94 | O tubo da pasta de dente veio da TINTA de pintor 🎨🪥 Você aperta no meio ou no fim? 👇 #curiosidades #pastadedente #saude #vocesabia #eraparaseroutracoisa #fyp",
+   "cuidados": "A data da 1a pasta em tubo do Sheffield diverge (1892 em Connecticut History e ADA; anos 1880 na Wikipedia): ficou sem ano, só 'décadas depois'. Tubo de tinta: Linda Hall diz patente de 1841 mas legenda com 1842; Smithsonian diz que Rand estava em Londres em 1841: ficou 1841. 'Sem secar' está na ADA. Colgate em tubo (1896) ficou de fora. Frase de Renoir cortada (Linda Hall duvida do peso dela). Objeto 'pote' existente é genérico (tampa azul, conteúdo amarelo) e faz as vezes do pote de porcelana.",
+   "objetos_novos": [
+    {
+     "nome": "pasta_dente",
+     "descricao": "tubo de pasta de dente genérico (branco com faixa azul, tampa), sendo apertado e soltando um fio de pasta branca/azul sobre uma escova; sem marca"
+    }
+   ],
+   "fontes": [
+    "Connecticut History: Sheffield (o filho Lucius, estudando em Paris, viu artistas usando tubos de metal dobráveis pra tinta e contou ao pai; antes a pasta era vendida em potes e a família mergulhava as escovas; tubo apresentado em 1892) (https://connecticuthistory.org/?p=50427)",
+    "ADA New Dentist Blog: Before it came in a tube (antes, potes de porcelana em que todos da casa mergulhavam a escova; tubo mais higiênico, não secava; ideia do filho que viu pintores em Paris) (https://newdentistblog.ada.org/before-it-came-in-a-tube)",
+    "Wikipedia: Washington Sheffield (Lucius em Paris em 1878-1879 viu artistas apertando tinta de tubos dobráveis; tubo mais sanitário; data da 1a pasta em tubo diverge: anos 1880) (https://en.wikipedia.org/wiki/Washington_Sheffield)",
+    "Smithsonian Magazine: Never underestimate the power of a paint tube (John G. Rand, pintor americano em Londres em 1841; antes, tinta em bexiga de porco amarrada com barbante) (https://www.smithsonianmag.com/arts-culture/never-underestimate-the-power-of-a-paint-tube-36637764/)",
+    "Linda Hall Library: John Goffe Rand (patente de 1841 do tubo dobrável de estanho; antes, bexigas de porco) (https://www.lindahall.org/about/news/scientist-of-the-day/john-goffe-rand)"
+   ],
+   "status": "postado",
+   "arquivo": "/home/claude/fabrica-eraparaseroutracoisa/up/94_pastadente.mp4",
+   "sha256": "ca631029b15c002699a25ef5ce6445be4a843d822d473212e0af2a0abb9607fd",
+   "tamanho": 5454993,
+   "duracao_s": 44.16,
+   "visual": "3d",
+   "tema3d": "cena3d/temas/r_pastadente.js",
+   "capa": "/home/claude/fabrica-eraparaseroutracoisa/capas/94_pastadente.jpg",
+   "drive_id": "1r1CKZRLLRbunG_oGtdTg2PDwyQpEZIUM",
+   "buffer_id": "6b376e6d4ded4d9c91db2ef0",
+   "due_at": "03/01 09h43",
+   "buffer_duration_ms": 44164
+  },
+  {
+   "nn": 95,
+   "tema": "liquidificador",
+   "roteiro": "r_liquidificador",
+   "titulo_resumo": "Liquidificador (máquina de bar que ajudou na vacina da pólio)",
+   "categoria": "cozinha",
+   "pergunta_ab": "Drinque ou vitamina?",
+   "legenda_post": "Nasceu por acidente #95 | O liquidificador era máquina de BAR e foi parar na vacina da pólio 🍹💉 Drinque ou vitamina? 👇 #curiosidades #liquidificador #cozinha #vocesabia #eraparaseroutracoisa #fyp",
+   "cuidados": "O papel do Salk só tem fonte forte na Invention & Technology (Waring Aseptic Dispersal Blendor pra material de cultura); o site da Waring só tem a foto e a KaTom (loja) repete: o roteiro diz 'usou pra preparar material da vacina', sem dizer que o liquidificador criou a vacina. 'Daiquiri' virou 'drinques gelados' (evitar foco em álcool). Stephen Poplawski (1922, milkshake) não foi pesquisado e ficou de fora; o vídeo credita o protótipo de 1936 a Osius, como Smithsonian e I&T. Fred Waring 'cantor' evitado: ficou 'líder de banda'. Imbibe não abriu o texto.",
+   "objetos_novos": [
+    {
+     "nome": "liquidificador",
+     "descricao": "liquidificador genérico estilo anos 30/50 (base cromada escalonada, copo de vidro com tampa), com gelo/líquido girando dentro; sem marca"
+    }
+   ],
+   "fontes": [
+    "Invention & Technology: history of the blender (protótipo de Frederick Osius no verão de 1936; Fred Waring, líder de banda, bancou; 6 meses e 25 mil dólares sem funcionar; Miracle Mixer lançado em setembro de 1937 na National Restaurant Show de Chicago, pra daiquiris gelados; Jonas Salk usou o Waring Aseptic Dispersal Blendor pra preparar material de cultura da vacina da pólio) (https://inventionandtech.com/node/85384)",
+    "Smithsonian NMAH: Waring Blendor (apresentado em 1937 como 'bartender's aid'; patente de Frederick J. Osius) (https://www.si.edu/object/nmah_324295)",
+    "Waring (site oficial): Waring Lab (Miracle Mixer na feira de restaurantes de 1937 em Chicago; recipiente lacrado de aço inox pra laboratórios; foto de Jonas Salk com o Waring Blendor) (https://www.waring.com/waringlab.html)",
+    "KaTom: Waring 75 years (Salk usou um Waring Blendor no início dos anos 1950 na vacina da pólio) (https://www.katom.com/learning-center/waring-products-have-revolutionized-kitchens-over-the-last-75-years.html)"
+   ],
+   "status": "postado",
+   "arquivo": "/home/claude/fabrica-eraparaseroutracoisa/up/95_liquidificador.mp4",
+   "sha256": "e04b1c8fda5f959cffaccddc8decdf09c33fc7471595383e7dc2574069178639",
+   "tamanho": 5672688,
+   "duracao_s": 45.98,
+   "visual": "3d",
+   "tema3d": "cena3d/temas/r_liquidificador.js",
+   "capa": "/home/claude/fabrica-eraparaseroutracoisa/capas/95_liquidificador.jpg",
+   "drive_id": "17CylP-x2lMzPCRVtdBelLh7Lcf9UTDhh",
+   "buffer_id": "6b376e774ded4d9c91db3730",
+   "due_at": "03/01 12h43",
+   "buffer_duration_ms": 45975
+  },
+  {
+   "nn": 96,
+   "tema": "cortador",
+   "roteiro": "r_cortador",
+   "titulo_resumo": "Cortador de grama (copiou máquina que aparava pano)",
+   "categoria": "casa",
+   "pergunta_ab": "Você corta a grama ou paga alguém?",
+   "legenda_post": "Nasceu por acidente #96 | O cortador de grama copiou uma máquina de PANO 🧵🌱 Você corta a grama ou paga alguém? 👇 #curiosidades #cortadordegrama #casa #vocesabia #eraparaseroutracoisa #fyp",
+   "cuidados": "Testar só à noite por medo de zombaria está só na Country Life: entrou como 'dizem que' (falas 2 e 10). 'Três homens por dia' é pra um acre na Country Life (ficou 'um campo grande'). Número da patente diverge (5990 no Science Museum x 6081 na Country Life): não citado; data 31/08/1830 bate. Science Museum não diz 'fábrica', só que ele conhecia as lâminas de acabamento de pano de lã. Primeiros compradores (zoo de Londres, Oxford) e a frase 'exercício divertido, útil e saudável' (fonte única cada) cortados. Último do lote: sem teaser, 11 falas; deve dar ~38 s.",
+   "objetos_novos": [
+    {
+     "nome": "cortador_grama",
+     "descricao": "cortador de grama manual de cilindro (estilo antigo, cilindro de lâminas em espiral girando entre duas rodas, cabo comprido), soltando pedacinhos de grama verde; sem marca"
+    }
+   ],
+   "fontes": [
+    "Country Life: Who invented the lawnmower? (Budding, de Stroud, trabalhava na Brimscombe Mill e viu a máquina de aparar a felpa do pano; antes, foice: um acre tomava três homens por um dia; testavam o protótipo só à noite com medo de zombaria; patente de 31/08/1830) (https://countrylife.co.uk/comment-opinion/curious-questions-who-invented-the-lawnmower-231635)",
+    "Wikipedia: Edwin Beard Budding (viu numa fábrica de tecido um cilindro com lâminas que aparava a felpa da lã e pensou em pôr numa armação com rodas; patente de 31/08/1830; Ferrabee financiou) (https://en.wikipedia.org/wiki/Edwin_Beard_Budding)",
+    "Science Museum Group: Budding's patent lawn mower, 1832 (patente de 1830; lâminas rotativas usadas no acabamento de pano de lã; substituiu a foice) (https://collection.sciencemuseumgroup.org.uk/objects/co38796/buddings-patent-lawn-mower-1832-lawn-mower)"
+   ],
+   "status": "postado",
+   "arquivo": "/home/claude/fabrica-eraparaseroutracoisa/up/96_cortador.mp4",
+   "sha256": "714c4d49e453fda4f9706c1550b7e3ee4c1bbaa19729f3901f7f178df39be42e",
+   "tamanho": 4626821,
+   "duracao_s": 37.34,
+   "visual": "3d",
+   "tema3d": "cena3d/temas/r_cortador.js",
+   "capa": "/home/claude/fabrica-eraparaseroutracoisa/capas/96_cortador.jpg",
+   "drive_id": "1Iy1LOiG8d6qBE8DOgkmGUk8ayt-uIGO5",
+   "buffer_id": "6b376e817dc5efb2732242a8",
+   "due_at": "03/01 15h43",
+   "buffer_duration_ms": 37338
+  }
+ ]
+}

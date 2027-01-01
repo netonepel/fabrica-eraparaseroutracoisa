@@ -1,0 +1,68 @@
+{
+ "tema": "r_liquidificador",
+ "w": 540,
+ "h": 960,
+ "outdir": "/home/claude/fabrica-eraparaseroutracoisa/frames3d/r_liquidificador",
+ "tomadas": [
+  {
+   "nome": "f01",
+   "frames": 93,
+   "dur": 3.103,
+   "dir": "00_f01"
+  },
+  {
+   "nome": "f02",
+   "frames": 118,
+   "dur": 3.928,
+   "dir": "01_f02"
+  },
+  {
+   "nome": "f04",
+   "frames": 141,
+   "dur": 4.694,
+   "dir": "03_f04"
+  },
+  {
+   "nome": "f05",
+   "frames": 79,
+   "dur": 2.639,
+   "dir": "04_f05"
+  },
+  {
+   "nome": "f06",
+   "frames": 122,
+   "dur": 4.055,
+   "dir": "05_f06"
+  },
+  {
+   "nome": "f07",
+   "frames": 156,
+   "dur": 5.193,
+   "dir": "06_f07"
+  },
+  {
+   "nome": "f08",
+   "frames": 113,
+   "dur": 3.754,
+   "dir": "07_f08"
+  },
+  {
+   "nome": "f09",
+   "frames": 114,
+   "dur": 3.788,
+   "dir": "08_f09"
+  },
+  {
+   "nome": "f10",
+   "frames": 103,
+   "dur": 3.429,
+   "dir": "09_f10"
+  },
+  {
+   "nome": "f11",
+   "frames": 112,
+   "dur": 3.73,
+   "dir": "10_f11"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "tema": "r_cortador",
+ "w": 540,
+ "h": 960,
+ "outdir": "/home/claude/fabrica-eraparaseroutracoisa/frames3d/r_cortador",
+ "tomadas": [
+  {
+   "nome": "f01",
+   "frames": 92,
+   "dur": 3.069,
+   "dir": "00_f01"
+  },
+  {
+   "nome": "f02",
+   "frames": 101,
+   "dur": 3.382,
+   "dir": "01_f02"
+  },
+  {
+   "nome": "f04",
+   "frames": 73,
+   "dur": 2.418,
+   "dir": "03_f04"
+  },
+  {
+   "nome": "f05",
+   "frames": 105,
+   "dur": 3.487,
+   "dir": "04_f05"
+  },
+  {
+   "nome": "f06",
+   "frames": 122,
+   "dur": 4.079,
+   "dir": "05_f06"
+  },
+  {
+   "nome": "f07",
+   "frames": 103,
+   "dur": 3.417,
+   "dir": "06_f07"
+  },
+  {
+   "nome": "f08",
+   "frames": 108,
+   "dur": 3.603,
+   "dir": "07_f08"
+  },
+  {
+   "nome": "f09",
+   "frames": 110,
+   "dur": 3.661,
+   "dir": "08_f09"
+  },
+  {
+   "nome": "f10",
+   "frames": 99,
+   "dur": 3.289,
+   "dir": "09_f10"
+  }
+ ]
+}

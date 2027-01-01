@@ -1,0 +1,19 @@
+HANDLE = "@eraparaseroutracoisa"
+CTA = ('CARRINHO OU', 'CESTINHA?')
+# fundo 3D (cena3d/temas/r_carrinho.js): tres|tomada|modo|...
+FALAS = [
+ ('O carrinho de supermercado nasceu de duas cadeiras dobráveis.', 'O carrinho de supermercado, nasceu de duas cadeiras dobráveis.', 'tres|f01|titulo|O CARRINHO;NASCEU DE;DUAS CADEIRAS|2'),
+ ('E no começo, ninguém queria empurrar. Fica até o fim.', 'E no começo, ninguém queria empurrar. Fica até o fim.', 'tres|f02|card|NINGUÉM QUERIA EMPURRAR|FICA ATÉ O FIM'),
+ ('Comenta aí: você sabia disso? Sim ou não?', 'Comenta aí: você sabia disso? Sim, ou não?', 'interro|SIM OU NÃO?'),
+ ('Em 1937, o dono de uma rede de mercados em Oklahoma teve uma ideia.', 'Em mil novecentos e trinta e sete, o dono de uma rede de mercados em Ocla-rôuma, teve uma ideia.', 'tres|f04|card|1937|OKLAHOMA, EUA'),
+ ('Ele queria que os clientes levassem mais coisa do que cabia na cestinha.', 'Ele queria que os clientes levassem mais coisa, do que cabia na cestinha.', 'tres|f05|card|MAIS QUE A CESTINHA|O PLANO DO DONO'),
+ ('Juntou duas cadeiras dobráveis, pôs rodinhas embaixo e cestas em cima.', 'Juntou duas cadeiras dobráveis, pôs rodinhas embaixo, e cestas em cima.', 'tres|f06|card|DUAS CADEIRAS|RODINHAS E CESTAS'),
+ ('Os homens recusaram: empurrar carrinho era coisa de mulher.', 'Os homens recusaram: empurrar carrinho, era coisa de mulher.', 'tres|f07|card|OS HOMENS RECUSARAM|COISA DE MULHER'),
+ ('E as mulheres, cansadas de carrinho de bebê, também não quiseram.', 'E as mulheres, cansadas de carrinho de bebê, também não quiseram.', 'tres|f08|card|AS MULHERES TAMBÉM|PARECIA CARRINHO DE BEBÊ'),
+ ('A saída: ele contratou modelos pra fingir que faziam compras com ele.', 'A saída: ele contratou modelos, pra fingir que faziam compras com ele.', 'tres|f09|card|MODELOS CONTRATADOS|FINGINDO FAZER COMPRAS'),
+ ('Deu certo. Em 1940, já havia fila de sete anos pra comprar carrinho.', 'Deu certo. Em mil novecentos e quarenta, já havia fila de sete anos, pra comprar carrinho.', 'tres|f10|card|FILA DE 7 ANOS|EM 1940'),
+ ('No próximo: a pasta de dente que copiou os pintores. Segue pra não perder.', 'No próximo: a pasta de dente, que copiou os pintores. Segue pra não perder.', 'tres|f11|card|NO PRÓXIMO|A PASTA DE DENTE E O PINTOR'),
+ ('Carrinho ou cestinha? Comenta aí e segue o canal.', 'Carrinho, ou cestinha? Comenta aí, e segue o canal.', 'cta'),
+]
+AMBIENCIA = {'f01': 'estudio', 'f02': 'estudio', 'f04': 'rua_antiga', 'f05': 'estudio', 'f06': 'estudio', 'f07': 'estudio', 'f08': 'estudio', 'f09': 'estudio', 'f10': 'estudio', 'f11': 'estudio'}
+FONTES = ["Smithsonian Magazine: The industrious grocer of the 1930s (protótipo de 1936 com duas cadeiras dobráveis, rodas e cesta; carrinho lançado em 4/6/1937 no Humpty Dumpty de Oklahoma City; mulheres cansadas de carrinho de bebê e homens achando 'coisa de mulher' recusaram; modelos contratados; em 1940, fila de espera de sete anos) (https://www.smithsonianmag.com/history/industrious-grocer-1930s-wanted-make-easier-customers-buy-more-just-needed-push-180987633/)", 'Wikipedia: Sylvan Goldman (4/6/1937, Oklahoma City, rede Humpty Dumpty; baseado em cadeira dobrável de madeira; homens achavam afeminado, mulheres achavam parecido com carrinho de bebê; contratou modelos homens e mulheres; patente 2.196.914 de 1940; ficou multimilionário com royalties) (https://en.wikipedia.org/wiki/Sylvan_Goldman)', '99% Invisible: Shopping Around (primeiro carrinho era cadeira dobrável com cesta no assento e rodas nas pernas; clientes achavam parecido com carrinho de bebê; modelos pagos e recepcionistas) (https://99percentinvisible.org/article/shopping-around-folding-basket-carriers-became-modern-nesting-carts/)', "Smithsonian NMAH: Goldman's Folding Basket Carriage (ca. 1937; patente pedida em 1938 e concedida em 1940) (https://si.edu/object/goldmans-folding-basket-carriage%3Anmah_1216280)"]

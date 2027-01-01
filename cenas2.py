@@ -1624,6 +1624,95 @@ def registrar(g):
                 x = cx + math.cos(a) * S(260); y = cy - S(220) + math.sin(a) * S(60)
                 pts = [(x + math.cos(a + j * 2.094) * S(90), y + math.sin(a + j * 2.094) * S(90)) for j in range(3)]
                 d.polygon(pts, fill=(240, 170, 50), outline=(200, 120, 30))
+        elif nome == "carrinho":
+            # carrinho de supermercado generico de arame, rodinhas girando e leve deslize
+            dx = S(30) * math.sin(t * 3)
+            x0, x1, yt, yb = cx - S(330) + dx, cx + S(250) + dx, cy - S(230), cy + S(110)
+            cz = (170, 175, 185)
+            d.polygon([(x0, yt), (x1, yt), (x1 - S(60), yb), (x0 + S(40), yb)], outline=cz, width=int(S(12)))
+            for k in range(1, 7):
+                xa = x0 + (x1 - x0) * k / 7; xb = x0 + S(40) + (x1 - S(60) - x0 - S(40)) * k / 7
+                d.line((xa, yt, xb, yb), fill=cz, width=int(S(6)))
+            for k in range(1, 4):
+                y = yt + (yb - yt) * k / 4; fr = (y - yt) / (yb - yt)
+                d.line((x0 + S(40) * fr, y, x1 - S(60) * fr, y), fill=cz, width=int(S(6)))
+            d.line((x0, yt, x0 - S(90), yt - S(70)), fill=cz, width=int(S(14)))
+            d.line((x0 - S(110), yt - S(70), x0 - S(60), yt - S(70)), fill=(220, 40, 40), width=int(S(26)))
+            d.line((x0 + S(40), yb, x0 + S(20), yb + S(120)), fill=cz, width=int(S(12)))
+            d.line((x1 - S(60), yb, x1 - S(70), yb + S(120)), fill=cz, width=int(S(12)))
+            d.line((x0 + S(20), yb + S(120), x1 - S(70), yb + S(120)), fill=cz, width=int(S(12)))
+            for wx in (x0 + S(20), x1 - S(70)):
+                wy = yb + S(170); r = S(42)
+                d.ellipse((wx - r, wy - r, wx + r, wy + r), fill=(40, 40, 45))
+                a = t * 12 + wx
+                d.line((wx, wy, wx + math.cos(a) * r, wy + math.sin(a) * r), fill=(150, 150, 160), width=int(S(6)))
+        elif nome == "cadeira_dobravel":
+            # duas cadeiras dobraveis de madeira, rodinhas embaixo, cesta de arame surgindo em cima
+            mad, mad2 = (170, 115, 60), (120, 75, 35)
+            for sx in (-1, 1):
+                bx = cx + sx * S(170)
+                d.line((bx - S(110), cy - S(300), bx + S(90), cy + S(230)), fill=mad2, width=int(S(26)))
+                d.line((bx + S(110), cy - S(300), bx - S(90), cy + S(230)), fill=mad, width=int(S(26)))
+                d.rectangle((bx - S(130), cy - S(30), bx + S(130), cy + S(5)), fill=mad)
+                d.rectangle((bx - S(110), cy - S(320), bx + S(110), cy - S(260)), fill=mad2)
+                for wx in (bx - S(90), bx + S(90)):
+                    r = S(30); wy = cy + S(260)
+                    d.ellipse((wx - r, wy - r, wx + r, wy + r), fill=(40, 40, 45))
+            k = min(1, t * 2.5); yb = cy - S(40) - S(300) * (1 - k)
+            for kk in range(9):
+                x = cx - S(260) + kk * S(65)
+                d.line((x, yb - S(160), x + S(10), yb), fill=(185, 190, 200), width=int(S(6)))
+            for y in (yb - S(160), yb - S(80), yb):
+                d.line((cx - S(260), y, cx + S(270), y), fill=(185, 190, 200), width=int(S(7)))
+        elif nome == "pasta_dente":
+            # tubo de pasta de dente generico sendo apertado, fio de pasta caindo na escova
+            k = 0.5 + 0.5 * math.sin(t * 5)
+            aperto = S(40) * k
+            d.polygon([(cx - S(380), cy - S(80)), (cx + S(120), cy - S(110) + aperto), (cx + S(120), cy + S(110) - aperto), (cx - S(380), cy + S(80))], fill=(245, 245, 250), outline=(180, 190, 210))
+            d.rectangle((cx - S(400), cy - S(90), cx - S(370), cy + S(90)), fill=(200, 205, 215))
+            d.polygon([(cx - S(200), cy - S(95)), (cx - S(60), cy - S(100) + aperto * .6), (cx - S(60), cy + S(100) - aperto * .6), (cx - S(200), cy + S(95))], fill=(40, 110, 220))
+            d.rectangle((cx + S(120), cy - S(40), cx + S(200), cy + S(40)), fill=(230, 230, 240))
+            d.rounded_rectangle((cx + S(200), cy - S(55), cx + S(270), cy + S(55)), radius=int(S(12)), fill=(40, 110, 220))
+            L = S(60 + 200 * ((t * 1.5) % 1))
+            d.rounded_rectangle((cx + S(210), cy + S(50), cx + S(260), cy + S(50) + L), radius=int(S(24)), fill=(250, 250, 255), outline=(120, 180, 240), width=int(S(5)))
+            d.rounded_rectangle((cx - S(150), cy + S(330), cx + S(420), cy + S(370)), radius=int(S(20)), fill=(80, 170, 230))
+            for kk in range(7):
+                x0 = cx + S(150) + kk * S(36)
+                d.rectangle((x0, cy + S(270), x0 + S(22), cy + S(330)), fill=(245, 245, 250))
+        elif nome == "liquidificador":
+            # liquidificador generico anos 30/50: base cromada escalonada, copo de vidro com gelo girando
+            d.polygon([(cx - S(200), cy + S(350)), (cx + S(200), cy + S(350)), (cx + S(150), cy + S(150)), (cx - S(150), cy + S(150))], fill=(200, 205, 215), outline=(120, 125, 135), width=int(S(6)))
+            d.rectangle((cx - S(170), cy + S(120), cx + S(170), cy + S(160)), fill=(160, 165, 175))
+            for kk in range(3):
+                bx = cx - S(80) + kk * S(80)
+                d.ellipse((bx - S(18), cy + S(240), bx + S(18), cy + S(276)), fill=(40, 40, 45))
+            d.polygon([(cx - S(130), cy + S(120)), (cx + S(130), cy + S(120)), (cx + S(170), cy - S(300)), (cx - S(170), cy - S(300))], fill=(190, 225, 235), outline=(240, 250, 255), width=int(S(8)))
+            lv = cy - S(60) + S(12) * math.sin(t * 20)
+            d.polygon([(cx - S(122), cy + S(110)), (cx + S(122), cy + S(110)), (cx + S(148), lv), (cx - S(148), lv)], fill=(240, 160, 180))
+            for kk in range(6):
+                a = t * 14 + kk * 1.05
+                x = cx + math.cos(a) * S(90); y = cy + S(20) + math.sin(a * 1.3) * S(60)
+                d.rectangle((x - S(26), y - S(26), x + S(26), y + S(26)), fill=(235, 250, 255), outline=(170, 210, 230), width=int(S(4)))
+            d.rounded_rectangle((cx - S(185), cy - S(340), cx + S(185), cy - S(295)), radius=int(S(14)), fill=(40, 40, 45))
+        elif nome == "cortador_grama":
+            # cortador de grama manual de cilindro, lamina em espiral girando, grama voando
+            d.rectangle((cx - S(460), cy + S(230), cx + S(460), cy + S(300)), fill=(60, 150, 60))
+            for kk in range(40):
+                x = cx - S(460) + kk * S(23)
+                d.line((x, cy + S(230), x + S(6), cy + S(190)), fill=(80, 180, 70), width=int(S(5)))
+            wx, wy, r = cx - S(60), cy + S(140), S(95)
+            d.line((wx, wy, cx + S(360), cy - S(330)), fill=(140, 95, 50), width=int(S(22)))
+            d.line((cx + S(310), cy - S(360), cx + S(420), cy - S(300)), fill=(140, 95, 50), width=int(S(26)))
+            d.ellipse((wx - r, wy - r, wx + r, wy + r), fill=(60, 60, 65), outline=(30, 30, 35), width=int(S(8)))
+            for kk in range(5):
+                a = t * 10 + kk * 1.2566
+                d.line((wx, wy, wx + math.cos(a) * r * .9, wy + math.sin(a) * r * .9), fill=(200, 205, 215), width=int(S(10)))
+            d.ellipse((wx - S(20), wy - S(20), wx + S(20), wy + S(20)), fill=(200, 60, 40))
+            d.ellipse((wx - S(230), wy + S(50), wx - S(150), wy + S(130)), fill=(60, 60, 65))
+            for kk in range(8):
+                f = (t * 2 + kk / 8) % 1
+                x = wx - S(120) - f * S(300); y = wy + S(60) - math.sin(f * 3.14) * S(200)
+                d.line((x, y, x + S(18), y - S(14)), fill=(90, 200, 80), width=int(S(7)))
         elif nome == "museu":
             d.polygon([(cx - S(420), cy - S(180)), (cx, cy - S(400)), (cx + S(420), cy - S(180))], fill=(230, 225, 215))
             for k in range(5): d.rectangle((cx - S(380) + k * S(180), cy - S(150), cx - S(320) + k * S(180), cy + S(300)), fill=(240, 235, 225))

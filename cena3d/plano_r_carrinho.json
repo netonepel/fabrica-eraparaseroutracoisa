@@ -1,0 +1,68 @@
+{
+ "tema": "r_carrinho",
+ "w": 540,
+ "h": 960,
+ "outdir": "/home/claude/fabrica-eraparaseroutracoisa/frames3d/r_carrinho",
+ "tomadas": [
+  {
+   "nome": "f01",
+   "frames": 98,
+   "dur": 3.254,
+   "dir": "00_f01"
+  },
+  {
+   "nome": "f02",
+   "frames": 96,
+   "dur": 3.208,
+   "dir": "01_f02"
+  },
+  {
+   "nome": "f04",
+   "frames": 157,
+   "dur": 5.24,
+   "dir": "03_f04"
+  },
+  {
+   "nome": "f05",
+   "frames": 112,
+   "dur": 3.719,
+   "dir": "04_f05"
+  },
+  {
+   "nome": "f06",
+   "frames": 121,
+   "dur": 4.032,
+   "dir": "05_f06"
+  },
+  {
+   "nome": "f07",
+   "frames": 93,
+   "dur": 3.103,
+   "dir": "06_f07"
+  },
+  {
+   "nome": "f08",
+   "frames": 105,
+   "dur": 3.487,
+   "dir": "07_f08"
+  },
+  {
+   "nome": "f09",
+   "frames": 115,
+   "dur": 3.835,
+   "dir": "08_f09"
+  },
+  {
+   "nome": "f10",
+   "frames": 159,
+   "dur": 5.286,
+   "dir": "09_f10"
+  },
+  {
+   "nome": "f11",
+   "frames": 130,
+   "dur": 4.346,
+   "dir": "10_f11"
+  }
+ ]
+}
