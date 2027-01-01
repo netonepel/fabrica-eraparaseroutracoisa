@@ -24,7 +24,7 @@ f. Render final com `TRES_DIR=frames3d/<roteiro>` antes do comando do passo 4.
 
 ## Passos, para cada vídeo do lote
 1. Objetos novos (`objetos_novos`): desenhe em `cenas2.py` (função `obj`, antes de `elif nome == "museu":`) com formas simples do Pillow, `S()` pra escala e `t` pra animar. Nunca logo, embalagem ou personagem de marca real.
-2. Narração: `python3 tts.py <roteiro> aud_<roteiro>`. Soma dos .wav + 0,05 s por fala tem que ficar entre 35 e 46 s. Se passar, corte a fala mais fraca do roteiro (sem tocar nas falas 1, 2, 3, penúltima e última) e gere de novo; se faltar, avise no lote (o roteiro precisa de mais um fato com fonte).
+2. Narração: `python3 tts.py <roteiro> aud_<roteiro>`. Ele imprime `DURACAO` e, se passar de 45 s, gera de novo sozinho um pouco mais rápido (até ~5%). Soma dos .wav + 0,05 s por fala tem que ficar entre 35 e 45 s; se sair `AVISO: ainda passa`, corte a fala mais fraca do roteiro (sem tocar nas falas 1, 2, 3, penúltima e última) e gere de novo; se faltar, avise no lote (o roteiro precisa de mais um fato com fonte).
 3. Prévia: gere a cena 0 em t=0, recorte (0, 240, 1080, 1680) e olhe com Read (título inteiro e grande); gere uma folha com as outras cenas em t=0,7 e olhe. Corrija desenho cortado ou sobreposto.
 4. Render: `mkdir -p out; ROTEIRO=<roteiro> AUD=aud_<roteiro> python3 render.py out/NN_<tema>.mp4`. No máximo 2 renders ao mesmo tempo (2 núcleos).
    - Vídeo com fundo 3D (cenas `tres|...`): antes, gere os quadros com `cena3d/` (veja `cena3d/README.md`: plano JSON + `node cena3d/render.mjs --plan ...`), rode `python3 cena3d/audio_synthesis.py <roteiro> aud_<roteiro>` para a ambiência e renderize com `TRES_DIR=frames3d/<roteiro>`.
