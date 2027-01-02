@@ -12,6 +12,7 @@ CTA1, CTA2 = getattr(_R, 'CTA', ('QUAL OUTRO PRODUTO', 'NASCEU PRA OUTRA COISA?'
 W, H, FPS = 1080, 1920, 30
 GAP = 0.05
 SEG0 = 1e9
+IMPACTO = os.environ.get('IMPACTO', '1') == '1'  # 1o segundo: soco de câmera + batida grave em vez do flash branco
 BG = (17, 20, 38); AMA = (255, 205, 40); VERM = (235, 52, 52); BRANCO = (255, 255, 255)
 CORES = [(255, 90, 95), (255, 190, 40), (70, 200, 120), (60, 150, 255), (190, 110, 255)]
 POP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fontes", "Poppins-Bold.ttf")
@@ -446,10 +447,18 @@ def main(out):
     # whoosh nas trocas de cena
     fx = np.zeros_like(voz, dtype=np.float32); t0 = 0
     rnd = np.random.default_rng(1)
-    for d_ in durs:
-        s = int(t0 * sr); n = int(.35 * sr)
-        env = np.sin(np.linspace(0, np.pi, n)) ** 2
-        nz = np.convolve(rnd.standard_normal(n), np.ones(30) / 30, "same") * env * 2500
+    for j_, d_ in enumerate(durs):
+        s = int(t0 * sr)
+        if j_ == 0 and IMPACTO:
+            # gancho: batida grave de impacto no 1o quadro (em vez do whoosh)
+            n = int(.6 * sr); ti = np.arange(n) / sr
+            boom = np.sin(2 * np.pi * np.cumsum(38 + 110 * np.exp(-ti * 14)) / sr) * np.exp(-ti * 6) * 7500
+            hit = np.convolve(rnd.standard_normal(n), np.ones(6) / 6, "same") * np.exp(-ti * 45) * 4000
+            nz = boom + hit
+        else:
+            n = int(.35 * sr)
+            env = np.sin(np.linspace(0, np.pi, n)) ** 2
+            nz = np.convolve(rnd.standard_normal(n), np.ones(30) / 30, "same") * env * 2500
         fx[s:s + n] += nz[:len(fx[s:s + n])]; t0 += d_ + GAP
     mus = trilha(len(voz), sr) if os.environ.get("MUSICA", "1") == "1" else np.zeros(len(voz), np.float32)
     # ducking: abaixa a trilha quando tem voz
@@ -483,12 +492,15 @@ def main(out):
             im = fn(tl)
             beat = int(ts / 1.2); fase = (ts % 1.2) / 1.2
             z = 1 + .05 * tl + (.07 if beat % 2 else 0) + .04 * max(0, 1 - fase * 6)
+            gancho = IMPACTO and i == 0
+            if gancho and k < 3: z += .16 * (1 - k / 3) ** 2  # soco de câmera; some antes de 0,1 s (capa)
             cw, ch = int(W / z), int(H / z)
-            ox = int(14 * math.sin(k * 2.1)) if k < 6 else 0
-            oy = int(14 * math.cos(k * 1.7)) if k < 6 else 0
+            amp = 26 if gancho else 14; kmax = 3 if gancho else 6  # gancho: quadro 3 (capa, 0,1 s) sem tremor
+            ox = int(amp * math.sin(k * 2.1)) if k < kmax else 0
+            oy = int(amp * math.cos(k * 1.7)) if k < kmax else 0
             x0 = max(0, min(W - cw, (W - cw) // 2 + ox)); y0 = max(0, min(H - ch, (H - ch) // 2 + oy))
             im = im.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.BILINEAR)
-            if k < 4:
+            if k < 4 and not gancho:
                 im = Image.blend(im, Image.new("RGB", (W, H), (255, 255, 255)), .35 * (1 - k / 4))
             frac = min(.999, ts / max(.01, durs[i]))
             wi = int(np.searchsorted(pesos, frac, side="right")); wi = min(wi, len(pal) - 1)

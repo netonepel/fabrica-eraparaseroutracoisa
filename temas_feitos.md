@@ -180,6 +180,7 @@ Cuidados: No carrinho: Protótipo: Smithsonian fala em duas cadeiras dobráveis;
 - Última análise: 28/12. A próxima a partir de 04/01.
 
 ## Execuções sem produção
+- 02/01 05h22: fila com 6 agendados (#91 a #96, próximo em 02/01 08h48, último em 03/01 15h43). Nada produzido, conforme a regra (6 ou mais). Análise semanal não feita (última em 28/12); próxima a partir de 04/01. Agente MELHORIA rodado.
 - 31/12 05h22: fila com 3 agendados (#85 a #87, último em 31/12 22h55); produzidos 4 (#88 a #91). Fila vai até 02/01 08h48. Análise semanal não feita (última em 28/12); próxima a partir de 04/01. Obs.: o prompt da tarefa ainda fala em 60 s; segui o CLAUDE.md (35 a 45 s; os quatro ficaram com 44,7 a 45,6 s).
 - 30/12 05h22: fila com 6 agendados (#82 a #87, próximo em 30/12 06h50, último em 31/12 22h55). Nada produzido, conforme a regra (6 ou mais). Análise semanal não feita (última em 28/12); próxima a partir de 04/01.
 - 29/12 05h22: fila com 5 agendados (#79 a #83, último em 30/12 14h27); produzidos 4 (#84 a #87). Fila vai até 31/12 22h55. Análise semanal não feita (última em 28/12); próxima a partir de 04/01. Obs.: o prompt da tarefa ainda fala em 60 s; segui o CLAUDE.md (35 a 45 s; os quatro ficaram com 42,8 a 44,3 s).
